@@ -1,0 +1,85 @@
+# SafeNest
+
+Simple cybersecurity for small businesses in Pakistan. English and Urdu.
+
+A company creates an account, tells SafeNest about its business, and SafeNest
+checks its security, gives a score out of 100, sorts the risks by priority
+(High, Medium, Low), and gives simple steps to fix them.
+
+University project for **Innovation Entrepreneurship, UMT Lahore**.
+Team **Group G**: Arham Sarfraz (CEO), Aneeza Yousaf (CTO),
+Hadi Kashif (Cybersecurity Manager), Monaim Khalil (Operations Manager),
+Jawaria Fazal (Marketing and Business Development Manager).
+Mentor: Sir Fahad Irshad.
+
+## How to run
+
+No install, no build step. Open `index.html` in any browser.
+
+Or serve the folder, for example:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+Click **See the demo** on the home page to open the demo company
+(Noor Traders, Lahore) with sample data for presentation.
+Demo login if asked: `demo@safenest.pk` / `demo1234`.
+
+## What works
+
+- Landing page: how it works, features, method, team, pilot pricing, FAQ,
+  contact form (validates and saves the enquiry).
+- Company account: sign up, log in, log out, one-click demo account,
+  password show/hide, profile edit, profile picture upload, change password,
+  automatic session timeout after inactivity.
+- Business onboarding: type, size, city, digital activities. The assessment
+  questions change based on these answers.
+- Assessment: 16 weighted questions, score out of 100, risks sorted
+  High / Medium / Low with reasons.
+- Step-by-step improvement plan with checkboxes and progress bar.
+- Progress tracker: chart of previous vs current scores, full history.
+- Scheduled reassessment: pick a date, get a reminder banner and
+  notification when it is due.
+- Urdu + English toggle for the main interface and guidance (RTL for Urdu).
+- Network user monitoring: users, devices, IP, online/offline/blocked,
+  block and unblock.
+- System logs: successful logins, failed logins, access requests.
+- Suspicious activity detection: rules over the logs (repeated failed
+  logins, night-time access, unknown devices) create alerts.
+  Alert status can be changed; alerts can become incidents.
+- Incident management: create, assign analyst, add notes, change status.
+- Threat intelligence: dangerous IPs, fake domains, attack methods,
+  severity, plain advice, block/unblock.
+- SOC analyst scoreboard computed from incident work.
+- Dark/light mode, notifications with mark-as-read, global search,
+  date filter, sort by clicking table headers, CSV export
+  (logs, incidents, assessment), refresh button that adds a new log event
+  and re-runs detection, dashboard customization (toggle widgets),
+  activity history, help/support, full-screen mode, pause animations,
+  larger text, reduced-motion support.
+- Everything saves in the browser with localStorage, so a class demo
+  works with no server and no internet. Reset demo data is in
+  Profile and settings.
+
+## Tech
+
+Plain HTML, CSS, and JavaScript. Three files: `index.html`, `styles.css`,
+`app.js`. Charts are hand-drawn SVG. The starfield is a small canvas.
+No frameworks, no CDN, so it opens anywhere and can be hosted free on
+GitHub Pages.
+
+## Honest limits of this prototype
+
+This is a university prototype, not a live security product yet.
+
+- Data lives only in the visitor's own browser (localStorage).
+  There is no server and no shared database.
+- Passwords are only lightly hashed in the browser for the demo.
+  A real product must do authentication on a secure server.
+- Network, log, and threat data in the demo is realistic sample data.
+  The demo does **not** really monitor a live company network.
+  The real product needs small agents on company devices, a secure
+  server, real login protection, and clear privacy rules before any
+  business pays.

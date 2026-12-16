@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeNest - Simple cybersecurity for small businesses</title>
+<meta name="description" content="SafeNest checks the security of your small business, gives a score out of 100, and shows simple steps to fix the weak points. English and Urdu.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L27 7 V16 C27 23 22 27 16 29 C10 27 5 23 5 16 V7 Z' fill='none' stroke='%23C8102E' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='15' r='3.4' fill='%23E67A2E'/%3E%3C/svg%3E">
+</head>
+<body class="loader-lock">
+
+<!-- Loading page: dark screen, counting percent, 1 / 1, diagonal reveal.
+     Markup only. Motion lives in app.js. If JS is off, noscript hides it.
+     The small script below is a hard safety net so it can never trap anyone. -->
+<div class="loader" id="loader" role="status" aria-label="Loading SafeNest">
+  <div class="loader-panel" id="loaderPanel">
+    <div class="loader-top">
+      <span class="loader-wordmark">S A F E<span class="loader-wordmark-red">N E S T</span></span>
+      <span class="loader-making">A NEST IN THE MAKING</span>
+    </div>
+    <div class="loader-center" aria-hidden="true">
+      <div class="loader-percent" id="loaderPercent">
+        <span class="loader-digits loader-digits-outline" id="loaderDigitsOutline">000</span>
+        <span class="loader-digits loader-digits-fill" id="loaderDigitsFill">000</span>
+        <span class="loader-pct-sign">%</span>
+      </div>
+      <div class="loader-one" id="loaderOne">1<span class="loader-slash">/</span>1</div>
+    </div>
+    <div class="loader-bottom" aria-hidden="true">
+      <div class="loader-check" id="loaderCheck">CHECK <span class="loader-check-n" id="loaderCheckN">0</span> OF 1071</div>
+      <div class="loader-check-sub">EVERY BUSINESS GETS ITS OWN SCORE.</div>
+    </div>
+  </div>
+  <div class="loader-edge" id="loaderEdge" aria-hidden="true"></div>
+</div>
+<noscript><style>.loader{display:none!important}body.loader-lock{overflow:auto!important}</style></noscript>
+<script>
+/* Hard safety net: whatever happens, the loader is gone within 4.5 seconds. */
+window.__safenestLoaderKill = setTimeout(function(){
+  var l = document.getElementById("loader");
+  if(l && l.parentNode) l.parentNode.removeChild(l);
+  document.body.classList.remove("loader-lock");
+}, 4500);
+</script>
+
+<!-- Glowing scroll tube down the left edge -->
+<div class="scroll-tube" aria-hidden="true">
+  <div class="tube-track"></div>
+  <div class="tube-fill" id="tubeFill"></div>
+  <div class="tube-node" id="tubeNode"></div>
+  <span class="tube-dot" style="top:12%"></span>
+  <span class="tube-dot" style="top:30%"></span>
+  <span class="tube-dot" style="top:48%"></span>
+  <span class="tube-dot" style="top:66%"></span>
+  <span class="tube-dot" style="top:84%"></span>
+</div>
+
+<!-- Fixed header -->
+<header class="site-header" id="siteHeader">
+  <a class="wordmark" href="#" id="logoLink" aria-label="SafeNest home">
+    <svg class="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L27 7 V16 C27 23 22 27 16 29 C10 27 5 23 5 16 V7 Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="15" r="3.2" fill="#E67A2E"/></svg>
+    <span>S A F E<span class="wordmark-red">N E S T</span></span>
+  </a>
+  <div class="header-actions">
+    <button class="icon-btn" id="langBtn" type="button" title="Language / زبان" aria-label="Switch language">EN</button>
+    <button class="icon-btn" id="themeBtn" type="button" title="Dark / light mode" aria-label="Toggle dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="pill-btn pill-outline" id="headerAuthBtn" type="button" data-i18n="nav_login">Log in</button>
+    <button class="pill-btn pill-dark" id="menuBtn" type="button" aria-haspopup="true"><span data-i18n="nav_menu">Menu</span></button>
+  </div>
+</header>
+
+<!-- Full screen menu overlay -->
+<div class="menu-overlay" id="menuOverlay" hidden>
+  <div class="menu-eclipse" aria-hidden="true"></div>
+  <button class="menu-close" id="menuClose" type="button" aria-label="Close menu">&times;</button>
+  <nav class="menu-links">
+    <a href="#how" data-menu-link><span class="menu-num">01</span><span data-i18n="menu_how">How it works</span></a>
+    <a href="#features" data-menu-link><span class="menu-num">02</span><span data-i18n="menu_features">What SafeNest checks</span></a>
+    <a href="#method" data-menu-link><span class="menu-num">03</span><span data-i18n="menu_method">Our method</span></a>
+    <a href="#team" data-menu-link><span class="menu-num">04</span><span data-i18n="menu_team">Our team</span></a>
+    <a href="#pricing" data-menu-link><span class="menu-num">05</span><span data-i18n="menu_pricing">Pilot plan</span></a>
+    <a href="#contact" data-menu-link><span class="menu-num">06</span><span data-i18n="menu_contact">Talk to us</span></a>
+    <a href="#" id="menuDashboardLink"><span class="menu-num">07</span><span data-i18n="menu_dashboard">Open dashboard</span></a>
+  </nav>
+  <p class="menu-foot">Group G &middot; Innovation Entrepreneurship &middot; UMT Lahore</p>
+</div>
+
+<!-- ============ LANDING VIEW ============ -->
+<main id="landingView">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <svg class="hero-arcs" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <g class="arc-left" fill="none" stroke-linecap="round">
+        <path d="M-40 40 C 300 10, 560 90, 700 210" stroke="#1D2B2E" stroke-width="2"/>
+        <path d="M-40 110 C 280 70, 520 140, 665 245" stroke="#B4552D" stroke-width="1.6"/>
+        <path d="M-40 185 C 255 140, 480 195, 625 280" stroke="#C8102E" stroke-width="1.4"/>
+        <path d="M-40 265 C 230 215, 435 250, 585 312" stroke="#1D2B2E" stroke-width="1.1" opacity=".55"/>
+        <path d="M60 -30 C 90 130, 210 260, 380 340" stroke="#1D2B2E" stroke-width="1.3" opacity=".7"/>
+        <path d="M170 -30 C 195 105, 300 215, 445 285" stroke="#B4552D" stroke-width="1.1" opacity=".6"/>
+      </g>
+      <g class="arc-right" fill="none" stroke-linecap="round">
+        <path d="M1480 40 C 1140 10, 880 90, 740 210" stroke="#1D2B2E" stroke-width="2"/>
+        <path d="M1480 110 C 1160 70, 920 140, 775 245" stroke="#B4552D" stroke-width="1.6"/>
+        <path d="M1480 185 C 1185 140, 960 195, 815 280" stroke="#C8102E" stroke-width="1.4"/>
+        <path d="M1480 265 C 1210 215, 1005 250, 855 312" stroke="#1D2B2E" stroke-width="1.1" opacity=".55"/>
+        <path d="M1380 -30 C 1350 130, 1230 260, 1060 340" stroke="#1D2B2E" stroke-width="1.3" opacity=".7"/>
+        <path d="M1270 -30 C 1245 105, 1140 215, 995 285" stroke="#B4552D" stroke-width="1.1" opacity=".6"/>
+      </g>
+      <circle class="hero-node-glow" cx="720" cy="212" r="26" fill="#E67A2E" opacity=".28"/>
+      <circle class="hero-node" cx="720" cy="212" r="7" fill="#E67A2E"/>
+      <circle cx="720" cy="212" r="13" fill="none" stroke="#E67A2E" stroke-width="1.4"/>
+    </svg>
+    <div class="hero-inner">
+      <p class="eyebrow reveal" data-i18n="hero_eyebrow">Cybersecurity for small businesses</p>
+      <h1 class="reveal"><span data-i18n="hero_h1a">Know how safe</span><br><span data-i18n="hero_h1b">your business</span> <span class="crimson" data-i18n="hero_h1c">really is.</span></h1>
+      <p class="hero-sub reveal" data-i18n="hero_sub">Tell SafeNest about your company. We check your security, give you a score out of 100, and show simple steps to fix the weak points. In English or Urdu.</p>
+      <div class="hero-ctas reveal">
+        <button class="pill-btn pill-solid pill-lg" id="heroStartBtn" type="button" data-i18n="hero_cta1">Check my business</button>
+        <button class="pill-btn pill-outline pill-lg" id="heroDemoBtn" type="button" data-i18n="hero_cta2">See the demo</button>
+      </div>
+    </div>
+    <a class="scroll-pill" href="#how"><span data-i18n="hero_scroll">Scroll</span><span class="scroll-pill-dot" aria-hidden="true"></span></a>
+  </section>
+
+  <!-- How it works / feature rows -->
+  <section class="section" id="how">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow eyebrow-orange" data-i18n="how_eyebrow">How it works</p>
+        <h2 data-i18n="how_h2">Three simple steps.<br>No technical words.</h2>
+      </div>
+      <p class="section-intro" data-i18n="how_intro">Most small businesses do not have an IT team. SafeNest is made for owners, not engineers. You answer plain questions. We do the hard part.</p>
+    </div>
+    <div class="hairline"></div>
+
+    <article class="feature-row reveal">
+      <div class="feature-visual visual-score" aria-hidden="true">
+        <svg viewBox="0 0 520 360">
+          <circle cx="260" cy="185" r="128" fill="none" stroke="#D8CDBB" stroke-width="14"/>
+          <circle class="dial-arc" cx="260" cy="185" r="128" fill="none" stroke="#E67A2E" stroke-width="14" stroke-linecap="round" stroke-dasharray="474 804" transform="rotate(-90 260 185)"/>
+          <text x="260" y="205" text-anchor="middle" class="dial-num">59</text>
+          <text x="260" y="240" text-anchor="middle" class="dial-label">OUT OF 100</text>
+          <circle cx="392" cy="92" r="6" fill="#C8102E"/>
+        </svg>
+      </div>
+      <div class="feature-text">
+        <p class="eyebrow eyebrow-orange">01 &middot; <span data-i18n="f1_eye">Assessment</span></p>
+        <h3 data-i18n="f1_h">Answer questions about your business</h3>
+        <p class="meta-line" data-i18n="f1_meta">Business type &middot; Size &middot; Daily work</p>
+        <p data-i18n="f1_p">A shop, a clinic, and an online store face different risks. SafeNest asks questions that fit your type of business, your team size, and the tools you use every day.</p>
+        <button class="arrow-link" type="button" data-goto-auth data-i18n="f1_link">Start the assessment</button>
+      </div>
+    </article>
+
+    <article class="feature-row feature-row-flip reveal">
+      <div class="feature-visual visual-risks" aria-hidden="true">
+        <svg viewBox="0 0 520 360">
+          <g font-family="inherit">
+            <rect x="70" y="70" width="380" height="2" fill="#D8CDBB"/>
+            <circle cx="86" cy="108" r="7" fill="#C8102E"/><rect x="112" y="100" width="250" height="15" rx="7" fill="#1D2B2E"/><rect x="400" y="100" width="52" height="15" rx="7" fill="#C8102E"/>
+            <rect x="70" y="150" width="380" height="2" fill="#D8CDBB"/>
+            <circle cx="86" cy="188" r="7" fill="#E67A2E"/><rect x="112" y="180" width="200" height="15" rx="7" fill="#1D2B2E" opacity=".75"/><rect x="400" y="180" width="52" height="15" rx="7" fill="#E67A2E"/>
+            <rect x="70" y="230" width="380" height="2" fill="#D8CDBB"/>
+            <circle cx="86" cy="268" r="7" fill="#B4552D"/><rect x="112" y="260" width="150" height="15" rx="7" fill="#1D2B2E" opacity=".5"/><rect x="400" y="260" width="52" height="15" rx="7" fill="#B4552D"/>
+          </g>
+        </svg>
+      </div>
+      <div class="feature-text">
+        <p class="eyebrow eyebrow-orange">02 &middot; <span data-i18n="f2_eye">Risk priority</span></p>
+        <h3 data-i18n="f2_h">See what to fix first</h3>
+        <p class="meta-line" data-i18n="f2_meta">High &middot; Medium &middot; Low</p>
+        <p data-i18n="f2_p">You get a score out of 100 and a clear list of problems. High risk items come first, so you fix the dangerous things before the small things.</p>
+        <button class="arrow-link" type="button" data-goto-demo data-i18n="f2_link">See a sample score</button>
+      </div>
+    </article>
+
+    <article class="feature-row reveal">
+      <div class="feature-visual visual-plan" aria-hidden="true">
+        <svg viewBox="0 0 520 360">
+          <path d="M90 300 C 180 300, 200 210, 275 205 C 350 200, 365 110, 440 105" fill="none" stroke="#E67A2E" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="90" cy="300" r="9" fill="#F7F3EA" stroke="#1D2B2E" stroke-width="2.5"/>
+          <circle cx="275" cy="205" r="9" fill="#F7F3EA" stroke="#B4552D" stroke-width="2.5"/>
+          <circle cx="440" cy="105" r="11" fill="#E67A2E"/>
+          <text x="90" y="338" text-anchor="middle" class="plan-label">38</text>
+          <text x="275" y="243" text-anchor="middle" class="plan-label">52</text>
+          <text x="440" y="78" text-anchor="middle" class="plan-label plan-label-now">59</text>
+        </svg>
+      </div>
+      <div class="feature-text">
+        <p class="eyebrow eyebrow-orange">03 &middot; <span data-i18n="f3_eye">Improvement plan</span></p>
+        <h3 data-i18n="f3_h">Follow simple steps and watch your score grow</h3>
+        <p class="meta-line" data-i18n="f3_meta">Step by step &middot; Progress tracker</p>
+        <p data-i18n="f3_p">Every problem comes with plain steps to fix it. Tick steps off, check again after some weeks, and see your old score next to your new score.</p>
+        <button class="arrow-link" type="button" data-goto-demo data-i18n="f3_link">See the progress tracker</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- Manifesto -->
+  <section class="manifesto" id="manifesto">
+    <p class="manifesto-line reveal"><span class="roman">I.</span> <span data-i18n="m1a">Hackers do not only attack</span> <span class="crimson" data-i18n="m1b">big companies.</span></p>
+    <p class="manifesto-line manifesto-right reveal"><span class="roman">II.</span> <span data-i18n="m2a">A small shop with weak passwords is</span> <span class="crimson" data-i18n="m2b">an easy target.</span></p>
+    <p class="manifesto-line reveal"><span class="roman">III.</span> <span data-i18n="m3a">Security should be</span> <span class="crimson" data-i18n="m3b">simple to understand.</span></p>
+    <p class="manifesto-line manifesto-right reveal"><span class="roman">IV.</span> <span data-i18n="m4a">Your nest. Your business.</span> <span class="crimson" data-i18n="m4b">Keep it safe.</span></p>
+  </section>
+
+  <!-- Who it is for -->
+  <section class="section who" id="who">
+    <div class="who-grid">
+      <div class="reveal">
+        <p class="eyebrow eyebrow-orange" data-i18n="who_eyebrow">Who it is for</p>
+        <h2><span data-i18n="who_h2a">Made for</span> <span class="crimson" data-i18n="who_h2b">small teams</span><br><span data-i18n="who_h2c">with big dreams.</span></h2>
+      </div>
+      <div class="who-text reveal">
+        <p data-i18n="who_p1">Shops, clinics, schools, small offices, and online sellers all keep customer data now. Phone numbers, payment details, and staff accounts sit on a few computers and phones.</p>
+        <p data-i18n="who_p2">One weak password or one fake email can stop the whole business. SafeNest helps the owner see the weak points early, in plain words, before something goes wrong.</p>
+        <p data-i18n="who_p3">This is our university project, built by five students in Lahore. We are testing it with real small businesses and learning from every owner who tries it.</p>
+      </div>
+    </div>
+    <div class="hairline"></div>
+  </section>
+
+  <!-- Services hairline rows -->
+  <section class="section" id="features">
+    <p class="eyebrow eyebrow-orange reveal" data-i18n="svc_eyebrow">What SafeNest checks</p>
+    <h2 class="reveal" data-i18n="svc_h2">Everything in one place.</h2>
+    <div class="service-rows">
+      <div class="service-row reveal"><h3 data-i18n="s1_h">Security assessment and score</h3><p data-i18n="s1_p">Questions fit your business type, size, and daily digital work. You get a score out of 100 and risks sorted High, Medium, and Low.</p></div>
+      <div class="service-row reveal"><h3 data-i18n="s2_h">Network and device watch</h3><p data-i18n="s2_p">See every user and device connected to your company network, who is online, and which device looks unknown.</p></div>
+      <div class="service-row reveal"><h3 data-i18n="s3_h">Logs and suspicious activity alerts</h3><p data-i18n="s3_p">SafeNest records logins and access requests. Repeated failed logins or night time access raise an alert at once.</p></div>
+      <div class="service-row reveal"><h3 data-i18n="s4_h">Incident management</h3><p data-i18n="s4_p">Turn an alert into an incident, assign it to an analyst, add notes, and track it until it is resolved.</p></div>
+      <div class="service-row reveal"><h3 data-i18n="s5_h">Threat intelligence</h3><p data-i18n="s5_p">A live list of dangerous IP addresses, fake domains, and common attack methods, with plain advice for each one.</p></div>
+      <div class="service-row reveal"><h3 data-i18n="s6_h">Urdu and English, progress tracking</h3><p data-i18n="s6_p">Use SafeNest in Urdu or English. Check again on a set date and compare your new score with your old score.</p></div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="section method" id="method">
+    <p class="eyebrow eyebrow-orange reveal" data-i18n="method_eyebrow">Our method</p>
+    <h2 class="reveal" data-i18n="method_h2">From first check to a safer business.</h2>
+    <div class="method-line" id="methodLine" aria-hidden="true"><div class="method-line-fill"></div></div>
+    <div class="method-grid">
+      <div class="method-step reveal"><span class="method-node"></span><p class="method-label" data-i18n="step">Step</p><h3 data-i18n="ms1_h">Create company account</h3><p data-i18n="ms1_p">The company signs up, not an employee. One account for the whole business.</p></div>
+      <div class="method-step reveal"><span class="method-node"></span><p class="method-label" data-i18n="step">Step</p><h3 data-i18n="ms2_h">Tell us about your business</h3><p data-i18n="ms2_p">Type, size, city, and what you do online. This shapes your questions.</p></div>
+      <div class="method-step reveal"><span class="method-node"></span><p class="method-label" data-i18n="step">Step</p><h3 data-i18n="ms3_h">Get your score</h3><p data-i18n="ms3_p">Answer honestly. Your score and risk list appear at once.</p></div>
+      <div class="method-step reveal"><span class="method-node"></span><p class="method-label" data-i18n="step">Step</p><h3 data-i18n="ms4_h">Fix step by step</h3><p data-i18n="ms4_p">Follow the plan. Watch logs, alerts, and incidents from your dashboard.</p></div>
+      <div class="method-step reveal"><span class="method-node"></span><p class="method-label" data-i18n="step">Step</p><h3 data-i18n="ms5_h">Check again</h3><p data-i18n="ms5_p">SafeNest reminds you on your set date. Compare scores and keep improving.</p></div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section team" id="team">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow eyebrow-orange" data-i18n="team_eyebrow">Our team</p>
+        <h2 data-i18n="team_h2">Group G, five students,<br>one product.</h2>
+      </div>
+      <p class="section-intro" data-i18n="team_intro">Innovation Entrepreneurship, UMT Lahore. Mentor: Sir Fahad Irshad. Each member owns one part of SafeNest, like a real small company.</p>
+    </div>
+    <div class="hairline"></div>
+    <div class="team-rows">
+      <div class="team-row reveal"><span class="team-initials">AS</span><div><h3>Arham Sarfraz</h3><p data-i18n="role_ceo">Chief Executive Officer</p></div><p class="team-note" data-i18n="tn1">Leads the team and the business plan.</p></div>
+      <div class="team-row reveal"><span class="team-initials">AY</span><div><h3>Aneeza Yousaf</h3><p data-i18n="role_cto">Chief Technology Officer</p></div><p class="team-note" data-i18n="tn2">Owns the product and the technology choices.</p></div>
+      <div class="team-row reveal"><span class="team-initials team-initials-red">HK</span><div><h3>Hadi Kashif</h3><p data-i18n="role_cyber">Cybersecurity Manager</p></div><p class="team-note" data-i18n="tn3">Owns the security checks, risks, and alerts.</p></div>
+      <div class="team-row reveal"><span class="team-initials">MK</span><div><h3>Monaim Khalil</h3><p data-i18n="role_ops">Operations Manager</p></div><p class="team-note" data-i18n="tn4">Runs daily work, incidents, and follow ups.</p></div>
+      <div class="team-row reveal"><span class="team-initials">JF</span><div><h3>Jawaria Fazal</h3><p data-i18n="role_mkt">Marketing and Business Development Manager</p></div><p class="team-note" data-i18n="tn5">Talks to businesses and grows the pilot.</p></div>
+    </div>
+  </section>
+
+  <!-- Pilot / pricing -->
+  <section class="section pricing" id="pricing">
+    <p class="eyebrow eyebrow-orange reveal" data-i18n="price_eyebrow">Pilot plan</p>
+    <h2 class="reveal" data-i18n="price_h2">Start free. Pay only when it helps.</h2>
+    <div class="pricing-grid">
+      <div class="price-col reveal">
+        <p class="price-name" data-i18n="p1_name">Free check</p>
+        <p class="price-amount">Rs 0</p>
+        <p class="price-per" data-i18n="p1_per">for your first assessment</p>
+        <ul>
+          <li data-i18n="p1_a">Full security assessment</li>
+          <li data-i18n="p1_b">Score out of 100</li>
+          <li data-i18n="p1_c">Risk list, High to Low</li>
+          <li data-i18n="p1_d">Urdu and English</li>
+        </ul>
+        <button class="pill-btn pill-outline" type="button" data-goto-auth data-i18n="p1_btn">Start free</button>
+      </div>
+      <div class="price-col price-col-main reveal">
+        <p class="price-name"><span data-i18n="p2_name">Pilot partner</span> <span class="price-tag" data-i18n="p2_tag">For first businesses</span></p>
+        <p class="price-amount">Rs 1,999</p>
+        <p class="price-per" data-i18n="p2_per">per month, first 3 months</p>
+        <ul>
+          <li data-i18n="p2_a">Everything in Free check</li>
+          <li data-i18n="p2_b">Step by step improvement plan</li>
+          <li data-i18n="p2_c">Logs, alerts, and incidents</li>
+          <li data-i18n="p2_d">Monthly reassessment reminder</li>
+          <li data-i18n="p2_e">Help from our team on call</li>
+        </ul>
+        <button class="pill-btn pill-solid" type="button" data-goto-contact data-i18n="p2_btn">Join the pilot</button>
+      </div>
+      <div class="price-col reveal">
+        <p class="price-name" data-i18n="p3_name">Growing business</p>
+        <p class="price-amount">Rs 4,999</p>
+        <p class="price-per" data-i18n="p3_per">per month, up to 50 staff</p>
+        <ul>
+          <li data-i18n="p3_a">Everything in Pilot partner</li>
+          <li data-i18n="p3_b">Threat intelligence updates</li>
+          <li data-i18n="p3_c">Analyst scoreboard</li>
+          <li data-i18n="p3_d">Priority support</li>
+        </ul>
+        <button class="pill-btn pill-outline" type="button" data-goto-contact data-i18n="p3_btn">Talk to us</button>
+      </div>
+    </div>
+    <p class="pricing-note reveal" data-i18n="price_note">Student pilot prices for testing with real businesses. No card needed to start.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <p class="eyebrow eyebrow-orange reveal" data-i18n="faq_eyebrow">Questions</p>
+    <h2 class="reveal" data-i18n="faq_h2">Owners ask us this.</h2>
+    <div class="faq-list">
+      <details class="reveal"><summary data-i18n="q1">I am not technical. Can I use SafeNest?</summary><p data-i18n="a1">Yes. Questions are in plain words, in English or Urdu. Every fix step says exactly what to do, one step at a time.</p></details>
+      <details class="reveal"><summary data-i18n="q2">Who makes the account, me or my staff?</summary><p data-i18n="a2">The company makes one account. The owner or manager controls it. Staff devices and users appear inside the dashboard.</p></details>
+      <details class="reveal"><summary data-i18n="q3">What does the score mean?</summary><p data-i18n="a3">The score is out of 100. Higher is safer. Under 50 needs urgent work. 50 to 75 is improving. Above 75 is a strong base for a small business.</p></details>
+      <details class="reveal"><summary data-i18n="q4">How often should I check again?</summary><p data-i18n="a4">Every month is good for most small businesses. SafeNest lets you set a date and reminds you when it is time.</p></details>
+      <details class="reveal"><summary data-i18n="q5">Is my business data safe with you?</summary><p data-i18n="a5">This class demo saves data only in your own browser. A real launch will use a secure server, strong login, and clear privacy rules. We will say that plainly before any business pays.</p></details>
+    </div>
+  </section>
+
+  <!-- Dark finale: stats + contact -->
+  <section class="finale" id="contact" data-dark>
+    <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
+    <div class="finale-inner">
+      <div class="eclipse" aria-hidden="true"></div>
+      <p class="eyebrow eyebrow-peach reveal" data-i18n="fin_eyebrow">Start today</p>
+      <h2 class="finale-h reveal"><span data-i18n="fin_h2a">Your first check is free.</span><br><span data-i18n="fin_h2b">Your peace of mind is not.</span></h2>
+
+      <div class="stats-row reveal">
+        <div class="stat"><p class="stat-num"><span data-count="100">0</span></p><p class="stat-label" data-i18n="st1">Score out of</p></div>
+        <div class="stat"><p class="stat-num"><span data-count="16">0</span></p><p class="stat-label" data-i18n="st2">Security checks</p></div>
+        <div class="stat"><p class="stat-num"><span data-count="2">0</span></p><p class="stat-label" data-i18n="st3">Languages, Urdu + English</p></div>
+        <div class="stat"><p class="stat-num"><span data-count="5">0</span></p><p class="stat-label" data-i18n="st4">Students building it</p></div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <h3 data-i18n="cf_h">Ask for a demo or join the pilot</h3>
+        <div class="cf-grid">
+          <label><span data-i18n="cf_name">Your name</span><input type="text" id="cfName" autocomplete="name" required></label>
+          <label><span data-i18n="cf_company">Company name</span><input type="text" id="cfCompany" autocomplete="organization" required></label>
+          <label><span data-i18n="cf_email">Email</span><input type="email" id="cfEmail" autocomplete="email" required></label>
+          <label><span data-i18n="cf_phone">Phone (optional)</span><input type="tel" id="cfPhone" autocomplete="tel"></label>
+        </div>
+        <label class="cf-msg"><span data-i18n="cf_msg">What does your business do?</span><textarea id="cfMessage" rows="3" required></textarea></label>
+        <p class="form-error" id="cfError" hidden></p>
+        <p class="form-success" id="cfSuccess" hidden></p>
+        <button class="pill-btn pill-cream pill-lg" type="submit" data-i18n="cf_btn">Send enquiry</button>
+      </form>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-planet" aria-hidden="true"></div>
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">S A F E<span class="crimson">N E S T</span></p>
+          <p class="footer-note" data-i18n="foot_note">Simple cybersecurity for small businesses in Pakistan. English and Urdu.</p>
+        </div>
+        <div>
+          <p class="footer-head" data-i18n="foot_explore">Explore</p>
+          <a href="#how" data-i18n="menu_how">How it works</a>
+          <a href="#features" data-i18n="menu_features">What SafeNest checks</a>
+          <a href="#pricing" data-i18n="menu_pricing">Pilot plan</a>
+          <a href="#team" data-i18n="menu_team">Our team</a>
+        </div>
+        <div>
+          <p class="footer-head" data-i18n="foot_project">Project</p>
+          <p>Group G &middot; UMT Lahore</p>
+          <p>Innovation Entrepreneurship</p>
+          <p data-i18n="foot_mentor">Mentor: Sir Fahad Irshad</p>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>&copy; 2026 SafeNest, Group G. <span data-i18n="foot_legal">University prototype for class demo.</span></span>
+        <span class="a11y-controls">
+          <button type="button" id="pauseAnimBtn" data-i18n="a11y_pause">Pause animations</button>
+          <button type="button" id="bigTextBtn" data-i18n="a11y_text">Larger text</button>
+        </span>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<!-- ============ AUTH VIEW ============ -->
+<main id="authView" hidden>
+  <section class="auth-wrap">
+    <div class="auth-card">
+      <p class="eyebrow eyebrow-orange" data-i18n="auth_eyebrow">Company account</p>
+      <h2 id="authTitle" data-i18n="auth_login_h">Welcome back</h2>
+      <p class="auth-sub" id="authSub" data-i18n="auth_login_sub">Log in with your company email to open your dashboard.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tabLogin" class="auth-tab is-active" data-i18n="nav_login">Log in</button>
+        <button type="button" id="tabSignup" class="auth-tab" data-i18n="auth_signup">Create account</button>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <label class="field"><span data-i18n="f_email">Company email</span>
+          <input type="email" id="loginEmail" autocomplete="email" placeholder="owner@yourcompany.pk" required></label>
+        <label class="field"><span data-i18n="f_password">Password</span>
+          <span class="pw-wrap"><input type="password" id="loginPassword" autocomplete="current-password" required>
+          <button type="button" class="pw-toggle" data-pw-toggle="loginPassword" aria-label="Show password">Show</button></span></label>
+        <p class="form-error" id="loginError" hidden></p>
+        <button class="pill-btn pill-solid pill-lg auth-submit" type="submit" data-i18n="nav_login">Log in</button>
+      </form>
+
+      <form id="signupForm" novalidate hidden>
+        <label class="field"><span data-i18n="f_company">Company name</span>
+          <input type="text" id="signupCompany" autocomplete="organization" placeholder="Example: Noor Traders" required></label>
+        <label class="field"><span data-i18n="f_email">Company email</span>
+          <input type="email" id="signupEmail" autocomplete="email" placeholder="owner@yourcompany.pk" required></label>
+        <label class="field"><span data-i18n="f_password">Password</span>
+          <span class="pw-wrap"><input type="password" id="signupPassword" autocomplete="new-password" required>
+          <button type="button" class="pw-toggle" data-pw-toggle="signupPassword" aria-label="Show password">Show</button></span>
+          <small data-i18n="f_pw_hint">At least 8 characters. Use a password you do not use elsewhere.</small></label>
+        <p class="form-error" id="signupError" hidden></p>
+        <button class="pill-btn pill-solid pill-lg auth-submit" type="submit" data-i18n="auth_signup">Create account</button>
+      </form>
+
+      <div class="auth-divider"><span data-i18n="auth_or">or</span></div>
+      <button class="pill-btn pill-outline pill-lg auth-submit" id="demoLoginBtn" type="button" data-i18n="auth_demo">Open demo account (for presentation)</button>
+      <p class="auth-note" data-i18n="auth_note">Demo company: Noor Traders, Lahore. Sample data, clearly marked. Nothing leaves this browser.</p>
+      <button class="arrow-link" type="button" id="authBackBtn" data-i18n="auth_back">Back to home page</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ APP / DASHBOARD VIEW ============ -->
+<main id="appView" hidden>
+  <div class="app-shell">
+    <aside class="app-side">
+      <div class="app-company">
+        <img id="sidePic" class="side-pic" alt="" hidden>
+        <span class="side-pic-fallback" id="sidePicFallback">SN</span>
+        <div>
+          <p class="app-company-name" id="sideCompany">Company</p>
+          <p class="app-company-meta" id="sideMeta">SafeNest dashboard</p>
+        </div>
+      </div>
+      <nav class="app-nav" id="appNav">
+        <button type="button" data-panel="overview" class="is-active"><span data-i18n="d_overview">Overview</span></button>
+        <button type="button" data-panel="assessment"><span data-i18n="d_assessment">Assessment</span></button>
+        <button type="button" data-panel="plan"><span data-i18n="d_plan">Plan and progress</span></button>
+        <button type="button" data-panel="network"><span data-i18n="d_network">Network users</span></button>
+        <button type="button" data-panel="logs"><span data-i18n="d_logs">Logs and alerts</span><span class="nav-badge" id="alertBadge" hidden>0</span></button>
+        <button type="button" data-panel="incidents"><span data-i18n="d_incidents">Incidents</span></button>
+        <button type="button" data-panel="threats"><span data-i18n="d_threats">Threat intelligence</span></button>
+        <button type="button" data-panel="scoreboard"><span data-i18n="d_scoreboard">Analyst scoreboard</span></button>
+        <button type="button" data-panel="profile"><span data-i18n="d_profile">Profile and settings</span></button>
+        <button type="button" data-panel="help"><span data-i18n="d_help">Help and support</span></button>
+      </nav>
+      <div class="app-side-foot">
+        <button type="button" class="side-link" id="backHomeBtn" data-i18n="d_home">View home page</button>
+        <button type="button" class="side-link" id="logoutBtn" data-i18n="d_logout">Log out</button>
+      </div>
+    </aside>
+
+    <section class="app-main">
+      <div class="app-topbar">
+        <div class="topbar-search">
+          <input type="search" id="globalSearch" data-i18n-ph="d_search" placeholder="Search users, logs, incidents...">
+        </div>
+        <select id="dateFilter" aria-label="Date filter">
+          <option value="all" data-i18n="df_all">All dates</option>
+          <option value="today" data-i18n="df_today">Today</option>
+          <option value="7" data-i18n="df_7">Last 7 days</option>
+          <option value="30" data-i18n="df_30">Last 30 days</option>
+        </select>
+        <button class="tool-btn" id="refreshBtn" type="button" title="Refresh"><span data-i18n="d_refresh">Refresh</span></button>
+        <button class="tool-btn" id="fullscreenBtn" type="button" title="Full screen"><span data-i18n="d_full">Full screen</span></button>
+        <div class="notif-wrap">
+          <button class="tool-btn" id="notifBtn" type="button"><span data-i18n="d_notif">Notifications</span><span class="nav-badge" id="notifBadge" hidden>0</span></button>
+          <div class="notif-panel" id="notifPanel" hidden>
+            <div class="notif-head"><strong data-i18n="d_notif">Notifications</strong>
+              <button type="button" id="markAllReadBtn" data-i18n="d_mark_read">Mark all as read</button></div>
+            <div id="notifList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="reminderBanner" class="reminder-banner" hidden></div>
+      <div id="panelHost"></div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
