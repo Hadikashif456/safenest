@@ -67,7 +67,7 @@ const I18N = {
     q3:"What does the score mean?", a3:"The score is out of 100. Higher is safer. Under 50 needs urgent work. 50 to 75 is improving. Above 75 is a strong base for a small business.",
     q4:"How often should I check again?", a4:"Every month is good for most small businesses. SafeNest lets you set a date and reminds you when it is time.",
     q5:"Is my business data safe with you?", a5:"This class demo saves data only in your own browser. A real launch will use a secure server, strong login, and clear privacy rules. We will say that plainly before any business pays.",
-    fin_eyebrow:"Start today", fin_h2a:"Your first check is free.", fin_h2b:"Your peace of mind is not.",
+    fin_eyebrow:"Start today", fin_h2a:"Your first check is free.", fin_h2b:"Start tonight.",
     st1:"Score out of", st2:"Security checks", st3:"Languages, Urdu + English", st4:"Students building it",
     cf_h:"Ask for a demo or join the pilot", cf_name:"Your name", cf_company:"Company name",
     cf_email:"Email", cf_phone:"Phone (optional)", cf_msg:"What does your business do?", cf_btn:"Send enquiry",
@@ -75,6 +75,44 @@ const I18N = {
     foot_explore:"Explore", foot_project:"Project", foot_mentor:"Mentor: Sir Fahad Irshad",
     foot_legal:"University prototype for class demo.",
     a11y_pause:"Pause animations", a11y_resume:"Resume animations", a11y_text:"Larger text", a11y_text_off:"Normal text",
+    menu_manifesto:"Why SafeNest", menu_faq:"Questions", menu_prefs:"Preferences",
+    menu_lang:"Language", menu_theme:"Dark mode", pref_on:"On", pref_off:"Off",
+    promo_a:"Free first check", promo_b:"Your score out of 100",
+    works_h2a:"The product,", works_h2b:"screen by screen",
+    w1_h:"Your score, at a glance", w1_meta:"Score \u00b7 High risks \u00b7 Open alerts",
+    w1_seals:"Score, risks and alerts on one screen", w2_seals:"Old score next to new score",
+    w3_h:"Strange activity does not hide", w3_meta:"Failed logins \u00b7 Night access \u00b7 Unknown devices",
+    w3_seals:"Alerts you can act on the same day", w3_link:"See the alerts",
+    w4_eye:"Urdu and English", w4_h:"Your language, your dashboard",
+    w4_meta:"Urdu \u00b7 English \u00b7 Plain words",
+    w4_p:"Switch the whole dashboard to Urdu with one tap. Questions, risks, and fix steps all follow. No technical words, in either language.",
+    w4_seals:"Two languages, one clear score",
+    manifesto_eyebrow:"Why SafeNest",
+    m1_h:"One business. One score.",
+    m1_p:"Hackers do not only attack big companies. Every business gets one clear number, so the owner knows where he stands.",
+    m2_h:"Fix the dangerous first.",
+    m2_p:"A small shop with weak passwords is an easy target. High risks come first, small things later. No long scary lists.",
+    m3_h:"Plain words. No fear.",
+    m3_p:"Security should be simple to understand. Urdu or English, every step says exactly what to do.",
+    m4_h:"Your nest.", m4_h2:"Keep it safe.",
+    m4_p:"Check again every month. Watch the score grow. Your business, protected like a nest.",
+    who_p1a:"Shops, clinics, schools, small offices, and online sellers",
+    who_p1b:"all keep customer data now. Phone numbers, payment details, and staff accounts sit on a few computers and phones.",
+    who_p2a:"One weak password or one fake email",
+    who_p2b:"can stop the whole business. SafeNest helps the owner see the weak points early, in plain words, before something goes wrong.",
+    s1_pa:"Questions fit your business type, size, and daily digital work.",
+    s1_pb:"You get a score out of 100 and risks sorted High, Medium, and Low.",
+    s2_pa:"See every user and device",
+    s2_pb:"connected to your company network, who is online, and which device looks unknown.",
+    s3_pa:"Repeated failed logins or night time access",
+    s3_pb:"raise an alert at once. SafeNest records every login and access request.",
+    s4_pa:"Turn an alert into an incident,",
+    s4_pb:"assign it to an analyst, add notes, and track it until it is resolved.",
+    s5_pa:"Dangerous IP addresses, fake domains,",
+    s5_pb:"and common attack methods, with plain advice for each one.",
+    s6_pa:"Check again on a set date",
+    s6_pb:"and compare your new score with your old score, in Urdu or English.",
+    foot_photo:"Hands photo: cottonbro studio, Pexels.",
     auth_eyebrow:"Company account", auth_login_h:"Welcome back",
     auth_login_sub:"Log in with your company email to open your dashboard.",
     auth_signup_h:"Create your company account",
@@ -157,7 +195,7 @@ const I18N = {
     q3:"اسکور کا کیا مطلب ہے؟", a3:"اسکور 100 میں سے ہوتا ہے۔ زیادہ مطلب زیادہ محفوظ۔ 50 سے کم پر فوری کام چاہیے۔ 50 سے 75 بہتری ہے۔ 75 سے اوپر چھوٹے کاروبار کے لیے مضبوط بنیاد ہے۔",
     q4:"دوبارہ کب جانچوں؟", a4:"زیادہ تر چھوٹے کاروباروں کے لیے ہر مہینہ اچھا ہے۔ SafeNest تاریخ مقرر کرنے دیتا ہے اور وقت پر یاد دلاتا ہے۔",
     q5:"کیا میرے کاروبار کا ڈیٹا آپ کے پاس محفوظ ہے؟", a5:"یہ کلاس ڈیمو ڈیٹا صرف آپ کے اپنے براؤزر میں رکھتا ہے۔ اصل لانچ میں محفوظ سرور، مضبوط لاگ ان اور صاف پرائیویسی اصول ہوں گے۔ کوئی کاروبار ادائیگی کرے، اس سے پہلے ہم یہ صاف بتائیں گے۔",
-    fin_eyebrow:"آج شروع کریں", fin_h2a:"آپ کی پہلی جانچ مفت ہے۔", fin_h2b:"آپ کا سکون نہیں۔",
+    fin_eyebrow:"آج شروع کریں", fin_h2a:"آپ کی پہلی جانچ مفت ہے۔", fin_h2b:"آج رات شروع کریں۔",
     st1:"اسکور، کل", st2:"سیکیورٹی جانچیں", st3:"زبانیں، اردو + انگریزی", st4:"طلبہ بنا رہے ہیں",
     cf_h:"ڈیمو مانگیں یا پائلٹ میں شامل ہوں", cf_name:"آپ کا نام", cf_company:"کمپنی کا نام",
     cf_email:"ای میل", cf_phone:"فون (اختیاری)", cf_msg:"آپ کا کاروبار کیا کرتا ہے؟", cf_btn:"درخواست بھیجیں",
@@ -165,6 +203,44 @@ const I18N = {
     foot_explore:"دیکھیں", foot_project:"پروجیکٹ", foot_mentor:"رہنما: سر فہد ارشاد",
     foot_legal:"کلاس ڈیمو کے لیے یونیورسٹی پروٹوٹائپ۔",
     a11y_pause:"حرکت روکیں", a11y_resume:"حرکت جاری کریں", a11y_text:"بڑا متن", a11y_text_off:"عام متن",
+    menu_manifesto:"SafeNest کیوں", menu_faq:"سوالات", menu_prefs:"ترجیحات",
+    menu_lang:"زبان", menu_theme:"ڈارک موڈ", pref_on:"آن", pref_off:"آف",
+    promo_a:"پہلی جانچ مفت", promo_b:"آپ کا اسکور، کل 100",
+    works_h2a:"پروڈکٹ،", works_h2b:"اسکرین بہ اسکرین",
+    w1_h:"آپ کا اسکور، ایک نظر میں", w1_meta:"اسکور · زیادہ خطرات · کھلے الرٹ",
+    w1_seals:"اسکور، خطرات اور الرٹ ایک اسکرین پر", w2_seals:"پرانا اسکور نئے اسکور کے ساتھ",
+    w3_h:"مشکوک سرگرمی چھپ نہیں سکتی", w3_meta:"ناکام لاگ ان · رات کی رسائی · نامعلوم ڈیوائس",
+    w3_seals:"وہ الرٹ جن پر اسی دن عمل ہو", w3_link:"الرٹ دیکھیں",
+    w4_eye:"اردو اور انگریزی", w4_h:"آپ کی زبان، آپ کا ڈیش بورڈ",
+    w4_meta:"اردو · انگریزی · آسان الفاظ",
+    w4_p:"ایک ٹیپ سے پورا ڈیش بورڈ اردو میں کریں۔ سوال، خطرات اور قدم سب بدل جاتے ہیں۔ کسی بھی زبان میں مشکل الفاظ نہیں۔",
+    w4_seals:"دو زبانیں، ایک صاف اسکور",
+    manifesto_eyebrow:"SafeNest کیوں",
+    m1_h:"ایک کاروبار۔ ایک اسکور۔",
+    m1_p:"ہیکر صرف بڑی کمپنیوں پر حملہ نہیں کرتے۔ ہر کاروبار کو ایک صاف نمبر ملتا ہے، تاکہ مالک کو پتا ہو وہ کہاں کھڑا ہے۔",
+    m2_h:"خطرناک چیز پہلے ٹھیک کریں۔",
+    m2_p:"کمزور پاس ورڈ والی چھوٹی دکان آسان ہدف ہے۔ زیادہ خطرات پہلے، چھوٹی چیزیں بعد میں۔ لمبی ڈراؤنی فہرست نہیں۔",
+    m3_h:"آسان الفاظ۔ کوئی خوف نہیں۔",
+    m3_p:"سیکیورٹی سمجھنا آسان ہونا چاہیے۔ اردو یا انگریزی، ہر قدم صاف بتاتا ہے کہ کیا کرنا ہے۔",
+    m4_h:"آپ کا گھونسلا۔", m4_h2:"اسے محفوظ رکھیں۔",
+    m4_p:"ہر مہینے دوبارہ جانچیں۔ اسکور بڑھتا دیکھیں۔ آپ کا کاروبار، گھونسلے کی طرح محفوظ۔",
+    who_p1a:"دکانیں، کلینک، اسکول، چھوٹے دفتر اور آن لائن بیچنے والے",
+    who_p1b:"سب اب گاہکوں کا ڈیٹا رکھتے ہیں۔ فون نمبر، ادائیگی کی تفصیل اور عملے کے اکاؤنٹ چند کمپیوٹروں اور فونوں پر ہوتے ہیں۔",
+    who_p2a:"ایک کمزور پاس ورڈ یا ایک جعلی ای میل",
+    who_p2b:"پورا کاروبار روک سکتی ہے۔ SafeNest مالک کو کمزوریاں پہلے، آسان الفاظ میں، دکھاتا ہے۔",
+    s1_pa:"سوال آپ کے کاروبار کی قسم، سائز اور روز کے ڈیجیٹل کام کے حساب سے ہوتے ہیں۔",
+    s1_pb:"اسکور 100 میں سے ملتا ہے اور خطرات زیادہ، درمیانے اور کم میں بٹے ہوتے ہیں۔",
+    s2_pa:"ہر صارف اور ڈیوائس کو دیکھیں",
+    s2_pb:"جو آپ کے نیٹ ورک سے جڑی ہے، کون آن لائن ہے اور کون سی ڈیوائس نامعلوم لگتی ہے۔",
+    s3_pa:"بار بار ناکام لاگ ان یا رات کی رسائی",
+    s3_pb:"پر فوراً الرٹ آتا ہے۔ SafeNest ہر لاگ ان اور رسائی کی درخواست ریکارڈ کرتا ہے۔",
+    s4_pa:"الرٹ کو واقعہ بنائیں،",
+    s4_pb:"کسی تجزیہ کار کو دیں، نوٹ لکھیں، اور حل ہونے تک نظر رکھیں۔",
+    s5_pa:"خطرناک آئی پی ایڈریس، جعلی ڈومین",
+    s5_pb:"اور عام حملوں کے طریقے، ہر ایک کے ساتھ آسان مشورہ۔",
+    s6_pa:"مقررہ تاریخ پر دوبارہ جانچیں",
+    s6_pb:"اور نیا اسکور پرانے سے ملائیں، اردو یا انگریزی میں۔",
+    foot_photo:"ہاتھوں کی تصویر: cottonbro studio، Pexels۔",
     auth_eyebrow:"کمپنی اکاؤنٹ", auth_login_h:"خوش آمدید",
     auth_login_sub:"ڈیش بورڈ کھولنے کے لیے کمپنی ای میل سے لاگ ان کریں۔",
     auth_signup_h:"اپنی کمپنی کا اکاؤنٹ بنائیں",
@@ -897,13 +973,42 @@ function applyI18n(){
   $("#pauseAnimBtn").classList.toggle("is-on", !!state.prefs.pause);
   $("#bigTextBtn").textContent = state.prefs.bigText ? t("a11y_text_off") : t("a11y_text");
   $("#bigTextBtn").classList.toggle("is-on", !!state.prefs.bigText);
+  syncA11y();
   updateHeaderAuth();
   if(ui.view === "app") renderApp();
 }
+function syncA11y(){
+  const pauseBtn = $("#pauseBtn"), textBtn = $("#textBtn");
+  if(pauseBtn){
+    pauseBtn.classList.toggle("is-paused", !!state.prefs.pause);
+    pauseBtn.title = state.prefs.pause ? t("a11y_resume") : t("a11y_pause");
+    pauseBtn.setAttribute("aria-label", pauseBtn.title);
+  }
+  if(textBtn){
+    textBtn.textContent = state.prefs.bigText ? "A-" : "A+";
+    textBtn.classList.toggle("is-on", !!state.prefs.bigText);
+    textBtn.title = state.prefs.bigText ? t("a11y_text_off") : t("a11y_text");
+    textBtn.setAttribute("aria-label", textBtn.title);
+  }
+  const setVal = (id,v)=>{ const el=$(id); if(el) el.textContent = v; };
+  setVal("#menuLangVal", lang()==="ur" ? "اردو" : "English");
+  setVal("#menuThemeVal", state.prefs.theme==="dark" ? t("pref_on") : t("pref_off"));
+  setVal("#menuPauseVal", state.prefs.pause ? t("pref_on") : t("pref_off"));
+  setVal("#menuTextVal", state.prefs.bigText ? t("pref_on") : t("pref_off"));
+}
+function toggleLang(){ state.prefs.lang = lang()==="ur" ? "en" : "ur"; save(); applyI18n(); }
+function toggleTheme(){
+  state.prefs.theme = state.prefs.theme==="dark" ? "light" : "dark";
+  save(); applyPrefs(); syncA11y();
+  if(ui.view==="app") renderApp();
+}
+function togglePause(){ state.prefs.pause = !state.prefs.pause; save(); applyPrefs(); applyI18n(); }
+function toggleBigText(){ state.prefs.bigText = !state.prefs.bigText; save(); applyPrefs(); applyI18n(); }
 function applyPrefs(){
   document.documentElement.dataset.theme = state.prefs.theme;
   document.body.classList.toggle("pause-anim", !!state.prefs.pause);
   document.documentElement.classList.toggle("big-text", !!state.prefs.bigText);
+  if(state.prefs.pause) cancelInertia();
 }
 
 /* ---------- Views ---------- */
@@ -913,6 +1018,7 @@ function showView(view){
   $("#authView").hidden = view !== "auth";
   $("#appView").hidden = view !== "app";
   document.body.classList.toggle("in-app", view !== "landing");
+  cancelInertia(); smoothY = 0;
   window.scrollTo({top:0});
   updateHeaderAuth();
   if(view === "app") renderApp();
@@ -923,39 +1029,162 @@ function updateHeaderAuth(){
   btn.textContent = me() ? t("nav_dashboard") : t("nav_login");
 }
 
-/* ---------- Landing motion: tube, header, reveals, stars, counters ---------- */
-function onScroll(){
-  const doc = document.documentElement;
-  const max = doc.scrollHeight - innerHeight;
-  const pct = max > 0 ? Math.min(1, scrollY / max) : 0;
-  $("#tubeFill").style.height = (pct*100) + "%";
-  $("#tubeNode").style.top = (pct*100) + "%";
-  $("#siteHeader").classList.toggle("is-scrolled", scrollY > 40);
+/* ---------- Landing motion v2: inertia scroll + scrub engine ----------
+   Wheel scrolling is lerped (buttery), every reveal is scrubbed to
+   scroll position, hero hands separate under the rising sheet.
+   Touch, keyboard, scrollbar, pause and reduced-motion stay native. */
+const reducedMQ = matchMedia("(prefers-reduced-motion: reduce)");
+let smoothY = 0, scrubEls = [], scrubCleared = false;
+const inertia = {target:0, raf:0, active:false, expected:0};
+const clamp01 = v => Math.max(0, Math.min(1, v));
+function motionOff(){ return !!state.prefs.pause || reducedMQ.matches; }
+function maxScroll(){ return Math.max(0, document.documentElement.scrollHeight - innerHeight); }
+function cancelInertia(){
+  if(inertia.raf) cancelAnimationFrame(inertia.raf);
+  inertia.raf = 0; inertia.active = false; inertia.target = scrollY;
 }
-let revealIO = null;
-function observeReveals(){
-  if(!revealIO){
-    revealIO = new IntersectionObserver(entries=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){
-          e.target.classList.add("is-in");
-          if(e.target.id === "methodLine") e.target.classList.add("is-in");
-          $$("[data-count]", e.target).forEach(countUp);
-          if(e.target.hasAttribute("data-count")) countUp(e.target);
-          revealIO.unobserve(e.target);
-        }
-      });
-    },{threshold:.16});
+function animateScroll(){
+  if(inertia.raf) return;
+  const step = ()=>{
+    const d = inertia.target - scrollY;
+    if(Math.abs(d) < .6){ scrollTo(0, inertia.target); inertia.raf = 0; inertia.active = false; return; }
+    inertia.expected = scrollY + d * .085;
+    scrollTo(0, inertia.expected);
+    inertia.raf = requestAnimationFrame(step);
+  };
+  inertia.raf = requestAnimationFrame(step);
+}
+function smoothScrollTo(y){
+  y = Math.max(0, Math.min(maxScroll(), y));
+  if(motionOff()){ cancelInertia(); scrollTo(0, y); return; }
+  if(!inertia.active) inertia.target = scrollY;
+  inertia.active = true; inertia.target = y; animateScroll();
+}
+function smoothScrollToEl(el){
+  if(!el) return;
+  smoothScrollTo(el.getBoundingClientRect().top + scrollY - 70);
+}
+function onWheel(e){
+  if(ui.view !== "landing" || motionOff() || e.ctrlKey) return;
+  if(!$("#menuOverlay").hidden) return;
+  if(matchMedia("(pointer: coarse)").matches) return;
+  if(e.target.closest("input,textarea,select,.menu-overlay,.notif-panel")) return;
+  e.preventDefault();
+  const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1;
+  if(!inertia.active) inertia.target = scrollY;
+  inertia.active = true;
+  inertia.target = Math.max(0, Math.min(maxScroll(), inertia.target + e.deltaY * unit));
+  animateScroll();
+}
+function onScroll(){
+  $("#siteHeader").classList.toggle("is-scrolled", scrollY > 40);
+  if(inertia.active && Math.abs(scrollY - inertia.expected) > 70 && Math.abs(scrollY - inertia.target) > 70){
+    cancelInertia(); /* scrollbar drag or find-in-page took over */
   }
-  $$(".reveal:not(.is-in), #methodLine, [data-count]").forEach(el=>revealIO.observe(el));
-  /* Header inverts over dark sections */
-  const darkIO = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting) $("#siteHeader").classList.add("is-dark");
-      else if(e.boundingClientRect.top > 90) $("#siteHeader").classList.remove("is-dark");
-    });
-  },{rootMargin:"-70px 0px -85% 0px"});
-  $$("[data-dark]").forEach(el=>darkIO.observe(el));
+  if(!inertia.active) inertia.target = scrollY;
+}
+function cacheScrub(){
+  scrubEls = $$("[data-scrub]").map(el=>({
+    el, type:el.dataset.scrub,
+    dir:+(el.dataset.dir || 0), speed:parseFloat(el.dataset.speed || 0)
+  }));
+}
+let counterIO = null;
+function observeReveals(){
+  cacheScrub();
+  if(!counterIO){
+    counterIO = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ countUp(e.target); counterIO.unobserve(e.target); }
+      });
+    },{threshold:.35});
+  }
+  $$("[data-count]").forEach(el=>counterIO.observe(el));
+}
+function clearScrub(){
+  scrubEls.forEach(({el})=>{ el.style.transform = ""; el.style.opacity = ""; });
+  ["#handRobot","#handHuman","#heroInner","#finaleHand","#eclipse"].forEach(sel=>{
+    const el = $(sel); if(el){ el.style.transform = ""; el.style.opacity = ""; }
+  });
+  const draw = $("#methodDraw"); if(draw) draw.style.strokeDashoffset = "0";
+}
+function scrubFrame(){
+  requestAnimationFrame(scrubFrame);
+  if(ui.view !== "landing") return;
+  const vh = innerHeight, max = maxScroll();
+  smoothY += (scrollY - smoothY) * (motionOff() ? 1 : .17);
+  if(Math.abs(scrollY - smoothY) < .08) smoothY = scrollY;
+  const pct = max > 0 ? clamp01(smoothY / max) : 0;
+  $("#tubeFill").style.height = (pct * 100) + "%";
+  $("#tubeNode").style.top = (pct * 100) + "%";
+  const finale = $("#contact");
+  if(finale){
+    const fr = finale.getBoundingClientRect();
+    $("#siteHeader").classList.toggle("is-dark", fr.top < 84 && fr.bottom > 84);
+  }
+  if(motionOff()){
+    if(!scrubCleared){ clearScrub(); scrubCleared = true; }
+    return;
+  }
+  scrubCleared = false;
+  /* Hero: hands separate, headline scales and ghosts under the sheet */
+  const hp = clamp01(smoothY / (vh * .92));
+  const robot = $("#handRobot"), human = $("#handHuman"), inner = $("#heroInner");
+  if(robot) robot.style.transform =
+    `translate3d(${-hp * 110}px, ${-hp * 150}px, 0) rotate(${-hp * 2.4}deg)`;
+  if(human) human.style.transform =
+    `translate3d(${hp * 95}px, ${hp * 74}px, 0) rotate(${hp * 1.8}deg)`;
+  if(inner){
+    inner.style.transform = `translate3d(0, ${hp * 86}px, 0) scale(${1 - hp * .055})`;
+    inner.style.opacity = String(1 - hp * .94);
+  }
+  const spark = $("#heroSpark");
+  if(spark) spark.style.opacity = String(clamp01(1 - hp * 2.4));
+  ["#scrollPill","#promoPill"].forEach(sel=>{
+    const el = $(sel); if(!el) return;
+    el.style.opacity = String(clamp01(1 - hp * 3.2));
+    el.style.pointerEvents = hp > .3 ? "none" : "";
+  });
+  /* Section elements */
+  const rtl = document.documentElement.dir === "rtl" ? -1 : 1;
+  scrubEls.forEach(({el, type, dir, speed})=>{
+    const r = el.getBoundingClientRect();
+    if(r.bottom < -240 || r.top > vh + 240) return;
+    if(type === "parallax"){
+      const delta = (r.top + r.height / 2 - vh / 2) * speed;
+      el.style.transform = `translate3d(0, ${delta.toFixed(1)}px, 0)`;
+      el.style.opacity = "1";
+      return;
+    }
+    const enter = clamp01((vh * .97 - r.top) / (vh * .6));
+    const e = 1 - Math.pow(1 - enter, 2.2);
+    if(type === "slide"){
+      const x = dir * rtl * (1 - e) * 170;
+      const y = (1 - e) * 34 - clamp01((vh * .3 - r.bottom) / vh) * 26;
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    }else{
+      el.style.transform = `translate3d(0, ${((1 - e) * 82).toFixed(1)}px, 0)`;
+    }
+    el.style.opacity = String(Math.max(0, Math.min(1, e * 1.15)));
+  });
+  /* Method tube draws across and down the right side */
+  const frame = $("#methodFrame"), draw = $("#methodDraw");
+  if(frame){
+    const r = frame.getBoundingClientRect();
+    const p = clamp01((vh * .88 - r.top) / Math.max(240, r.height * .95));
+    if(draw) draw.style.strokeDashoffset = String(100 * (1 - p));
+    frame.style.setProperty("--method-p", (p * 100) + "%");
+  }
+  /* Finale hand and eclipse drift */
+  if(finale){
+    const r = finale.getBoundingClientRect();
+    const p = clamp01((vh - r.top) / (vh + r.height));
+    const hand = $("#finaleHand"), eclipse = $("#eclipse");
+    if(hand) hand.style.transform =
+      `translate3d(0, ${((.5 - p) * 110).toFixed(1)}px, 0) rotate(${((p - .5) * -4).toFixed(2)}deg)`;
+    if(eclipse) eclipse.style.transform =
+      `translateX(-50%) scale(${(1 + p * .07).toFixed(3)})`;
+  }
 }
 function countUp(el){
   if(el.dataset.done) return; el.dataset.done = "1";
@@ -1683,7 +1912,7 @@ function bindPanel(a){
     if(e.target.closest("#fullscreenBtn2")){ toggleFullscreen(); return; }
     if(e.target.closest("#helpContactBtn")){
       showView("landing");
-      setTimeout(()=>$("#contact").scrollIntoView({behavior:"smooth"}), 60);
+      setTimeout(()=>smoothScrollToEl($("#contact")), 60);
       return;
     }
     if(e.target.closest("#resetDataBtn")){
@@ -1837,7 +2066,10 @@ function toggleFullscreen(){
 /* ---------- Global wiring ---------- */
 function wireGlobal(){
   addEventListener("scroll", onScroll, {passive:true});
+  addEventListener("wheel", onWheel, {passive:false});
+  addEventListener("resize", cacheScrub);
   onScroll();
+  requestAnimationFrame(scrubFrame);
 
   /* Header */
   $("#logoLink").addEventListener("click", e=>{ e.preventDefault(); showView("landing"); });
@@ -1845,25 +2077,35 @@ function wireGlobal(){
     if(me()) enterApp("overview");
     else { setAuthMode("login"); showView("auth"); }
   });
-  $("#langBtn").addEventListener("click", ()=>{
-    state.prefs.lang = lang()==="ur" ? "en" : "ur";
-    save(); applyI18n();
+  $("#langBtn").addEventListener("click", toggleLang);
+  $("#themeBtn").addEventListener("click", toggleTheme);
+  $("#pauseBtn").addEventListener("click", togglePause);
+  $("#textBtn").addEventListener("click", toggleBigText);
+  $("#menuLangBtn").addEventListener("click", toggleLang);
+  $("#menuThemeBtn").addEventListener("click", toggleTheme);
+  $("#menuPauseBtn").addEventListener("click", togglePause);
+  $("#menuTextBtn").addEventListener("click", toggleBigText);
+  $("#promoPill").addEventListener("click", ()=>{
+    if(me()) enterApp("assessment"); else { setAuthMode("signup"); showView("auth"); }
   });
-  $("#themeBtn").addEventListener("click", ()=>{
-    state.prefs.theme = state.prefs.theme==="dark" ? "light" : "dark";
-    save(); applyPrefs();
-    if(ui.view==="app") renderApp();
+  /* In-page anchors glide through the inertia scroller */
+  $$('a[href^="#"]').forEach(a=>{
+    if(a.hasAttribute("data-menu-link") || a.id === "logoLink" || a.id === "menuDashboardLink") return;
+    a.addEventListener("click", e=>{
+      const target = document.querySelector(a.getAttribute("href"));
+      if(target && ui.view === "landing"){ e.preventDefault(); smoothScrollToEl(target); }
+    });
   });
 
   /* Menu overlay */
   const overlay = $("#menuOverlay");
-  $("#menuBtn").addEventListener("click", ()=>{ overlay.hidden = false; document.body.style.overflow="hidden"; });
+  $("#menuBtn").addEventListener("click", ()=>{ syncA11y(); overlay.hidden = false; document.body.style.overflow="hidden"; });
   const closeMenu = ()=>{ overlay.hidden = true; document.body.style.overflow=""; };
   $("#menuClose").addEventListener("click", closeMenu);
   addEventListener("keydown", e=>{ if(e.key==="Escape") closeMenu(); });
   $$("[data-menu-link]").forEach(link=>link.addEventListener("click", e=>{
     e.preventDefault(); closeMenu(); showView("landing");
-    setTimeout(()=>document.querySelector(link.getAttribute("href"))?.scrollIntoView({behavior:"smooth"}), 60);
+    setTimeout(()=>smoothScrollToEl(document.querySelector(link.getAttribute("href"))), 60);
   }));
   $("#menuDashboardLink").addEventListener("click", e=>{
     e.preventDefault(); closeMenu();
@@ -1886,14 +2128,10 @@ function wireGlobal(){
   }));
   $$("[data-goto-demo]").forEach(b=>b.addEventListener("click", openDemo));
   $$("[data-goto-contact]").forEach(b=>b.addEventListener("click", ()=>{
-    $("#contact").scrollIntoView({behavior:"smooth"});
+    smoothScrollToEl($("#contact"));
   }));
-  $("#pauseAnimBtn").addEventListener("click", ()=>{
-    state.prefs.pause = !state.prefs.pause; save(); applyPrefs(); applyI18n();
-  });
-  $("#bigTextBtn").addEventListener("click", ()=>{
-    state.prefs.bigText = !state.prefs.bigText; save(); applyPrefs(); applyI18n();
-  });
+  $("#pauseAnimBtn").addEventListener("click", togglePause);
+  $("#bigTextBtn").addEventListener("click", toggleBigText);
 
   /* Contact form */
   $("#contactForm").addEventListener("submit", e=>{

@@ -66,7 +66,10 @@ Demo login if asked: `demo@safenest.pk` / `demo1234`.
 ## Tech
 
 Plain HTML, CSS, and JavaScript. Three files: `index.html`, `styles.css`,
-`app.js`. Charts are hand-drawn SVG. The starfield is a small canvas.
+`app.js`, plus an `assets/` folder with the hero hand images and real
+product screenshots used on the home page. Charts are hand-drawn SVG.
+The starfield is a small canvas. Scrolling uses a small hand-written
+inertia and scroll-scrub engine in `app.js` (no libraries).
 No frameworks, no CDN, so it opens anywhere and can be hosted free on
 GitHub Pages.
 
@@ -83,3 +86,10 @@ This is a university prototype, not a live security product yet.
   The real product needs small agents on company devices, a secure
   server, real login protection, and clear privacy rules before any
   business pays.
+
+## Photo credit
+
+Hero and finale hands photo: cottonbro studio, Pexels (photo 6153354),
+free license. The background was removed and the image was colour graded
+by us for the SafeNest design. Product screenshots in `assets/` are our
+own SafeNest screens.
