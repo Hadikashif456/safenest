@@ -68,7 +68,7 @@ const I18N = {
     q4:"How often should I check again?", a4:"Every month is good for most small businesses. SafeNest lets you set a date and reminds you when it is time.",
     q5:"Is my business data safe with you?", a5:"This class demo saves data only in your own browser. A real launch will use a secure server, strong login, and clear privacy rules. We will say that plainly before any business pays.",
     fin_eyebrow:"Start today", fin_h2a:"Your first check is free.", fin_h2b:"Start tonight.",
-    st1:"Score out of", st2:"Security checks", st3:"Languages, Urdu + English", st4:"Students building it",
+    st1:"Score out of 100", st2:"Security checks", st3:"Languages, Urdu + English", st4:"Students building it",
     cf_h:"Ask for a demo or join the pilot", cf_name:"Your name", cf_company:"Company name",
     cf_email:"Email", cf_phone:"Phone (optional)", cf_msg:"What does your business do?", cf_btn:"Send enquiry",
     foot_note:"Simple cybersecurity for small businesses in Pakistan. English and Urdu.",
@@ -196,7 +196,7 @@ const I18N = {
     q4:"دوبارہ کب جانچوں؟", a4:"زیادہ تر چھوٹے کاروباروں کے لیے ہر مہینہ اچھا ہے۔ SafeNest تاریخ مقرر کرنے دیتا ہے اور وقت پر یاد دلاتا ہے۔",
     q5:"کیا میرے کاروبار کا ڈیٹا آپ کے پاس محفوظ ہے؟", a5:"یہ کلاس ڈیمو ڈیٹا صرف آپ کے اپنے براؤزر میں رکھتا ہے۔ اصل لانچ میں محفوظ سرور، مضبوط لاگ ان اور صاف پرائیویسی اصول ہوں گے۔ کوئی کاروبار ادائیگی کرے، اس سے پہلے ہم یہ صاف بتائیں گے۔",
     fin_eyebrow:"آج شروع کریں", fin_h2a:"آپ کی پہلی جانچ مفت ہے۔", fin_h2b:"آج رات شروع کریں۔",
-    st1:"اسکور، کل", st2:"سیکیورٹی جانچیں", st3:"زبانیں، اردو + انگریزی", st4:"طلبہ بنا رہے ہیں",
+    st1:"اسکور، 100 میں سے", st2:"سیکیورٹی جانچیں", st3:"زبانیں، اردو + انگریزی", st4:"طلبہ بنا رہے ہیں",
     cf_h:"ڈیمو مانگیں یا پائلٹ میں شامل ہوں", cf_name:"آپ کا نام", cf_company:"کمپنی کا نام",
     cf_email:"ای میل", cf_phone:"فون (اختیاری)", cf_msg:"آپ کا کاروبار کیا کرتا ہے؟", cf_btn:"درخواست بھیجیں",
     foot_note:"پاکستان کے چھوٹے کاروباروں کے لیے آسان سائبر سیکیورٹی۔ اردو اور انگریزی۔",
@@ -695,7 +695,8 @@ function load(){
   }
 }
 const lang = () => state.prefs.lang || "en";
-function t(key){ return (D[lang()] && D[lang()][key]) || (I18N[lang()] && I18N[lang()][key]) || D.en[key] || I18N.en[key] || key; }
+function lookup(key){ return (D[lang()] && D[lang()][key]) || (I18N[lang()] && I18N[lang()][key]) || D.en[key] || I18N.en[key] || null; }
+function t(key, fallback){ const v = lookup(key); return v != null ? v : (fallback != null ? fallback : ""); }
 const me = () => state.session ? state.accounts[state.session.email] : null;
 
 function logActivity(text){
@@ -966,13 +967,12 @@ function toast(msg){
 function applyI18n(){
   document.documentElement.lang = lang();
   document.documentElement.dir = lang()==="ur" ? "rtl" : "ltr";
-  $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
-  $$("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  $$("[data-i18n]").forEach(el => { const v = lookup(el.dataset.i18n); if(v != null) el.textContent = v; });
+  $$("[data-i18n-ph]").forEach(el => { const v = lookup(el.dataset.i18nPh); if(v != null) el.placeholder = v; });
   $("#langBtn").textContent = lang()==="ur" ? "EN" : "اردو";
-  $("#pauseAnimBtn").textContent = state.prefs.pause ? t("a11y_resume") : t("a11y_pause");
-  $("#pauseAnimBtn").classList.toggle("is-on", !!state.prefs.pause);
-  $("#bigTextBtn").textContent = state.prefs.bigText ? t("a11y_text_off") : t("a11y_text");
-  $("#bigTextBtn").classList.toggle("is-on", !!state.prefs.bigText);
+  const pab = $("#pauseAnimBtn"), btb = $("#bigTextBtn");
+  if(pab){ pab.textContent = state.prefs.pause ? t("a11y_resume") : t("a11y_pause"); pab.classList.toggle("is-on", !!state.prefs.pause); }
+  if(btb){ btb.textContent = state.prefs.bigText ? t("a11y_text_off") : t("a11y_text"); btb.classList.toggle("is-on", !!state.prefs.bigText); }
   syncA11y();
   updateHeaderAuth();
   if(ui.view === "app") renderApp();
@@ -1107,6 +1107,7 @@ function clearScrub(){
     const el = $(sel); if(el){ el.style.transform = ""; el.style.opacity = ""; }
   });
   const draw = $("#methodDraw"); if(draw) draw.style.strokeDashoffset = "0";
+  const core = $("#methodCore"); if(core) core.style.strokeDashoffset = "0";
 }
 function scrubFrame(){
   requestAnimationFrame(scrubFrame);
@@ -1117,6 +1118,13 @@ function scrubFrame(){
   const pct = max > 0 ? clamp01(smoothY / max) : 0;
   $("#tubeFill").style.height = (pct * 100) + "%";
   $("#tubeNode").style.top = (pct * 100) + "%";
+  const tube = $(".scroll-tube");
+  if(tube){
+    let tubeOp = clamp01((smoothY - vh * .62) / (vh * .3));
+    const finEl = $("#contact");
+    if(finEl){ const fr2 = finEl.getBoundingClientRect(); tubeOp *= clamp01((fr2.top - vh * .25) / (vh * .45)); }
+    tube.style.opacity = String(tubeOp);
+  }
   const finale = $("#contact");
   if(finale){
     const fr = finale.getBoundingClientRect();
@@ -1173,6 +1181,7 @@ function scrubFrame(){
     const r = frame.getBoundingClientRect();
     const p = clamp01((vh * .88 - r.top) / Math.max(240, r.height * .95));
     if(draw) draw.style.strokeDashoffset = String(100 * (1 - p));
+    const core = $("#methodCore"); if(core) core.style.strokeDashoffset = String(100 * (1 - p));
     frame.style.setProperty("--method-p", (p * 100) + "%");
   }
   /* Finale hand and eclipse drift */
@@ -2130,8 +2139,9 @@ function wireGlobal(){
   $$("[data-goto-contact]").forEach(b=>b.addEventListener("click", ()=>{
     smoothScrollToEl($("#contact"));
   }));
-  $("#pauseAnimBtn").addEventListener("click", togglePause);
-  $("#bigTextBtn").addEventListener("click", toggleBigText);
+  const pab2 = $("#pauseAnimBtn"), btb2 = $("#bigTextBtn");
+  if(pab2) pab2.addEventListener("click", togglePause);
+  if(btb2) btb2.addEventListener("click", toggleBigText);
 
   /* Contact form */
   $("#contactForm").addEventListener("submit", e=>{
