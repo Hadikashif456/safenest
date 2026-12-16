@@ -13,6 +13,7 @@ const I18N = {
     hero_h1a:"Know how safe", hero_h1b:"your business", hero_h1c:"really is.",
     hero_sub:"Tell SafeNest about your company. We check your security, give you a score out of 100, and show simple steps to fix the weak points. In English or Urdu.",
     hero_cta1:"Check my business", hero_cta2:"See the demo", hero_scroll:"Scroll",
+    chip_score:"Score 59 / 100", chip_2fa:"2FA on", chip_backup:"Backup OK",
     how_eyebrow:"How it works", how_h2:"Three simple steps. No technical words.",
     how_intro:"Most small businesses do not have an IT team. SafeNest is made for owners, not engineers. You answer plain questions. We do the hard part.",
     f1_eye:"Assessment", f1_h:"Answer questions about your business", f1_meta:"Business type · Size · Daily work",
@@ -141,6 +142,7 @@ const I18N = {
     hero_h1a:"جانیں کہ آپ کا کاروبار", hero_h1b:"اصل میں کتنا", hero_h1c:"محفوظ ہے۔",
     hero_sub:"SafeNest کو اپنے کاروبار کے بارے میں بتائیں۔ ہم آپ کی سیکیورٹی جانچتے ہیں، 100 میں سے اسکور دیتے ہیں، اور کمزوریاں ٹھیک کرنے کے آسان قدم بتاتے ہیں۔ اردو یا انگریزی میں۔",
     hero_cta1:"میرا کاروبار جانچیں", hero_cta2:"ڈیمو دیکھیں", hero_scroll:"نیچے دیکھیں",
+    chip_score:"اسکور 59 / 100", chip_2fa:"2FA آن", chip_backup:"بیک اپ ٹھیک",
     how_eyebrow:"یہ کیسے کام کرتا ہے", how_h2:"تین آسان قدم۔ کوئی مشکل الفاظ نہیں۔",
     how_intro:"زیادہ تر چھوٹے کاروباروں کے پاس آئی ٹی ٹیم نہیں ہوتی۔ SafeNest مالکان کے لیے بنا ہے، انجینئرز کے لیے نہیں۔ آپ آسان سوالوں کے جواب دیں، مشکل کام ہم کرتے ہیں۔",
     f1_eye:"جانچ", f1_h:"اپنے کاروبار کے بارے میں سوالوں کے جواب دیں", f1_meta:"کاروبار کی قسم · سائز · روز کا کام",
@@ -1031,7 +1033,7 @@ function updateHeaderAuth(){
 
 /* ---------- Landing motion v2: inertia scroll + scrub engine ----------
    Wheel scrolling is lerped (buttery), every reveal is scrubbed to
-   scroll position, hero hands separate under the rising sheet.
+   scroll position, hero scene drifts under the rising sheet.
    Touch, keyboard, scrollbar, pause and reduced-motion stay native. */
 const reducedMQ = matchMedia("(prefers-reduced-motion: reduce)");
 let smoothY = 0, scrubEls = [], scrubCleared = false;
@@ -1103,9 +1105,10 @@ function observeReveals(){
 }
 function clearScrub(){
   scrubEls.forEach(({el})=>{ el.style.transform = ""; el.style.opacity = ""; });
-  ["#handRobot","#handHuman","#heroInner","#finaleHand","#eclipse"].forEach(sel=>{
+  ["#heroScene","#heroInner","#eclipse"].forEach(sel=>{
     const el = $(sel); if(el){ el.style.transform = ""; el.style.opacity = ""; }
   });
+  $$(".scene-chip").forEach(el=>{ el.style.transform = ""; });
   const draw = $("#methodDraw"); if(draw) draw.style.strokeDashoffset = "0";
   const core = $("#methodCore"); if(core) core.style.strokeDashoffset = "0";
 }
@@ -1135,19 +1138,20 @@ function scrubFrame(){
     return;
   }
   scrubCleared = false;
-  /* Hero: hands separate, headline scales and ghosts under the sheet */
+  /* Hero: shield scene drifts up slower than headline under the sheet */
   const hp = clamp01(smoothY / (vh * .92));
-  const robot = $("#handRobot"), human = $("#handHuman"), inner = $("#heroInner");
-  if(robot) robot.style.transform =
-    `translate3d(${-hp * 110}px, ${-hp * 150}px, 0) rotate(${-hp * 2.4}deg)`;
-  if(human) human.style.transform =
-    `translate3d(${hp * 95}px, ${hp * 74}px, 0) rotate(${hp * 1.8}deg)`;
+  const scene = $("#heroScene"), inner = $("#heroInner");
+  if(scene){
+    scene.style.transform = `translate3d(0, ${-hp * 64}px, 0) scale(${1 - hp * .045})`;
+    scene.style.opacity = String(1 - hp * .88);
+    scene.querySelectorAll(".scene-chip").forEach(chip=>{
+      chip.style.transform = `translate3d(0, ${-hp * (+chip.dataset.depth || 50)}px, 0)`;
+    });
+  }
   if(inner){
     inner.style.transform = `translate3d(0, ${hp * 86}px, 0) scale(${1 - hp * .055})`;
     inner.style.opacity = String(1 - hp * .94);
   }
-  const spark = $("#heroSpark");
-  if(spark) spark.style.opacity = String(clamp01(1 - hp * 2.4));
   ["#scrollPill","#promoPill"].forEach(sel=>{
     const el = $(sel); if(!el) return;
     el.style.opacity = String(clamp01(1 - hp * 3.2));
@@ -1184,15 +1188,13 @@ function scrubFrame(){
     const core = $("#methodCore"); if(core) core.style.strokeDashoffset = String(100 * (1 - p));
     frame.style.setProperty("--method-p", (p * 100) + "%");
   }
-  /* Finale hand and eclipse drift */
+  /* Finale eclipse drift */
   if(finale){
     const r = finale.getBoundingClientRect();
     const p = clamp01((vh - r.top) / (vh + r.height));
-    const hand = $("#finaleHand"), eclipse = $("#eclipse");
-    if(hand) hand.style.transform =
-      `translate3d(0, ${((.5 - p) * 110).toFixed(1)}px, 0) rotate(${((p - .5) * -4).toFixed(2)}deg)`;
+    const eclipse = $("#eclipse");
     if(eclipse) eclipse.style.transform =
-      `translateX(-50%) scale(${(1 + p * .07).toFixed(3)})`;
+      `translateX(-50%) translateY(${((.5 - p) * 36).toFixed(1)}px) scale(${(1 + p * .07).toFixed(3)})`;
   }
 }
 function countUp(el){

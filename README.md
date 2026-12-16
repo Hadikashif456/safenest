@@ -89,12 +89,13 @@ This is a university prototype, not a live security product yet.
 
 ## Photo credit
 
-Hero and finale hands photo: cottonbro studio, Pexels (photo 6153354),
-free license. The background was removed and the image was colour graded
-by us for the SafeNest design. Product screenshots in `assets/` are our
+The hero and finale visuals are original SVG/CSS artwork drawn for
+SafeNest (shield in an eclipse ring). An earlier version used a hands
+photo by cottonbro studio, Pexels (photo 6153354, free license); it is
+no longer shown on the site. Product screenshots in `assets/` are our
 own SafeNest screens.
 
 ## Release note
-Cache-busting: index.html loads styles.css?v=3 and app.js?v=3. Bump the
+Cache-busting: index.html loads styles.css?v=6 and app.js?v=6. Bump the
 version number on both files every release so browsers never mix a new
 page with old cached code.

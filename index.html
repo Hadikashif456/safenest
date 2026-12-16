@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SafeNest - Simple cybersecurity for small businesses</title>
 <meta name="description" content="SafeNest checks the security of your small business, gives a score out of 100, and shows simple steps to fix the weak points. English and Urdu.">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L27 7 V16 C27 23 22 27 16 29 C10 27 5 23 5 16 V7 Z' fill='none' stroke='%23C8102E' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='15' r='3.4' fill='%23E67A2E'/%3E%3C/svg%3E">
 </head>
 <body class="loader-lock">
@@ -104,12 +104,62 @@ window.__safenestLoaderKill = setTimeout(function(){
 <!-- ============ LANDING VIEW ============ -->
 <main id="landingView">
 
-  <!-- Hero: photoreal hands, sticky, next sheet slides over it -->
+  <!-- Hero: designed shield-in-eclipse scene, sticky, next sheet slides over it -->
   <section class="hero" id="top">
-    <div class="hero-hands" aria-hidden="true">
-      <img class="hand hand-robot" id="handRobot" src="assets/hand-robot.webp" alt="">
-      <img class="hand hand-human" id="handHuman" src="assets/hand-human.webp" alt="">
-      <span class="hero-spark" id="heroSpark"></span>
+    <div class="hero-scene" id="heroScene" aria-hidden="true">
+      <svg class="scene-svg" viewBox="0 0 720 400" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="sceneDisc" cx="38%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#17333B"/><stop offset="58%" stop-color="#0B1E26"/><stop offset="100%" stop-color="#06141B"/>
+          </radialGradient>
+          <radialGradient id="sceneGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="62%" stop-color="#D9A441" stop-opacity="0"/>
+            <stop offset="78%" stop-color="#D9A441" stop-opacity=".20"/>
+            <stop offset="100%" stop-color="#E67A2E" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="sceneDots" width="26" height="26" patternUnits="userSpaceOnUse">
+            <circle cx="1.4" cy="1.4" r="1.4" fill="#1D2B2E" fill-opacity=".13"/>
+          </pattern>
+          <mask id="sceneFade"><rect width="720" height="400" fill="url(#sceneFadeGrad)"/>
+            <radialGradient id="sceneFadeGrad" cx="50%" cy="50%" r="52%">
+              <stop offset="55%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/>
+            </radialGradient>
+          </mask>
+        </defs>
+        <rect x="70" y="18" width="580" height="364" fill="url(#sceneDots)" mask="url(#sceneFade)"/>
+        <circle cx="360" cy="200" r="188" fill="url(#sceneGlow)"/>
+        <circle class="scene-ring-faint" cx="360" cy="200" r="176"/>
+        <circle class="scene-ring-dash" cx="360" cy="200" r="146"/>
+        <g class="scene-orbit">
+          <ellipse class="scene-orbit-line" cx="360" cy="200" rx="252" ry="104" transform="rotate(-14 360 200)"/>
+          <ellipse class="scene-orbit-line scene-orbit-line2" cx="360" cy="200" rx="252" ry="104" transform="rotate(16 360 200)"/>
+        </g>
+        <g class="scene-net">
+          <path d="M360 200 L150 104 L238 64 M360 200 L574 96 L500 52 M360 200 L128 286 M360 200 L596 292 L512 338 M150 104 L128 286 M574 96 L596 292"/>
+          <circle cx="150" cy="104" r="5"/><circle cx="238" cy="64" r="3.6"/>
+          <circle cx="574" cy="96" r="5"/><circle cx="500" cy="52" r="3.6"/>
+          <circle cx="128" cy="286" r="4.4"/><circle cx="596" cy="292" r="4.4"/><circle cx="512" cy="338" r="3.4"/>
+        </g>
+        <circle class="scene-disc" cx="360" cy="200" r="126" fill="url(#sceneDisc)"/>
+        <circle class="scene-rim" cx="360" cy="200" r="126"/>
+        <circle class="scene-rim-inner" cx="360" cy="200" r="114"/>
+        <g class="scene-shield">
+          <path d="M360 128 L408 146 V198 C408 234 388 256 360 270 C332 256 312 234 312 198 V146 Z"/>
+          <path class="scene-shield-inner" d="M360 144 L392 156 V197 C392 223 378 240 360 251 C342 240 328 223 328 197 V156 Z"/>
+          <circle class="scene-core" cx="360" cy="158" r="6"/>
+          <path class="scene-check" d="M338 194 L353 209 L384 176"/>
+        </g>
+        <g class="scene-nest">
+          <path d="M302 288 C334 306 386 306 418 288"/>
+          <path d="M320 300 C343 314 377 314 400 300"/>
+        </g>
+        <circle class="scene-node scene-node-a" cx="184" cy="200" r="6"/>
+        <circle class="scene-node scene-node-b" cx="536" cy="200" r="6"/>
+        <circle class="scene-node scene-node-c" cx="360" cy="24" r="5"/>
+      </svg>
+      <span class="scene-chip chip-score" data-depth="46"><i></i><span data-i18n="chip_score">Score 59 / 100</span></span>
+      <span class="scene-chip chip-2fa" data-depth="70"><i></i><span data-i18n="chip_2fa">2FA on</span></span>
+      <span class="scene-chip chip-backup" data-depth="58"><i></i><span data-i18n="chip_backup">Backup OK</span></span>
     </div>
     <div class="hero-inner" id="heroInner">
       <p class="eyebrow hero-eyebrow" data-i18n="hero_eyebrow">Cybersecurity for small businesses</p>
@@ -344,11 +394,16 @@ window.__safenestLoaderKill = setTimeout(function(){
     </div>
   </section>
 
-  <!-- Dark finale: eclipse, hand, stats, contact, footer -->
+  <!-- Dark finale: eclipse shield, stats, contact, footer -->
   <section class="finale" id="contact" data-dark>
     <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
-    <div class="eclipse" id="eclipse" aria-hidden="true"></div>
-    <img class="finale-hand" id="finaleHand" src="assets/hand-finale.webp" alt="" aria-hidden="true">
+    <div class="eclipse" id="eclipse" aria-hidden="true">
+      <svg class="eclipse-shield" viewBox="0 0 120 140" fill="none" aria-hidden="true">
+        <path d="M60 10 L104 27 V66 C104 100 86 121 60 132 C34 121 16 100 16 66 V27 Z"/>
+        <path class="eclipse-shield-inner" d="M60 25 L89 36 V65 C89 90 76 106 60 115 C44 106 31 90 31 65 V36 Z"/>
+        <path class="eclipse-check" d="M42 68 L55 81 L79 54"/>
+      </svg>
+    </div>
     <div class="finale-inner">
       <p class="eyebrow eyebrow-peach" data-scrub="up" data-i18n="fin_eyebrow">Start today</p>
       <h2 class="finale-h" data-scrub="up"><span data-i18n="fin_h2a">Your first check is free.</span><br><span class="finale-red" data-i18n="fin_h2b">Start tonight.</span></h2>
@@ -397,8 +452,7 @@ window.__safenestLoaderKill = setTimeout(function(){
         </div>
       </div>
       <div class="footer-legal">
-        <span>&copy; 2026 SafeNest, Group G. <span data-i18n="foot_legal">University prototype for class demo.</span>
-        <span class="photo-credit" data-i18n="foot_photo">Hands photo: cottonbro studio, Pexels.</span></span>
+        <span>&copy; 2026 SafeNest, Group G. <span data-i18n="foot_legal">University prototype for class demo.</span></span>
       </div>
     </footer>
   </section>
@@ -511,6 +565,6 @@ window.__safenestLoaderKill = setTimeout(function(){
 
 <div class="toast" id="toast" hidden role="status"></div>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
