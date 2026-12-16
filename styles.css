@@ -1437,3 +1437,166 @@ html[data-theme="dark"] .hero-eyebrow{
     rgba(7,16,31,.96) 0%,rgba(7,16,31,.86) 34%,
     rgba(7,16,31,.45) 64%,transparent 100%);
 }
+
+/* ============================================================
+   V5 hero fixes: fingertips actually touch, logo clear of arm,
+   hand clear of headline, calm scroll pill.
+   Measured alpha tips: robot fingertip (950,650) of 1015x715
+   = (93.6%, 90.9%); human fingertip (36,84) of 655x680
+   = (5.5%, 12.4%). Both layers are placed so those exact
+   points land on the shared touch point (--tx,--ty).
+   Robot height = width*715/1015, tip y offset = width*.640.
+   Human height = width*680/655, tip y offset = width*.129.
+   ============================================================ */
+.hero{
+  --tx:44vw; --ty:20.5vh;
+  --rw:min(33vw,60vh); --hw:min(18.5vw,35vh);
+  padding-bottom:clamp(98px,13vh,124px);
+}
+.hand-robot{
+  width:var(--rw);max-width:none;
+  left:calc(var(--tx) - var(--rw)*.936);
+  top:calc(var(--ty) - var(--rw)*.640);
+}
+.hand-human{
+  width:var(--hw);max-width:none;
+  left:calc(var(--tx) - var(--hw)*.055 - 2px);
+  top:calc(var(--ty) - var(--hw)*.129);
+  -webkit-mask-image:linear-gradient(to bottom,#000 34%,transparent 62%),linear-gradient(to right,#000 80%,transparent 99%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,#000 34%,transparent 62%),linear-gradient(to right,#000 80%,transparent 99%);
+  mask-composite:intersect;
+}
+.hero-spark{
+  left:var(--tx);top:var(--ty);
+  transform:translate(-50%,-50%);
+  width:13px;height:13px;
+}
+.hero h1{font-size:clamp(44px,min(5.9vw,11.5vh),108px)}
+.wordmark{font-weight:800}
+/* Calm scroll pill: slow gentle bob, slow dot, no jitter */
+.scroll-pill{animation:scrollBob 3.8s ease-in-out infinite;bottom:22px}
+@keyframes scrollBob{
+  0%,100%{transform:translate(-50%,0)}
+  50%{transform:translate(-50%,4px)}
+}
+.mouse-glyph::after{animation:mouseDot 3.4s ease-in-out infinite}
+@media (max-height:760px) and (min-width:761px){
+  .hero{padding-top:84px;padding-bottom:92px}
+  .hero-eyebrow{margin-bottom:14px}
+  .hero h1{font-size:clamp(40px,min(5.2vw,10vh),72px)}
+  .hero-sub{margin-top:18px;font-size:18px}
+  .hero-ctas{margin-top:24px}
+  .promo-pill{bottom:18px}
+}
+@media (max-width:760px){
+  .hero{
+    --tx:46vw; --ty:18.5vh;
+    --rw:74vw; --hw:46vw;
+    padding-bottom:118px;
+  }
+  /* Fade a clean window in the arm behind the logo area */
+  .hand-robot{
+    -webkit-mask-image:radial-gradient(circle 118px at 96px 42px,transparent 0 62%,#000 100%),linear-gradient(to bottom,#000 82%,transparent 99%);
+    -webkit-mask-composite:source-in;
+    mask-image:radial-gradient(circle 118px at 96px 42px,transparent 0 62%,#000 100%),linear-gradient(to bottom,#000 82%,transparent 99%);
+    mask-composite:intersect;
+  }
+  .scroll-pill{bottom:18px}
+  .promo-pill{bottom:84px}
+}
+
+/* V5b: mobile logo window + promo clearance */
+@media (max-width:760px){
+  .hand-robot{
+    -webkit-mask-image:radial-gradient(circle 122px at 61% 34%,transparent 0 60%,#000 100%),linear-gradient(to bottom,#000 82%,transparent 99%);
+    -webkit-mask-composite:source-in;
+    mask-image:radial-gradient(circle 122px at 61% 34%,transparent 0 60%,#000 100%),linear-gradient(to bottom,#000 82%,transparent 99%);
+    mask-composite:intersect;
+  }
+  .promo-pill{display:none}
+  .hero{padding-bottom:104px}
+}
+
+/* ============================================================
+   V5c: Urdu RTL menu layout + real eclipse menu art.
+   Logical properties mirror the whole menu: links start side,
+   preferences/contact/eclipse/close on the end side, no overlap.
+   ============================================================ */
+.menu-side{right:auto;inset-inline-end:clamp(28px,6.5vw,110px)}
+.menu-eclipse{right:auto;inset-inline-end:-70px}
+.menu-close{right:auto;inset-inline-end:clamp(20px,4.5vw,64px)}
+.menu-links a{margin-left:0;margin-inline-start:-16px}
+html[dir="rtl"] .menu-links a:hover{transform:translateX(-8px)}
+html[dir="rtl"] .menu-pref{text-align:right}
+@media (min-width:1101px){
+  .menu-links{max-width:min(820px,calc(100vw - 560px))}
+  .menu-side{width:min(300px,24vw)}
+}
+@media (max-width:1100px){
+  .menu-links{max-width:100%}
+  .menu-side{position:static;transform:none}
+  .menu-eclipse{inset-inline-end:-170px}
+}
+/* Eclipse: dark disc, gold corona, layered rings, starfield */
+.menu-eclipse{
+  width:min(540px,78vh);height:min(540px,78vh);
+  background:
+    radial-gradient(circle at 38% 34%,rgba(242,195,155,.14),transparent 42%),
+    radial-gradient(circle at 50% 50%,#0A1E22 0 58%,#07161A 72%,rgba(7,22,26,0) 78%);
+  box-shadow:
+    0 0 0 1.5px rgba(242,195,155,.85),
+    0 0 34px 6px rgba(217,164,65,.45),
+    0 0 110px 34px rgba(217,164,65,.22),
+    0 0 220px 80px rgba(230,122,46,.10),
+    inset 0 0 70px rgba(0,0,0,.65);
+  opacity:1;
+}
+.menu-eclipse::before{
+  content:"";position:absolute;inset:-7%;border-radius:50%;
+  background:conic-gradient(from 210deg,transparent 0deg,rgba(242,195,155,.55) 55deg,rgba(217,164,65,.12) 120deg,transparent 190deg,rgba(242,195,155,.35) 285deg,transparent 360deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 61%,#000 64%,#000 68%,transparent 74%);
+  mask-image:radial-gradient(circle,transparent 61%,#000 64%,#000 68%,transparent 74%);
+  filter:blur(7px);
+}
+.menu-eclipse::after{
+  content:"";position:absolute;inset:-16%;border-radius:50%;
+  background-image:
+    radial-gradient(1.6px 1.6px at 18% 26%,rgba(255,244,220,.95),transparent 60%),
+    radial-gradient(1.2px 1.2px at 74% 14%,rgba(255,244,220,.8),transparent 60%),
+    radial-gradient(1.8px 1.8px at 88% 44%,rgba(242,195,155,.9),transparent 60%),
+    radial-gradient(1.1px 1.1px at 30% 82%,rgba(255,244,220,.75),transparent 60%),
+    radial-gradient(1.4px 1.4px at 62% 90%,rgba(255,244,220,.85),transparent 60%),
+    radial-gradient(1px 1px at 8% 58%,rgba(255,244,220,.7),transparent 60%),
+    radial-gradient(1.3px 1.3px at 46% 6%,rgba(242,195,155,.8),transparent 60%),
+    radial-gradient(1px 1px at 94% 76%,rgba(255,244,220,.7),transparent 60%),
+    radial-gradient(90px 90px at 50% 50%,rgba(217,164,65,.16),transparent 70%);
+  -webkit-mask-image:radial-gradient(circle,#000 55%,transparent 78%);
+  mask-image:radial-gradient(circle,#000 55%,transparent 78%);
+}
+.menu-side{text-shadow:0 1px 14px rgba(7,22,26,.85)}
+@media (max-width:760px){
+  .menu-eclipse{width:min(360px,52vh);height:min(360px,52vh);inset-inline-end:-190px;top:24%}
+}
+
+/* V5d polish: Urdu Nastaliq line height, softer eclipse, mobile arm */
+html[dir="rtl"] .menu-links a{
+  font-size:min(44px,5.4vh);line-height:1.5;padding-top:0;padding-bottom:0;
+}
+.menu-eclipse{
+  box-shadow:
+    0 0 0 1.5px rgba(242,195,155,.8),
+    0 0 22px 2px rgba(217,164,65,.38),
+    0 0 72px 20px rgba(217,164,65,.16),
+    0 0 160px 55px rgba(230,122,46,.08),
+    inset 0 0 70px rgba(0,0,0,.65);
+}
+@media (max-width:760px){
+  .hand-robot{
+    -webkit-mask-image:radial-gradient(circle 88px at 58% 30%,transparent 0 55%,#000 100%),linear-gradient(to bottom,#000 82%,transparent 99%);
+    -webkit-mask-composite:source-in;
+    mask-image:radial-gradient(circle 88px at 58% 30%,transparent 0 55%,#000 100%),linear-gradient(to bottom,#000 82%,transparent 99%);
+    mask-composite:intersect;
+  }
+  html[dir="rtl"] .menu-links a{font-size:min(30px,4.2vh);line-height:1.45}
+}
