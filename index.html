@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SafeNest - Simple cybersecurity for small businesses</title>
 <meta name="description" content="SafeNest checks the security of your small business, gives a score out of 100, and shows simple steps to fix the weak points. English and Urdu.">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L27 7 V16 C27 23 22 27 16 29 C10 27 5 23 5 16 V7 Z' fill='none' stroke='%23C8102E' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='15' r='3.4' fill='%23E67A2E'/%3E%3C/svg%3E">
 </head>
 <body class="loader-lock">
@@ -104,7 +104,7 @@ window.__safenestLoaderKill = setTimeout(function(){
 <!-- ============ LANDING VIEW ============ -->
 <main id="landingView">
 
-  <!-- Hero: designed shield-in-eclipse scene, sticky, next sheet slides over it -->
+  <!-- Hero: laptop dashboard scene (Variant A, user pick), sticky, next sheet slides over it -->
   <section class="hero" id="top">
     <div class="hero-scene" id="heroScene" aria-hidden="true">
       <svg class="scene-svg" viewBox="0 0 720 400" fill="none" aria-hidden="true">
@@ -140,18 +140,33 @@ window.__safenestLoaderKill = setTimeout(function(){
           <circle cx="574" cy="96" r="5"/><circle cx="500" cy="52" r="3.6"/>
           <circle cx="128" cy="286" r="4.4"/><circle cx="596" cy="292" r="4.4"/><circle cx="512" cy="338" r="3.4"/>
         </g>
-        <circle class="scene-disc" cx="360" cy="200" r="126" fill="url(#sceneDisc)"/>
-        <circle class="scene-rim" cx="360" cy="200" r="126"/>
-        <circle class="scene-rim-inner" cx="360" cy="200" r="114"/>
-        <g class="scene-shield">
-          <path d="M360 128 L408 146 V198 C408 234 388 256 360 270 C332 256 312 234 312 198 V146 Z"/>
-          <path class="scene-shield-inner" d="M360 144 L392 156 V197 C392 223 378 240 360 251 C342 240 328 223 328 197 V156 Z"/>
-          <circle class="scene-core" cx="360" cy="158" r="6"/>
-          <path class="scene-check" d="M338 194 L353 209 L384 176"/>
-        </g>
-        <g class="scene-nest">
-          <path d="M302 288 C334 306 386 306 418 288"/>
-          <path d="M320 300 C343 314 377 314 400 300"/>
+        <ellipse class="var-shadow" cx="360" cy="352" rx="220" ry="17"/>
+        <g transform="translate(360 205) scale(1.1) translate(-360 -205)">
+          <rect class="lap-frame" x="208" y="66" width="304" height="212" rx="16"/>
+          <rect class="lap-screen" x="220" y="78" width="280" height="188" rx="9"/>
+          <rect class="lap-side" x="220" y="78" width="52" height="188"/>
+          <circle class="lap-dot" cx="246" cy="100" r="7"/>
+          <path class="lap-line" d="M234 128h24M234 148h24M234 168h16"/>
+          <path class="lap-line-dim" d="M234 196h24M234 216h24M234 236h16"/>
+          <circle class="lap-warn" cx="478" cy="98" r="5"/>
+          <path class="lap-line" d="M292 100h92"/>
+          <path class="lap-line-dim" d="M292 118h64"/>
+          <path class="lap-gauge-bg" d="M292 196a44 44 0 1 1 88 0"/>
+          <path class="lap-gauge" d="M292 196a44 44 0 0 1 74-42"/>
+          <text class="lap-num" x="336" y="198">59</text>
+          <text class="lap-cap" x="336" y="220">SCORE / 100</text>
+          <path class="lap-tick" d="M404 158l7 7 13-14"/>
+          <path class="lap-line" d="M434 158h48"/>
+          <path class="lap-tick" d="M404 188l7 7 13-14"/>
+          <path class="lap-line" d="M434 188h48"/>
+          <path class="lap-tick" d="M404 218l7 7 13-14"/>
+          <path class="lap-line-dim" d="M434 218h34"/>
+          <rect class="lap-bar" x="292" y="240" width="190" height="7" rx="3.5"/>
+          <rect x="292" y="240" width="112" height="7" rx="3.5" fill="#D9A441"/>
+          <path class="lap-deck" d="M186 292h348l26 34a8 8 0 0 1-7 12H167a8 8 0 0 1-7-12z"/>
+          <path class="lap-deck-top" d="M186 292h348l8 11H178z"/>
+          <path class="lap-keys" d="M232 316h256M252 328h216"/>
+          <rect class="lap-notch" x="330" y="292" width="60" height="7" rx="3.5"/>
         </g>
         <circle class="scene-node scene-node-a" cx="184" cy="200" r="6"/>
         <circle class="scene-node scene-node-b" cx="536" cy="200" r="6"/>
@@ -565,6 +580,6 @@ window.__safenestLoaderKill = setTimeout(function(){
 
 <div class="toast" id="toast" hidden role="status"></div>
 
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
