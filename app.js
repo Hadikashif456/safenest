@@ -132,7 +132,8 @@ const I18N = {
     df_all:"All dates", df_today:"Today", df_7:"Last 7 days", df_30:"Last 30 days",
     d_refresh:"Refresh", d_full:"Full screen", d_notif:"Notifications", d_mark_read:"Mark all as read",
     high:"High", medium:"Medium", low:"Low",
-    save:"Save", cancel:"Cancel", export_csv:"Export CSV", add:"Add", search_none:"Nothing matches your search or date filter."
+    save:"Save", cancel:"Cancel", export_csv:"Export CSV", add:"Add", search_none:"Nothing matches your search or date filter.",
+    lb_view:"View", lb_close:"Close", lb_prev:"Previous screen", lb_next:"Next screen"
   },
   ur: {
     nav_login:"لاگ ان", nav_menu:"مینیو", nav_dashboard:"ڈیش بورڈ",
@@ -261,7 +262,8 @@ const I18N = {
     df_all:"تمام تاریخیں", df_today:"آج", df_7:"آخری 7 دن", df_30:"آخری 30 دن",
     d_refresh:"تازہ کریں", d_full:"فل اسکرین", d_notif:"اطلاعات", d_mark_read:"سب پڑھی ہوئی کریں",
     high:"زیادہ", medium:"درمیانہ", low:"کم",
-    save:"محفوظ کریں", cancel:"منسوخ", export_csv:"CSV نکالیں", add:"شامل کریں", search_none:"آپ کی تلاش یا تاریخ سے کچھ نہیں ملا۔"
+    save:"محفوظ کریں", cancel:"منسوخ", export_csv:"CSV نکالیں", add:"شامل کریں", search_none:"آپ کی تلاش یا تاریخ سے کچھ نہیں ملا۔",
+    lb_view:"دیکھیں", lb_close:"بند کریں", lb_prev:"پچھلی اسکرین", lb_next:"اگلی اسکرین"
   }
 };
 
@@ -378,7 +380,8 @@ const D = {
     err_login:"Email or password is wrong. Check and try again.",
     err_pw_current:"Current password is wrong.",
     err_pw_match:"New passwords do not match.",
-    last_seen_now:"Just now", demo_tag:"Demo data"
+    last_seen_now:"Just now", demo_tag:"Demo data", teach_team:"Teach team",
+    ago_min:"min ago", ago_hour:"h ago", ago_day:"d ago"
   },
   ur:{
     overview_h:"جائزہ", overview_p:"آپ کی سیکیورٹی ایک نظر میں۔ پہلے زیادہ خطرے ٹھیک کریں، پھر فہرست میں نیچے جائیں۔",
@@ -491,7 +494,8 @@ const D = {
     err_login:"ای میل یا پاس ورڈ غلط ہے۔ جانچ کر دوبارہ کوشش کریں۔",
     err_pw_current:"موجودہ پاس ورڈ غلط ہے۔",
     err_pw_match:"نئے پاس ورڈ آپس میں نہیں ملتے۔",
-    last_seen_now:"ابھی", demo_tag:"ڈیمو ڈیٹا"
+    last_seen_now:"ابھی", demo_tag:"ڈیمو ڈیٹا", teach_team:"ٹیم کو سکھائیں",
+    ago_min:"منٹ پہلے", ago_hour:"گھنٹے پہلے", ago_day:"دن پہلے"
   }
 };
 
@@ -670,14 +674,15 @@ const uid = () => Math.random().toString(36).slice(2,9) + Date.now().toString(36
 const hashPw = pw => { let h=5381; const s="safenest-demo:"+pw; for(let i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))>>>0; return "h"+h.toString(36); };
 const HOUR = 3600e3, DAY = 24*HOUR;
 const isoAgo = (days, hours=0) => new Date(Date.now() - days*DAY - hours*HOUR).toISOString();
-const fmtDate = iso => new Date(iso).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
-const fmtDateTime = iso => new Date(iso).toLocaleString(undefined,{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const dateLocale = () => (typeof state!=="undefined" && state && state.prefs.lang==="ur") ? "ur-PK-u-nu-latn" : "en-GB";
+const fmtDate = iso => new Date(iso).toLocaleDateString(dateLocale(),{day:"numeric",month:"short",year:"numeric"});
+const fmtDateTime = iso => new Date(iso).toLocaleString(dateLocale(),{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
 function timeAgo(iso){
   const diff = Date.now() - new Date(iso).getTime();
   if(diff < 2*60e3) return t("last_seen_now");
-  if(diff < HOUR) return Math.round(diff/60e3) + " min ago";
-  if(diff < DAY) return Math.round(diff/HOUR) + " h ago";
-  return Math.round(diff/DAY) + " d ago";
+  if(diff < HOUR) return Math.round(diff/60e3) + " " + t("ago_min");
+  if(diff < DAY) return Math.round(diff/HOUR) + " " + t("ago_hour");
+  return Math.round(diff/DAY) + " " + t("ago_day");
 }
 
 /* ---------- State ---------- */
@@ -700,6 +705,149 @@ const lang = () => state.prefs.lang || "en";
 function lookup(key){ return (D[lang()] && D[lang()][key]) || (I18N[lang()] && I18N[lang()][key]) || D.en[key] || I18N.en[key] || null; }
 function t(key, fallback){ const v = lookup(key); return v != null ? v : (fallback != null ? fallback : ""); }
 const me = () => state.session ? state.accounts[state.session.email] : null;
+/* ---------- Seeded demo text in both languages ----------
+   Demo records (devices, alerts, incidents, threats, notes, activity) are
+   stored once, in English. locText() shows them in the selected language:
+   English mode always shows English, Urdu mode shows the Urdu below.
+   Proper nouns, usernames, IPs and domains stay as they are. This also
+   fixes old saved demo data, because translation happens at display time. */
+const SEED_UR = {
+  "Noor Traders (Demo)":"نور ٹریڈرز (ڈیمو)",
+  "Owner (Noor Traders)":"مالک (نور ٹریڈرز)",
+  "Warehouse PC":"گودام کا کمپیوٹر",
+  "Office Printer":"دفتر کا پرنٹر",
+  "Unknown device":"نامعلوم ڈیوائس",
+  "Guest Wi-Fi":"مہمان وائی فائی",
+  "Office PC - Windows":"دفتر کا کمپیوٹر - ونڈوز",
+  "Office PC":"دفتر کا کمپیوٹر",
+  "Laptop - Windows":"لیپ ٹاپ - ونڈوز",
+  "Phone - Android":"فون - اینڈرائیڈ",
+  "Phone - iPhone":"فون - آئی فون",
+  "Tablet - Android":"ٹیبلٹ - اینڈرائیڈ",
+  "Desktop - Windows":"ڈیسک ٹاپ - ونڈوز",
+  "HP LaserJet":"HP LaserJet پرنٹر",
+  "Unknown - Android":"نامعلوم - اینڈرائیڈ",
+  "Unknown browser":"نامعلوم براؤزر",
+  "Router guest network":"راؤٹر مہمان نیٹ ورک",
+  "Main counter computer":"مرکزی کاؤنٹر کمپیوٹر",
+  "Sales":"فروخت",
+  "WhatsApp orders":"واٹس ایپ آرڈر",
+  "Accounts":"اکاؤنٹس",
+  "Social media":"سوشل میڈیا",
+  "Stock checking":"اسٹاک جانچ",
+  "Old machine, slow updates":"پرانی مشین، سست اپ ڈیٹ",
+  "Shared printer":"مشترکہ پرنٹر",
+  "Not recognized, blocked by owner":"پہچانی نہیں گئی، مالک نے بلاک کی",
+  "For customers":"گاہکوں کے لیے",
+  /* Threat names (attack methods; IPs and domains stay) */
+  "Fake invoice email with attachment":"جعلی انوائس ای میل، نقصان دہ فائل کے ساتھ",
+  "WhatsApp account takeover message":"واٹس ایپ اکاؤنٹ چوری کا پیغام",
+  "QR code payment sticker swap":"QR کوڈ ادائیگی اسٹیکر کی تبدیلی",
+  /* Threat advice (also stored as adviceUr on new seeds; this covers old saves) */
+  "This address tried many passwords against a staff account. Keep it blocked and make sure two-step verification is on.":"اس ایڈریس نے عملے کے اکاؤنٹ پر بہت سے پاس ورڈ آزمائے۔ اسے بلاک رکھیں اور دو مرحلہ تصدیق آن رکھیں۔",
+  "Fake payment page using a name like yours. Tell customers your only real payment link, and report the domain.":"آپ جیسے نام والا جعلی ادائیگی صفحہ۔ گاہکوں کو اپنا اصل ادائیگی لنک بتائیں اور ڈومین رپورٹ کریں۔",
+  "Emails that look like supplier invoices but carry a harmful file. Teach staff: check the sender address, never rush.":"سپلائر انوائس جیسی ای میل جس میں نقصان دہ فائل ہو۔ عملے کو سکھائیں: بھیجنے والے کا ایڈریس دیکھیں، جلدی نہ کریں۔",
+  "Scans small business websites looking for old plugins. Keep your website updated.":"چھوٹے کاروباروں کی ویب سائٹ پر پرانے پلگ ان ڈھونڈتا ہے۔ ویب سائٹ اپ ڈیٹ رکھیں۔",
+  "A message asks for the 6-digit code sent to your phone. Never share that code with anyone, even family.":"پیغام آپ کے فون پر آیا 6 ہندسوں کا کوڈ مانگتا ہے۔ وہ کوڈ کسی کو نہ دیں، خاندان کو بھی نہیں۔",
+  "Fake bank login page sent by SMS. Banks never ask for passwords by message.":"ایس ایم ایس سے آیا جعلی بینک لاگ ان صفحہ۔ بینک پیغام سے پاس ورڈ کبھی نہیں مانگتے۔",
+  "Seen probing office routers. Change the router admin password from the default.":"دفتر راؤٹر آزماتا دیکھا گیا۔ راؤٹر ایڈمن پاس ورڈ ڈیفالٹ سے بدلیں۔",
+  "Someone sticks their own QR code over yours at the counter. Check your QR sticker every morning.":"کوئی کاؤنٹر پر آپ کے QR پر اپنا QR چپکا دیتا ہے۔ ہر صبح اپنا QR اسٹیکر دیکھیں۔",
+  /* Incidents and notes */
+  "Repeated failed logins on ali.raza account":"ali.raza اکاؤنٹ پر بار بار ناکام لاگ ان",
+  "Unknown device joined office Wi-Fi":"نامعلوم ڈیوائس دفتر وائی فائی سے جڑی",
+  "Night time access request from stock tablet":"اسٹاک ٹیبلٹ سے رات کی رسائی کی درخواست",
+  "Fake payment domain using company name":"کمپنی کے نام والا جعلی ادائیگی ڈومین",
+  "Warehouse PC missing security updates":"گودام کمپیوٹر پر سیکیورٹی اپ ڈیٹ نہیں",
+  "Four failed logins from 185.220.14.9 in one hour. IP blocked. Asked Ali to change password and turn on two-step verification.":"ایک گھنٹے میں 185.220.14.9 سے چار ناکام لاگ ان۔ آئی پی بلاک کر دی۔ علی سے پاس ورڈ بدلنے اور دو مرحلہ تصدیق آن کرنے کو کہا۔",
+  "Ali confirmed he was not trying to log in at that time.":"علی نے تصدیق کی کہ اس وقت وہ لاگ ان نہیں کر رہا تھا۔",
+  "Device blocked. Checking if it belongs to a customer or staff family member.":"ڈیوائس بلاک کر دی۔ جانچ رہے ہیں کہ یہ گاہک کی ہے یا عملے کے خاندان کی۔",
+  "Reported domain to host and posted the real payment link on our page.":"ڈومین ہوسٹ کو رپورٹ کیا اور اصل ادائیگی لنک اپنے صفحے پر لگا دیا۔",
+  "Customers informed in store. Closing this one.":"دکان میں گاہکوں کو بتا دیا۔ یہ واقعہ بند کر رہے ہیں۔",
+  "Updates installed and automatic updates turned on.":"اپ ڈیٹ لگا دیں اور خودکار اپ ڈیٹ آن کر دی۔",
+  /* Notifications */
+  "Suspicious activity alert":"مشکوک سرگرمی کا الرٹ",
+  "Repeated failed logins on ali.raza account.":"ali.raza اکاؤنٹ پر بار بار ناکام لاگ ان۔",
+  "Reassessment coming up":"دوبارہ جانچ آنے والی ہے",
+  "Your next security check is due soon. Ten minutes is enough.":"آپ کی اگلی سیکیورٹی جانچ جلد مقرر ہے۔ دس منٹ کافی ہیں۔",
+  "Incident resolved":"واقعہ حل ہو گیا",
+  "Fake payment domain using company name was resolved.":"کمپنی کے نام والا جعلی ادائیگی ڈومین حل ہو گیا۔",
+  "Welcome to SafeNest":"SafeNest میں خوش آمدید",
+  "Tell us about your business, then take your first free assessment.":"اپنے کاروبار کے بارے میں بتائیں، پھر پہلی مفت جانچ لیں۔",
+  /* Activity history */
+  "Unknown device blocked on office Wi-Fi":"دفتر وائی فائی پر نامعلوم ڈیوائس بلاک کی",
+  "Demo account opened":"ڈیمو اکاؤنٹ کھولا",
+  "Logged in":"لاگ ان ہوا",
+  "Logged out":"لاگ آؤٹ ہوا",
+  "Company account created":"کمپنی اکاؤنٹ بنایا",
+  "Profile updated":"پروفائل تازہ کی",
+  "Profile picture updated":"پروفائل تصویر تازہ کی",
+  "Password changed":"پاس ورڈ بدلا",
+  "Business details updated":"کاروبار کی تفصیل تازہ کی",
+  "Exported logs CSV":"لاگز CSV نکالی",
+  "Exported incidents CSV":"واقعات CSV نکالی",
+  "Exported assessment CSV":"جانچ CSV نکالی",
+  "Refreshed monitoring data":"نگرانی ڈیٹا تازہ کیا",
+  /* Assessment question categories */
+  "People":"لوگ",
+  "Devices":"ڈیوائس",
+  "Data":"ڈیٹا",
+  "Online":"آن لائن",
+  "Network":"نیٹ ورک",
+  "Plan":"پلان"
+};
+const SEED_EN = {};
+Object.entries(SEED_UR).forEach(([en,ur]) => { if(!(ur in SEED_EN)) SEED_EN[ur] = en; });
+function locText(s){
+  if(s == null) return "";
+  s = String(s);
+  if(lang() !== "ur") return SEED_EN[s] || s;
+  if(SEED_UR[s]) return SEED_UR[s];
+  let m;
+  if((m = s.match(/^Repeated failed logins on (.+) account$/)))
+    return m[1] + " اکاؤنٹ پر بار بار ناکام لاگ ان";
+  if((m = s.match(/^(\d+) failed attempts within one hour from (.+)\. This can be a password guessing attack\.$/)))
+    return "ایک گھنٹے میں " + m[2] + " سے " + m[1] + " ناکام کوششیں۔ یہ پاس ورڈ اندازہ لگانے کا حملہ ہو سکتا ہے۔";
+  if((m = s.match(/^Night time access request by (.+)$/)))
+    return m[1] + " کی طرف سے رات کی رسائی کی درخواست";
+  if((m = s.match(/^Access requested at (.+) from (.+)\. Confirm this was really your staff\.$/)))
+    return locText(m[2]) + " سے " + m[1] + " پر رسائی مانگی گئی۔ تصدیق کریں کہ یہ واقعی آپ کا عملہ تھا۔";
+  if((m = s.match(/^Login from unknown device: (.+)$/)))
+    return "نامعلوم ڈیوائس سے لاگ ان: " + m[1];
+  if((m = s.match(/^Successful login from (.+) at (.+) on (.+)\. If this was not your staff, change the password now\.$/)))
+    return locText(m[1]) + " سے " + m[2] + " پر " + m[3] + " کو کامیاب لاگ ان۔ اگر یہ آپ کا عملہ نہیں تھا تو پاس ورڈ ابھی بدلیں۔";
+  if(s === "Unknown device asked for network access")
+    return "نامعلوم ڈیوائس نے نیٹ ورک رسائی مانگی";
+  if((m = s.match(/^Device at (.+) asked to join on (.+) and was denied\.$/)))
+    return m[1] + " والی ڈیوائس نے " + m[2] + " کو جڑنے کی درخواست کی اور انکار ہوا۔";
+  if((m = s.match(/^Assessment completed, score (\d+) out of 100$/)))
+    return "جانچ مکمل، اسکور 100 میں سے " + m[1];
+  if((m = s.match(/^Incident created from alert: (.+)$/)))
+    return "الرٹ سے واقعہ بنایا: " + locText(m[1]);
+  if((m = s.match(/^Incident created: (.+)$/)))
+    return "واقعہ بنایا: " + locText(m[1]);
+  if((m = s.match(/^Note added to incident: (.+)$/)))
+    return "واقعے پر نوٹ شامل کیا: " + locText(m[1]);
+  if((m = s.match(/^Incident (open|investigating|resolved): (.+)$/)))
+    return "واقعہ " + t("st_"+m[1]) + ": " + locText(m[2]);
+  if((m = s.match(/^Incident assigned to (.+): (.+)$/)))
+    return "واقعہ " + m[1] + " کو دیا: " + locText(m[2]);
+  if((m = s.match(/^Alert (new|acknowledged|resolved): (.+)$/)))
+    return "الرٹ " + t("alert_"+m[1]) + ": " + locText(m[2]);
+  if((m = s.match(/^Blocked device: (.+)$/))) return "ڈیوائس بلاک کی: " + locText(m[1]);
+  if((m = s.match(/^Unblocked device: (.+)$/))) return "ڈیوائس کا بلاک کھولا: " + locText(m[1]);
+  if((m = s.match(/^Blocked threat: (.+)$/))) return "خطرہ بلاک کیا: " + locText(m[1]);
+  if((m = s.match(/^Unblocked threat: (.+)$/))) return "خطرے کا بلاک کھولا: " + locText(m[1]);
+  if((m = s.match(/^Plan step done: (.+)$/))) return "پلان قدم مکمل: " + m[1];
+  if((m = s.match(/^Plan step reopened: (.+)$/))) return "پلان قدم دوبارہ کھولا: " + m[1];
+  if((m = s.match(/^Reassessment scheduled for (.+)$/))) return "دوبارہ جانچ مقرر: " + m[1];
+  if((m = s.match(/^Session timeout set to (.+)$/))) return "سیشن ٹائم آؤٹ مقرر: " + (m[1]==="never" ? t("timeout_never") : m[1]);
+  if((m = s.match(/^Refreshed monitoring data, (\d+) new alert\(s\)$/)))
+    return "نگرانی ڈیٹا تازہ کیا، " + m[1] + " نئے الرٹ";
+  return s;
+}
+const alertTitle = al => lang()==="ur" && al.titleUr ? al.titleUr : locText(al.title);
+const alertDetail = al => lang()==="ur" && al.detailUr ? al.detailUr : locText(al.detail);
+
 
 function logActivity(text){
   const a = me(); if(!a) return;
@@ -762,13 +910,13 @@ function seedThreats(){
     {id:uid(),value:"noortraders-payments.example.pk",kind:"domain",severity:"high",seen:isoAgo(2,5),
      advice:"Fake payment page using a name like yours. Tell customers your only real payment link, and report the domain.",
      adviceUr:"آپ جیسے نام والا جعلی ادائیگی صفحہ۔ گاہکوں کو اپنا اصل ادائیگی لنک بتائیں اور ڈومین رپورٹ کریں۔",blocked:false},
-    {id:uid(),value:"Fake invoice email with attachment",kind:"method",severity:"high",seen:isoAgo(3,2),
+    {id:uid(),value:"Fake invoice email with attachment",valueUr:"جعلی انوائس ای میل، نقصان دہ فائل کے ساتھ",kind:"method",severity:"high",seen:isoAgo(3,2),
      advice:"Emails that look like supplier invoices but carry a harmful file. Teach staff: check the sender address, never rush.",
      adviceUr:"سپلائر انوائس جیسی ای میل جس میں نقصان دہ فائل ہو۔ عملے کو سکھائیں: بھیجنے والے کا ایڈریس دیکھیں، جلدی نہ کریں۔",blocked:false},
     {id:uid(),value:"45.155.204.77",kind:"ip",severity:"medium",seen:isoAgo(4,6),
      advice:"Scans small business websites looking for old plugins. Keep your website updated.",
      adviceUr:"چھوٹے کاروباروں کی ویب سائٹ پر پرانے پلگ ان ڈھونڈتا ہے۔ ویب سائٹ اپ ڈیٹ رکھیں۔",blocked:false},
-    {id:uid(),value:"WhatsApp account takeover message",kind:"method",severity:"medium",seen:isoAgo(5,3),
+    {id:uid(),value:"WhatsApp account takeover message",valueUr:"واٹس ایپ اکاؤنٹ چوری کا پیغام",kind:"method",severity:"medium",seen:isoAgo(5,3),
      advice:"A message asks for the 6-digit code sent to your phone. Never share that code with anyone, even family.",
      adviceUr:"پیغام آپ کے فون پر آیا 6 ہندسوں کا کوڈ مانگتا ہے۔ وہ کوڈ کسی کو نہ دیں، خاندان کو بھی نہیں۔",blocked:false},
     {id:uid(),value:"secure-bank-verify.example.com",kind:"domain",severity:"medium",seen:isoAgo(6,4),
@@ -777,7 +925,7 @@ function seedThreats(){
     {id:uid(),value:"193.32.162.40",kind:"ip",severity:"low",seen:isoAgo(8,2),
      advice:"Seen probing office routers. Change the router admin password from the default.",
      adviceUr:"دفتر راؤٹر آزماتا دیکھا گیا۔ راؤٹر ایڈمن پاس ورڈ ڈیفالٹ سے بدلیں۔",blocked:false},
-    {id:uid(),value:"QR code payment sticker swap",kind:"method",severity:"low",seen:isoAgo(9,5),
+    {id:uid(),value:"QR code payment sticker swap",valueUr:"QR کوڈ ادائیگی اسٹیکر کی تبدیلی",kind:"method",severity:"low",seen:isoAgo(9,5),
      advice:"Someone sticks their own QR code over yours at the counter. Check your QR sticker every morning.",
      adviceUr:"کوئی کاؤنٹر پر آپ کے QR پر اپنا QR چپکا دیتا ہے۔ ہر صبح اپنا QR اسٹیکر دیکھیں۔",blocked:false}
   ];
@@ -915,7 +1063,9 @@ function runDetection(account, silent){
       if(window.length >= 3){
         found.push({key:"failed-"+user+"-"+list[i].time.slice(0,13),
           title:"Repeated failed logins on " + user + " account",
+          titleUr:user + " اکاؤنٹ پر بار بار ناکام لاگ ان",
           detail:window.length + " failed attempts within one hour from " + window[0].ip + ". This can be a password guessing attack.",
+          detailUr:"ایک گھنٹے میں " + window[0].ip + " سے " + window.length + " ناکام کوششیں۔ یہ پاس ورڈ اندازہ لگانے کا حملہ ہو سکتا ہے۔",
           severity:"high", created:window[window.length-1].time});
         break;
       }
@@ -927,22 +1077,28 @@ function runDetection(account, silent){
     if(h < 7 || h >= 21){
       found.push({key:"night-"+l.id,
         title:"Night time access request by " + l.user,
+        titleUr:l.user + " کی طرف سے رات کی رسائی کی درخواست",
         detail:"Access requested at " + fmtDateTime(l.time) + " from " + l.device + ". Confirm this was really your staff.",
+        detailUr:(SEED_UR[l.device]||l.device) + " سے رسائی مانگی گئی۔ تصدیق کریں کہ یہ واقعی آپ کا عملہ تھا۔",
         severity:"medium", created:l.time});
     }
   });
   /* Rule 3: successful login from an unknown device */
   logs.filter(l=>l.type==="success" && /unknown/i.test(l.device)).forEach(l=>{
-    found.push({key:"unknowndev-"+l.id,
+      found.push({key:"unknowndev-"+l.id,
       title:"Login from unknown device: " + l.user,
+        titleUr:"نامعلوم ڈیوائس سے لاگ ان: " + l.user,
       detail:"Successful login from " + l.device + " at " + l.ip + " on " + fmtDateTime(l.time) + ". If this was not your staff, change the password now.",
+        detailUr:(SEED_UR[l.device]||l.device) + " سے " + l.ip + " پر کامیاب لاگ ان۔ اگر یہ آپ کا عملہ نہیں تھا تو پاس ورڈ ابھی بدلیں۔",
       severity:"high", created:l.time});
   });
   /* Rule 4: access request from an unknown device */
   logs.filter(l=>l.type==="access" && /unknown/i.test(l.device)).forEach(l=>{
-    found.push({key:"unknownacc-"+l.id,
+      found.push({key:"unknownacc-"+l.id,
       title:"Unknown device asked for network access",
+        titleUr:"نامعلوم ڈیوائس نے نیٹ ورک رسائی مانگی",
       detail:"Device at " + l.ip + " asked to join on " + fmtDateTime(l.time) + " and was denied.",
+        detailUr:l.ip + " والی ڈیوائس نے جڑنے کی درخواست کی اور انکار ہوا۔",
       severity:"medium", created:l.time});
   });
   let added = 0;
@@ -950,7 +1106,7 @@ function runDetection(account, silent){
     if(!account.alerts.some(al => al.key === f.key)){
       account.alerts.unshift(Object.assign({id:uid(), status:"new"}, f));
       added++;
-      if(!silent && me() === account) notify(t("new_alert"), f.title);
+      if(!silent && me() === account) notify(t("new_alert"), alertTitle(f));
     }
   });
   account.alerts.sort((a,b)=> new Date(b.created)-new Date(a.created));
@@ -971,6 +1127,12 @@ function applyI18n(){
   document.documentElement.dir = lang()==="ur" ? "rtl" : "ltr";
   $$("[data-i18n]").forEach(el => { const v = lookup(el.dataset.i18n); if(v != null) el.textContent = v; });
   $$("[data-i18n-ph]").forEach(el => { const v = lookup(el.dataset.i18nPh); if(v != null) el.placeholder = v; });
+  $$("[data-i18n-aria]").forEach(el => { const v = lookup(el.dataset.i18nAria); if(v != null) el.setAttribute("aria-label", v); });
+  $$("[data-pw-toggle]").forEach(b => {
+    const input = document.getElementById(b.dataset.pwToggle);
+    if(input) b.textContent = input.type === "password" ? t("show") : t("hide");
+  });
+  if(typeof refreshLightboxCaption === "function") refreshLightboxCaption();
   $("#langBtn").textContent = lang()==="ur" ? "EN" : "اردو";
   const pab = $("#pauseAnimBtn"), btb = $("#bigTextBtn");
   if(pab){ pab.textContent = state.prefs.pause ? t("a11y_resume") : t("a11y_pause"); pab.classList.toggle("is-on", !!state.prefs.pause); }
@@ -1275,7 +1437,7 @@ function openAlerts(a){ return a.alerts.filter(al=>al.status!=="resolved"); }
 function renderApp(){
   const a = me(); if(!a) return;
   runDetection(a, true);
-  $("#sideCompany").textContent = a.company;
+  $("#sideCompany").textContent = locText(a.company);
   const latest = latestAssessment(a);
   $("#sideMeta").textContent = (a.isDemo ? t("demo_tag") + " · " : "") +
     (latest ? t("kpi_score") + " " + latest.score + "/100" : t("no_assessment").split(".")[0]);
@@ -1302,7 +1464,7 @@ function renderNotifications(){
   badge.hidden = unread===0; badge.textContent = unread;
   $("#notifList").innerHTML = a.notifications.length ? a.notifications.map(n=>`
     <div class="notif-item ${n.read?"":"is-unread"}">
-      <strong>${esc(n.title)}</strong><br>${esc(n.body)}
+      <strong>${esc(locText(n.title))}</strong><br>${esc(locText(n.body))}
       <small>${fmtDateTime(n.time)}</small>
       ${n.read?"":`<button type="button" data-notif-read="${n.id}">${esc(t("d_mark_read"))}</button>`}
     </div>`).join("") : `<p class="empty-note">${esc(t("no_alerts"))}</p>`;
@@ -1384,7 +1546,7 @@ function renderOverview(a){
                  : latest.score<75 ? ["verdict_mid","verdict_mid_p"] : ["verdict_high","verdict_high_p"];
   const w = a.widgets;
   return `
-  <div class="panel-head"><p class="eyebrow eyebrow-orange">${esc(a.company)}</p>
+  <div class="panel-head"><p class="eyebrow eyebrow-orange">${esc(locText(a.company))}</p>
     <h2>${esc(t("overview_h"))}</h2><p>${esc(t("overview_p"))}</p></div>
   <div class="kpi-row">
     <div class="kpi"><p class="kpi-num">${latest?latest.score:"-"}</p><p class="kpi-label">${esc(t("kpi_score"))} / 100</p></div>
@@ -1411,7 +1573,7 @@ function renderOverview(a){
     ${w.alerts?`<div class="widget"><h3>${esc(t("alerts_title"))}</h3><p class="widget-sub">${esc(t("alerts_sub"))}</p>
       ${openAlerts(a).length ? openAlerts(a).slice(0,4).map(al=>`
         <div class="risk-item"><span class="risk-dot risk-${al.severity}"></span>
-          <div><h4>${esc(al.title)}</h4><p>${fmtDateTime(al.created)} · ${esc(t("alert_"+al.status))}</p></div>
+          <div><h4>${esc(alertTitle(al))}</h4><p>${fmtDateTime(al.created)} · ${esc(t("alert_"+al.status))}</p></div>
           ${tagFor(al.severity)}</div>`).join("")
       : `<p class="empty-note">${esc(t("no_alerts"))}</p>`}
       <button class="arrow-link" type="button" data-goto-panel="logs">${esc(t("d_logs"))}</button>
@@ -1419,7 +1581,7 @@ function renderOverview(a){
     ${w.network?`<div class="widget"><h3>${esc(t("network_title"))}</h3><p class="widget-sub">${esc(t("network_sub"))}</p>
       ${a.network.slice(0,5).map(n=>`
         <div class="risk-item"><span class="status-dot dot-${n.status}" style="margin-top:9px"></span>
-          <div><h4>${esc(n.name)}</h4><p>${esc(n.device)} · ${esc(n.ip)}</p></div>
+          <div><h4>${esc(locText(n.name))}</h4><p>${esc(locText(n.device))} · ${esc(n.ip)}</p></div>
           <span class="tag ${n.status==="online"?"tag-good":n.status==="blocked"?"tag-high":"tag-grey"}">${esc(t(n.status))}</span></div>`).join("")}
       <button class="arrow-link" type="button" data-goto-panel="network">${esc(t("d_network"))}</button>
     </div>`:""}
@@ -1438,7 +1600,7 @@ function renderOverview(a){
     </div>
     <div class="widget widget-wide"><h3>${esc(t("activity_title"))}</h3><p class="widget-sub">${esc(t("activity_sub"))}</p>
       ${a.activity.filter(x=>matchesSearch(x)&&matchesDate(x.time)).slice(0,8).map(x=>`
-        <div class="activity-item"><span class="risk-dot risk-low"></span><span>${esc(x.text)}</span>
+        <div class="activity-item"><span class="risk-dot risk-low"></span><span>${esc(locText(x.text))}</span>
         <small>${fmtDateTime(x.time)}</small></div>`).join("") || `<p class="empty-note">${esc(t("search_none"))}</p>`}
     </div>
   </div>`;
@@ -1479,7 +1641,7 @@ function renderAssessment(a){
     <form id="assessmentForm">
       ${qs.map((q,i)=>`
       <div class="q-item" data-qid="${q.id}">
-        <p class="q-cat">${i+1} · ${esc(q.cat)}</p>
+        <p class="q-cat">${i+1} · ${esc(locText(q.cat))}</p>
         <h4>${esc(lang()==="ur"?q.ur:q.en)}</h4>
         <p class="q-why">${esc(lang()==="ur"?q.whyUr:q.why)}</p>
         <div class="seg" role="group" aria-label="${esc(q.id)}">
@@ -1570,11 +1732,11 @@ function renderNetwork(a){
     ${th(t("th_last"),"network","last")}<th>${esc(t("th_note"))}</th><th>${esc(t("th_action"))}</th>
   </tr></thead><tbody>
   ${rows.length ? rows.map(n=>`<tr>
-    <td><span class="cell-main">${esc(n.name)}</span><div class="cell-sub">${esc(n.user)}</div></td>
-    <td>${esc(n.device)}</td><td>${esc(n.ip)}</td>
+    <td><span class="cell-main">${esc(locText(n.name))}</span><div class="cell-sub">${esc(n.user)}</div></td>
+    <td>${esc(locText(n.device))}</td><td>${esc(n.ip)}</td>
     <td><span class="status-dot dot-${n.status}"></span>${esc(t(n.status))}</td>
     <td>${timeAgo(n.last)}<div class="cell-sub">${fmtDateTime(n.last)}</div></td>
-    <td>${esc(n.note)}</td>
+    <td>${esc(locText(n.note))}</td>
     <td>${n.status==="blocked"
       ? `<button class="mini-btn" type="button" data-net-toggle="${n.id}">${esc(t("unblock"))}</button>`
       : `<button class="mini-btn is-danger" type="button" data-net-toggle="${n.id}">${esc(t("block"))}</button>`}</td>
@@ -1600,7 +1762,7 @@ function renderLogs(a){
     ${th(t("th_time"),"alerts","created")}${th(t("th_status"),"alerts","status")}<th>${esc(t("th_action"))}</th>
   </tr></thead><tbody>
   ${alerts.length ? alerts.map(al=>`<tr>
-    <td><span class="cell-main">${esc(al.title)}</span><div class="cell-sub">${esc(al.detail)}</div></td>
+    <td><span class="cell-main">${esc(alertTitle(al))}</span><div class="cell-sub">${esc(alertDetail(al))}</div></td>
     <td>${tagFor(al.severity)}</td>
     <td>${fmtDateTime(al.created)}</td>
     <td><span class="tag ${al.status==="resolved"?"tag-good":al.status==="new"?"tag-high":"tag-medium"}">${esc(t("alert_"+al.status))}</span></td>
@@ -1624,7 +1786,7 @@ function renderLogs(a){
     <td>${fmtDateTime(l.time)}</td>
     <td><span class="cell-main">${esc(l.user)}</span></td>
     <td><span class="status-dot ${l.type==="success"?"dot-success":l.type==="failed"?"dot-failed":"dot-access"}"></span>${esc(t(evLabel[l.type]))}</td>
-    <td>${esc(l.ip)}</td><td>${esc(l.device)}</td>
+    <td>${esc(l.ip)}</td><td>${esc(locText(l.device))}</td>
     <td>${esc(t(resLabel[l.result]))}</td>
   </tr>`).join("") : `<tr><td colspan="6" class="empty-note">${esc(t("search_none"))}</td></tr>`}
   </tbody></table></div>`;
@@ -1658,9 +1820,9 @@ function renderIncidents(a){
     ${th(t("th_created"),"incidents","created")}
   </tr></thead><tbody>
   ${rows.length ? rows.map(i=>`<tr>
-    <td style="min-width:300px"><span class="cell-main">${esc(i.title)}</span>
+    <td style="min-width:300px"><span class="cell-main">${esc(locText(i.title))}</span>
       <div class="incident-notes">
-        ${i.notes.map(n=>`<p>${esc(n.text)}<br><small>${esc(n.by)} · ${fmtDateTime(n.time)}</small></p>`).join("")}
+        ${i.notes.map(n=>`<p>${esc(locText(n.text))}<br><small>${esc(n.by)} · ${fmtDateTime(n.time)}</small></p>`).join("")}
       </div>
       <form class="note-form" data-note-form="${i.id}">
         <input class="inline-input" name="note" placeholder="${esc(t("note_ph"))}" required>
@@ -1689,13 +1851,13 @@ function renderThreats(a){
     ${th(t("th_seen"),"threats","seen")}<th>${esc(t("th_action"))}</th>
   </tr></thead><tbody>
   ${rows.length ? rows.map(x=>`<tr>
-    <td><span class="cell-main">${esc(x.value)}</span></td>
+    <td><span class="cell-main">${esc(lang()==="ur" && x.valueUr ? x.valueUr : locText(x.value))}</span></td>
     <td>${esc(t("kind_"+x.kind))}</td>
     <td>${tagFor(x.severity)}</td>
-    <td style="min-width:280px">${esc(lang()==="ur"?x.adviceUr:x.advice)}</td>
+    <td style="min-width:280px">${esc(lang()==="ur" ? (x.adviceUr || locText(x.advice)) : locText(x.advice))}</td>
     <td>${fmtDate(x.seen)}</td>
     <td>${x.kind==="method"
-      ? `<span class="tag tag-grey">${esc(t("training").split(" ")[0]==="Team"?"Teach team":"ٹیم کو سکھائیں")}</span>`
+      ? `<span class="tag tag-grey">${esc(t("teach_team"))}</span>`
       : x.blocked
         ? `<span class="tag tag-good">${esc(t("blocked"))}</span> <button class="mini-btn" type="button" data-threat-toggle="${x.id}">${esc(t("unblock"))}</button>`
         : `<button class="mini-btn is-danger" type="button" data-threat-toggle="${x.id}">${esc(t("block"))}</button>`}</td>
@@ -1774,7 +1936,7 @@ function renderProfile(a){
       </form>
     </div>
     <div class="widget widget-wide"><h3>${esc(t("settings_h"))}</h3><p class="widget-sub">${esc(t("customize_sub"))}</p>
-      <div class="toggle-row"><span>${esc(t("language"))}<small>English / اردو</small></span>
+      <div class="toggle-row"><span>${esc(t("language"))}<small>${lang()==="ur"?"انگریزی / اردو":"English / Urdu"}</small></span>
         <select class="inline-select" id="langSelect">
           <option value="en" ${lang()==="en"?"selected":""}>English</option>
           <option value="ur" ${lang()==="ur"?"selected":""}>اردو</option></select></div>
@@ -1793,7 +1955,7 @@ function renderProfile(a){
     </div>
     <div class="widget widget-wide"><h3>${esc(t("activity_title"))}</h3><p class="widget-sub">${esc(t("activity_sub"))}</p>
       ${a.activity.filter(x=>matchesSearch(x)&&matchesDate(x.time)).slice(0,15).map(x=>`
-        <div class="activity-item"><span class="risk-dot risk-low"></span><span>${esc(x.text)}</span>
+        <div class="activity-item"><span class="risk-dot risk-low"></span><span>${esc(locText(x.text))}</span>
         <small>${fmtDateTime(x.time)}</small></div>`).join("") || `<p class="empty-note">${esc(t("search_none"))}</p>`}
     </div>
     <div class="widget widget-wide"><h3>${esc(t("reset_h"))}</h3><p class="widget-sub">${esc(t("reset_p"))}</p>
@@ -1910,7 +2072,7 @@ function bindPanel(a){
         notes:[{by:"SafeNest", text:al.detail, time:new Date().toISOString()}]});
       al.status = "acknowledged";
       logActivity("Incident created from alert: " + al.title);
-      notify(t("incident_made"), al.title);
+      notify(t("incident_made"), alertTitle(al));
       save(); ui.panel = "incidents"; renderApp(); toast(t("incident_made")); return;
     }
     if(e.target.closest("#exportLogsBtn")){
@@ -1959,7 +2121,7 @@ function bindPanel(a){
       const inc = a.incidents.find(i=>i.id===incStatus.dataset.incStatus);
       inc.status = incStatus.value;
       logActivity("Incident " + inc.status + ": " + inc.title);
-      if(inc.status==="resolved") notify(t("st_resolved"), inc.title);
+      if(inc.status==="resolved") notify(t("st_resolved"), locText(inc.title));
       save(); renderApp(); return;
     }
     const incAssignee = e.target.closest("[data-inc-assignee]");
@@ -2085,8 +2247,84 @@ function toggleFullscreen(){
   else document.documentElement.requestFullscreen?.().catch(()=>{});
 }
 
+/* ---------- Works screenshot lightbox ----------
+   Cursor says "View" on a work card; clicking (or tapping, or Enter on the
+   screenshot button) opens the full screen here. Esc / backdrop closes,
+   arrows and prev/next move between the four screens. */
+let lbIndex = 0, lbReturnFocus = null;
+function workScreens(){
+  return $$(".work-card").map(card => {
+    const img = card.querySelector(".work-media img");
+    const head = card.querySelector(".work-text h3");
+    return { src: img ? img.getAttribute("src") : "",
+             alt: img ? img.alt : "",
+             title: head ? head.textContent.trim() : "" };
+  });
+}
+function refreshLightboxCaption(){
+  const box = $("#lightbox");
+  if(!box || box.hidden) return;
+  const screens = workScreens(), cur = screens[lbIndex];
+  if(!cur) return;
+  $("#lightboxTitle").textContent = cur.title;
+  $("#lightboxCount").textContent = (lbIndex+1) + " / " + screens.length;
+  $("#lightboxImg").alt = cur.alt;
+}
+function showLightbox(i){
+  const screens = workScreens();
+  if(!screens.length) return;
+  lbIndex = (i + screens.length) % screens.length;
+  const img = $("#lightboxImg");
+  img.src = screens[lbIndex].src;
+  refreshLightboxCaption();
+}
+function openLightbox(i, opener){
+  const box = $("#lightbox"); if(!box) return;
+  lbReturnFocus = opener || document.activeElement;
+  box.hidden = false;
+  document.body.classList.add("lightbox-open");
+  if(window.__lenis) window.__lenis.stop();
+  showLightbox(i);
+  $("#lightboxClose").focus();
+}
+function closeLightbox(){
+  const box = $("#lightbox"); if(!box || box.hidden) return;
+  box.hidden = true;
+  document.body.classList.remove("lightbox-open");
+  if(window.__lenis) window.__lenis.start();
+  if(lbReturnFocus && lbReturnFocus.focus) lbReturnFocus.focus();
+}
+function wireLightbox(){
+  const box = $("#lightbox"); if(!box) return;
+  $$(".work-card").forEach((card, i) => {
+    card.addEventListener("click", e => {
+      if(e.target.closest("a, button:not([data-work-view])")) return;
+      openLightbox(i, card.querySelector("[data-work-view]"));
+    });
+  });
+  $("#lightboxClose").addEventListener("click", closeLightbox);
+  $("#lightboxPrev").addEventListener("click", () => showLightbox(lbIndex-1));
+  $("#lightboxNext").addEventListener("click", () => showLightbox(lbIndex+1));
+  box.querySelector("[data-lb-close]").addEventListener("click", closeLightbox);
+  addEventListener("keydown", e => {
+    if(box.hidden) return;
+    if(e.key === "Escape"){ e.preventDefault(); closeLightbox(); }
+    else if(e.key === "ArrowRight"){ e.preventDefault(); showLightbox(lbIndex + (lang()==="ur" ? -1 : 1)); }
+    else if(e.key === "ArrowLeft"){ e.preventDefault(); showLightbox(lbIndex + (lang()==="ur" ? 1 : -1)); }
+    else if(e.key === "Tab"){
+      const btns = [$("#lightboxClose"), $("#lightboxPrev"), $("#lightboxNext")];
+      const at = btns.indexOf(document.activeElement);
+      e.preventDefault();
+      const next = e.shiftKey ? (at <= 0 ? btns.length-1 : at-1)
+                              : (at === btns.length-1 ? 0 : at+1);
+      btns[next].focus();
+    }
+  });
+}
+
 /* ---------- Global wiring ---------- */
 function wireGlobal(){
+  wireLightbox();
   addEventListener("scroll", onScroll, {passive:true});
   addEventListener("wheel", onWheel, {passive:false});
   addEventListener("resize", cacheScrub);
@@ -2189,7 +2427,7 @@ function wireGlobal(){
     startSession(email);
     logActivity("Logged in"); save();
     enterApp("overview");
-    toast(t("welcome") + ", " + account.company);
+    toast(t("welcome") + ", " + locText(account.company));
   });
   $("#signupForm").addEventListener("submit", e=>{
     e.preventDefault();
@@ -2398,7 +2636,7 @@ startStarfield();
     requestAnimationFrame(raf);
     const syncLenis = () => {
       const menuOpen = !$("#menuOverlay").hidden;
-      if(noMotion() || menuOpen || ui.view !== "landing") lenis.stop(); else lenis.start();
+      if(noMotion() || menuOpen || ui.view !== "landing" || document.body.classList.contains("lightbox-open")) lenis.stop(); else lenis.start();
     };
     setInterval(syncLenis, 400); syncLenis();
     if(window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update);
@@ -2441,7 +2679,7 @@ startStarfield();
       const link=e.target.closest("a,button,.menu-links a,input,select,textarea,label");
       ring.classList.toggle("is-view", !!card);
       ring.classList.toggle("is-hover", !!link && !card);
-      label.textContent = card ? "View" : "";
+      label.textContent = card ? t("lb_view") : "";
     },{passive:true});
     (function loop(){ rx+=(mx-rx)*.35; ry+=(my-ry)*.35;
       if(noMotion()) document.body.classList.remove("has-cursor");

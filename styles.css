@@ -1909,3 +1909,75 @@ html[data-theme="dark"] .eyebrow-orange{color:#F2C39B}
   .seal{width:52px;height:52px}
   .seal-line{font-size:11.5px;letter-spacing:.18em;min-width:0}
 }
+
+/* ===== V10: brand logo, works lightbox ===== */
+/* Logo: ink shield (currentColor so it inverts on dark), crimson roof + egg,
+   ivory nest arcs. --logo-cut is the colour of the nest lines cut into the shield. */
+.brand-lockup{--logo-cut:var(--ivory);display:inline-flex;align-items:center;gap:12px;text-decoration:none;direction:ltr}
+.logo-mark{width:42px;height:42px;flex:none;display:block}
+.logo-shield{fill:currentColor}
+.logo-roof{fill:none;stroke:var(--crimson);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.logo-egg{fill:var(--crimson)}
+.logo-nest{fill:none;stroke:var(--logo-cut);stroke-width:2.4;stroke-linecap:round}
+.logo-words{display:flex;flex-direction:column;gap:3px;line-height:1;text-align:left}
+.logo-name{font-size:19px;font-weight:800;letter-spacing:.24em}
+.logo-sub{font-size:8.5px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;opacity:.62}
+.wordmark{gap:12px;letter-spacing:normal;font-size:inherit;text-shadow:none}
+html[data-theme="dark"] .wordmark{text-shadow:none}
+.site-header.is-dark{--logo-cut:#07101F}
+.site-header.is-dark .wordmark{--logo-cut:#07101F}
+.brand-lockup--loader{--logo-cut:#14181B;color:#F7F3EA;letter-spacing:normal}
+.brand-lockup--loader .logo-mark{width:34px;height:34px}
+.brand-lockup--loader .logo-name{font-size:15px}
+.brand-lockup--menu{--logo-cut:#10282C;color:#F7F3EA}
+.brand-lockup--menu .logo-mark{width:36px;height:36px}
+.brand-lockup--menu .logo-name{font-size:16px}
+.footer-brand.brand-lockup{--logo-cut:#07101F;color:#F7F3EA;margin-bottom:22px}
+.footer-brand .logo-mark{width:48px;height:48px}
+.footer-brand .logo-name{font-size:22px}
+@media (max-width:640px){
+  .logo-mark{width:34px;height:34px}
+  .logo-name{font-size:15px;letter-spacing:.18em}
+  .logo-sub{font-size:7px;letter-spacing:.26em}
+  .brand-lockup{gap:9px}
+}
+
+/* Works cards: whole screenshot is a real button (tap / Enter / Space) */
+.work-view-btn{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.work-view-btn img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.work-view-chip{position:absolute;inset-inline-end:14px;bottom:14px;padding:7px 16px;border-radius:999px;
+  background:rgba(29,43,46,.88);color:#F7F3EA;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  opacity:0;transform:translateY(6px);transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none}
+.work-card:hover .work-view-chip,.work-view-btn:focus-visible .work-view-chip{opacity:1;transform:none}
+@media (hover:none){.work-view-chip{opacity:1;transform:none}}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;z-index:250;display:grid;place-items:center;padding:clamp(16px,4vw,56px)}
+.lightbox[hidden]{display:none}
+.lightbox-backdrop{position:absolute;inset:0;background:rgba(7,16,31,.88);backdrop-filter:blur(6px)}
+.lightbox-figure{position:relative;z-index:1;margin:0;max-width:min(1180px,100%);width:100%;text-align:center}
+.lightbox-img{max-width:100%;max-height:78vh;width:auto;height:auto;border-radius:14px;
+  border:1px solid rgba(247,243,234,.25);box-shadow:0 40px 90px rgba(0,0,0,.55);background:#FFFDF7}
+.lightbox-caption{display:flex;justify-content:center;align-items:baseline;gap:18px;flex-wrap:wrap;margin-top:18px;color:#F7F3EA}
+.lightbox-title{font-size:clamp(19px,2.4vw,27px);font-weight:650}
+.lightbox-count{font-size:13px;font-weight:700;letter-spacing:.22em;color:#F2C39B}
+.lightbox-btn{position:absolute;z-index:2;width:54px;height:54px;border-radius:50%;
+  border:1.5px solid rgba(247,243,234,.65);background:rgba(7,16,31,.55);color:#F7F3EA;
+  font-size:30px;line-height:1;display:grid;place-items:center;transition:background .25s,border-color .25s}
+.lightbox-btn:hover{background:var(--crimson);border-color:var(--crimson)}
+.lightbox-close{top:22px;inset-inline-end:22px}
+.lightbox-prev{inset-inline-start:22px;top:50%;transform:translateY(-50%)}
+.lightbox-next{inset-inline-end:22px;top:50%;transform:translateY(-50%)}
+html[dir="rtl"] .lightbox-prev,html[dir="rtl"] .lightbox-next{transform:translateY(-50%) scaleX(-1)}
+body.lightbox-open{overflow:hidden}
+@media (max-width:640px){
+  .lightbox{padding:14px}
+  .lightbox-img{max-height:70vh;border-radius:10px}
+  .lightbox-btn{width:46px;height:46px;font-size:26px}
+  .lightbox-prev{inset-inline-start:10px}.lightbox-next{inset-inline-end:10px}
+  .lightbox-close{top:12px;inset-inline-end:12px}
+}
+/* Urdu Nastaliq needs taller line boxes so panel headings never overlap */
+html[lang="ur"] .panel-head h2{line-height:1.55;margin-top:10px}
+html[lang="ur"] .panel-head p{line-height:1.9}
+html[lang="ur"] .eyebrow{line-height:1.9}

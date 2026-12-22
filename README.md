@@ -96,7 +96,7 @@ no longer shown on the site. Product screenshots in `assets/` are our
 own SafeNest screens.
 
 ## Release note
-Cache-busting: index.html loads styles.css?v=8 and app.js?v=8. Bump the
+Cache-busting: index.html loads styles.css?v=11 and app.js?v=11. Bump the
 version number on both files every release so browsers never mix a new
 page with old cached code.
 
@@ -108,3 +108,14 @@ page with old cached code.
 ## v9 teacher feedback
 - Subscription/pricing moved first after hero, value band added, tagline: The Future of Security Operations.
 - Alignment system: shared wrap/padding, equal cards, no offset work cards.
+
+## v10 group feedback
+- New main logo: nest-in-shield brand mark (inline SVG, crimson + ink) with
+  SAFENEST / Security Operations lockup in header, menu, footer and loader;
+  matching SVG favicon.
+- Works screenshots open in a lightbox (click/tap/Enter): full-size screen,
+  title, prev/next, arrow keys, Esc/backdrop close.
+- Language audit: English mode shows only English in the dashboard
+  (fixed a "Teach team" tag that always showed Urdu); Urdu mode translates
+  seeded demo records (devices, alerts, incidents, threat names/advice,
+  notifications, activity) at display time, so old saved demo data is fixed too.
