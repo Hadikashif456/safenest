@@ -1106,7 +1106,7 @@ function observeReveals(){
   $$("[data-count]").forEach(el=>counterIO.observe(el));
 }
 function clearScrub(){
-  scrubEls.forEach(({el})=>{ el.style.transform = ""; el.style.opacity = ""; });
+  scrubEls.forEach(({el})=>{ el.style.transform = ""; el.style.opacity = ""; el.style.filter = ""; });
   ["#heroScene","#heroInner","#eclipse"].forEach(sel=>{
     const el = $(sel); if(el){ el.style.transform = ""; el.style.opacity = ""; }
   });
@@ -1163,18 +1163,27 @@ function scrubFrame(){
   const rtl = document.documentElement.dir === "rtl" ? -1 : 1;
   scrubEls.forEach(({el, type, dir, speed})=>{
     const r = el.getBoundingClientRect();
-    if(r.bottom < -240 || r.top > vh + 240) return;
+    /* Already scrolled past: always end clean, never stuck ghosted
+       (jump scrolls used to skip the update and freeze mid-fade). */
+    if(r.bottom < 0){
+      if(el.style.opacity !== "1" || el.style.transform !== "none"){
+        el.style.opacity = "1"; el.style.transform = "none"; el.style.filter = "none";
+      }
+      return;
+    }
+    if(r.top > vh + 240) return;
+    el.style.filter = "none";
     if(type === "parallax"){
       const delta = (r.top + r.height / 2 - vh / 2) * speed;
       el.style.transform = `translate3d(0, ${delta.toFixed(1)}px, 0)`;
       el.style.opacity = "1";
       return;
     }
-    const enter = clamp01((vh * .97 - r.top) / (vh * .6));
+    const enter = clamp01((vh - r.top) / (vh * .35)); /* fully clean by 65% viewport height */
     const e = 1 - Math.pow(1 - enter, 2.2);
     if(type === "slide"){
       const x = dir * rtl * (1 - e) * 170;
-      const y = (1 - e) * 34 - clamp01((vh * .3 - r.bottom) / vh) * 26;
+      const y = (1 - e) * 34; /* no exit drift: passed headings stay clean */
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
     }else{
       el.style.transform = `translate3d(0, ${((1 - e) * 82).toFixed(1)}px, 0)`;
@@ -2402,10 +2411,10 @@ startStarfield();
     scrubEls = scrubEls.filter(e => !e.el.classList.contains("work-card") && !e.el.classList.contains("service-row"));
     $$(".work-card").forEach((card,i)=>{
       gsap.fromTo(card,{y:70,opacity:0},{y:0,opacity:1,duration:1.1,ease:"power3.out",delay:(i%2)*.12,
-        scrollTrigger:{trigger:card,start:"top 88%"}});
+        scrollTrigger:{trigger:card,start:"top 88%",once:true}});
     });
     gsap.fromTo(".service-row",{y:44,opacity:0},{y:0,opacity:1,duration:.9,ease:"power3.out",stagger:.08,
-      scrollTrigger:{trigger:".services",start:"top 72%"}});
+      scrollTrigger:{trigger:".services",start:"top 72%",once:true}});
     /* hero headline lines rise after loader */
     const lines = $$(".hero .line-inner");
     if(lines.length && !noMotion()){
@@ -2422,9 +2431,10 @@ startStarfield();
   /* --- Custom cursor --- */
   if(fine && !reducedMQ.matches){
     const dot = $("#cursorDot"), ring = $("#cursorRing"), label = $("#cursorLabel");
-    let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    let mx=-100,my=-100,rx=mx,ry=my,seen=false;
     addEventListener("mousemove",e=>{
       mx=e.clientX; my=e.clientY;
+      if(!seen){ seen=true; rx=mx; ry=my; } /* ring starts at pointer, no fly-in */
       document.body.classList.toggle("has-cursor", !noMotion());
       dot.style.left=mx+"px"; dot.style.top=my+"px";
       const card=e.target.closest(".work-card");
@@ -2433,7 +2443,8 @@ startStarfield();
       ring.classList.toggle("is-hover", !!link && !card);
       label.textContent = card ? "View" : "";
     },{passive:true});
-    (function loop(){ rx+=(mx-rx)*.16; ry+=(my-ry)*.16;
+    (function loop(){ rx+=(mx-rx)*.35; ry+=(my-ry)*.35;
+      if(noMotion()) document.body.classList.remove("has-cursor");
       ring.style.left=rx+"px"; ring.style.top=ry+"px"; requestAnimationFrame(loop); })();
   }
 

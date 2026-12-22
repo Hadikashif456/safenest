@@ -1845,3 +1845,67 @@ html[lang="ur"] .hero-tagline .tagline-en{display:block;width:100%;text-align:ce
 .footer-grid{align-items:start}
 @media(max-width:960px){.value-grid{grid-template-columns:1fr 1fr}.value-cell:nth-child(3){border-inline-start:none}.value-cell{border-top:1px solid var(--hairline)}.value-cell:nth-child(-n+2){border-top:none}}
 @media(max-width:560px){.value-grid{grid-template-columns:1fr}.value-cell{border-inline-start:none!important;border-top:1px solid var(--hairline)}.value-cell:first-child{border-top:none}.stats-row{grid-template-columns:1fr 1fr}}
+
+/* ===== V9.1 defect fixes (live-check) ===== */
+/* 2. Works cards: image frame matches screenshot ratio (1135x588) so
+   nothing is side-cropped; seals never overlap each other or the label;
+   seal colours are fixed hex so dark theme cannot flip them unreadable. */
+.work-media{aspect-ratio:1135/588}
+.work-media img{object-fit:cover;object-position:center top}
+.work-card:hover .work-media img{transform:none}
+.seals{flex-wrap:wrap;gap:10px 8px}
+.seal{margin-right:0;margin-inline-end:0}
+.seal-gold{background:radial-gradient(circle at 34% 30%,#F0C46A,#D9A441);color:#3A2A08}
+.seal-ink{background:#1D2B2E;color:#F7F3EA}
+.seal-red{background:#C8102E;color:#FFFFFF}
+.seal-peach{background:#F2C39B;color:#5A3418}
+.seal-line{margin-left:10px;margin-inline-start:10px}
+/* 3. Hero at short heights: smaller 3D stage, tighter type, stage clear
+   of the fixed header, CTAs clear of the scroll pill. */
+@media (max-height:940px) and (min-width:761px){
+  .hero{padding-top:98px;padding-bottom:84px}
+  .hero-3d{width:min(680px,92vw,56vh);margin-bottom:4px}
+  .hero-tagline{margin-bottom:10px}
+  .hero h1{font-size:clamp(44px,min(5.3vw,9.4vh),94px)}
+  .hero-sub{margin-top:18px}
+  .hero-ctas{margin-top:22px}
+  .scroll-pill{bottom:16px}
+}
+@media (max-height:860px) and (min-width:761px){
+  .hero{padding-top:96px;padding-bottom:76px}
+  .hero-3d{width:min(540px,88vw,46vh);margin-bottom:2px}
+  .hero-tagline{margin-bottom:8px;font-size:13px}
+  .hero-eyebrow{margin-bottom:10px}
+  .hero h1{font-size:clamp(40px,min(5vw,8.4vh),72px)}
+  .hero-sub{margin-top:14px;font-size:18px}
+  .hero-ctas{margin-top:18px}
+}
+/* 5. Menu eclipse pushed out + faded: its rim line can no longer cut
+   through the PREFERENCES rows (EN or UR, logical side mirrors). */
+.menu-eclipse{
+  width:min(480px,72vh);height:min(480px,72vh);
+  inset-inline-end:-430px;opacity:.55;
+}
+@media (max-width:760px){
+  .menu-eclipse{width:min(320px,48vh);height:min(320px,48vh);inset-inline-end:-270px;top:24%}
+}
+/* 6. Custom cursor: native cursor hidden everywhere on fine pointers
+   (text fields keep their caret cursor). */
+body.has-cursor,body.has-cursor *{cursor:none!important}
+body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:text!important}
+/* 7. Toast: bottom corner, clear of dashboard cards and hero buttons. */
+.toast{
+  left:auto;right:auto;inset-inline-start:24px;bottom:24px;
+  transform:none;text-align:start;border-radius:18px;
+  max-width:min(420px,calc(100vw - 48px));
+  animation:toastInCorner .45s var(--ease);
+}
+@keyframes toastInCorner{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+/* V9.1b: eyebrow contrast + seal row fits one line on desktop */
+.eyebrow-orange{color:#B4552D}
+html[data-theme="dark"] .eyebrow-orange{color:#F2C39B}
+@media (min-width:901px){
+  .seals{flex-wrap:nowrap;gap:8px 6px}
+  .seal{width:52px;height:52px}
+  .seal-line{font-size:11.5px;letter-spacing:.18em;min-width:0}
+}
