@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SafeNest - Simple cybersecurity for small businesses</title>
 <meta name="description" content="SafeNest checks the security of your small business, gives a score out of 100, and shows simple steps to fix the weak points. English and Urdu.">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=9">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L27 7 V16 C27 23 22 27 16 29 C10 27 5 23 5 16 V7 Z' fill='none' stroke='%23C8102E' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='15' r='3.4' fill='%23E67A2E'/%3E%3C/svg%3E">
 </head>
 <body class="loader-lock">
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
 
 <!-- Loading page: dark screen, counting percent, 1 / 1, diagonal reveal.
      Markup only. Motion lives in app.js. If JS is off, noscript hides it.
@@ -79,12 +83,12 @@ window.__safenestLoaderKill = setTimeout(function(){
   <div class="menu-eclipse" aria-hidden="true"></div>
   <button class="menu-close" id="menuClose" type="button" aria-label="Close menu">&times;</button>
   <nav class="menu-links">
-    <a href="#how" data-menu-link class="is-current"><span class="menu-num">01</span><span data-i18n="menu_how">How it works</span></a>
-    <a href="#manifesto" data-menu-link><span class="menu-num">02</span><span data-i18n="menu_manifesto">Why SafeNest</span></a>
-    <a href="#features" data-menu-link><span class="menu-num">03</span><span data-i18n="menu_features">What SafeNest checks</span></a>
-    <a href="#method" data-menu-link><span class="menu-num">04</span><span data-i18n="menu_method">Our method</span></a>
-    <a href="#team" data-menu-link><span class="menu-num">05</span><span data-i18n="menu_team">Our team</span></a>
-    <a href="#pricing" data-menu-link><span class="menu-num">06</span><span data-i18n="menu_pricing">Pilot plan</span></a>
+    <a href="#pricing" data-menu-link class="is-current"><span class="menu-num">01</span><span data-i18n="menu_pricing">Subscription plans</span></a>
+    <a href="#how" data-menu-link><span class="menu-num">02</span><span data-i18n="menu_how">How it works</span></a>
+    <a href="#manifesto" data-menu-link><span class="menu-num">03</span><span data-i18n="menu_manifesto">Why SafeNest</span></a>
+    <a href="#features" data-menu-link><span class="menu-num">04</span><span data-i18n="menu_features">What SafeNest checks</span></a>
+    <a href="#method" data-menu-link><span class="menu-num">05</span><span data-i18n="menu_method">Our method</span></a>
+    <a href="#team" data-menu-link><span class="menu-num">06</span><span data-i18n="menu_team">Our team</span></a>
     <a href="#faq" data-menu-link><span class="menu-num">07</span><span data-i18n="menu_faq">Questions</span></a>
     <a href="#contact" data-menu-link><span class="menu-num">08</span><span data-i18n="menu_contact">Talk to us</span></a>
     <a href="#" id="menuDashboardLink"><span class="menu-num">09</span><span data-i18n="menu_dashboard">Open dashboard</span></a>
@@ -106,86 +110,23 @@ window.__safenestLoaderKill = setTimeout(function(){
 
   <!-- Hero: laptop dashboard scene (Variant A, user pick), sticky, next sheet slides over it -->
   <section class="hero" id="top">
-    <div class="hero-scene" id="heroScene" aria-hidden="true">
-      <svg class="scene-svg" viewBox="0 0 720 400" fill="none" aria-hidden="true">
-        <defs>
-          <radialGradient id="sceneDisc" cx="38%" cy="30%" r="80%">
-            <stop offset="0%" stop-color="#17333B"/><stop offset="58%" stop-color="#0B1E26"/><stop offset="100%" stop-color="#06141B"/>
-          </radialGradient>
-          <radialGradient id="sceneGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="62%" stop-color="#D9A441" stop-opacity="0"/>
-            <stop offset="78%" stop-color="#D9A441" stop-opacity=".20"/>
-            <stop offset="100%" stop-color="#E67A2E" stop-opacity="0"/>
-          </radialGradient>
-          <pattern id="sceneDots" width="26" height="26" patternUnits="userSpaceOnUse">
-            <circle cx="1.4" cy="1.4" r="1.4" fill="#1D2B2E" fill-opacity=".13"/>
-          </pattern>
-          <mask id="sceneFade"><rect width="720" height="400" fill="url(#sceneFadeGrad)"/>
-            <radialGradient id="sceneFadeGrad" cx="50%" cy="50%" r="52%">
-              <stop offset="55%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/>
-            </radialGradient>
-          </mask>
-        </defs>
-        <rect x="70" y="18" width="580" height="364" fill="url(#sceneDots)" mask="url(#sceneFade)"/>
-        <circle cx="360" cy="200" r="188" fill="url(#sceneGlow)"/>
-        <circle class="scene-ring-faint" cx="360" cy="200" r="176"/>
-        <circle class="scene-ring-dash" cx="360" cy="200" r="146"/>
-        <g class="scene-orbit">
-          <ellipse class="scene-orbit-line" cx="360" cy="200" rx="252" ry="104" transform="rotate(-14 360 200)"/>
-          <ellipse class="scene-orbit-line scene-orbit-line2" cx="360" cy="200" rx="252" ry="104" transform="rotate(16 360 200)"/>
-        </g>
-        <g class="scene-net">
-          <path d="M360 200 L150 104 L238 64 M360 200 L574 96 L500 52 M360 200 L128 286 M360 200 L596 292 L512 338 M150 104 L128 286 M574 96 L596 292"/>
-          <circle cx="150" cy="104" r="5"/><circle cx="238" cy="64" r="3.6"/>
-          <circle cx="574" cy="96" r="5"/><circle cx="500" cy="52" r="3.6"/>
-          <circle cx="128" cy="286" r="4.4"/><circle cx="596" cy="292" r="4.4"/><circle cx="512" cy="338" r="3.4"/>
-        </g>
-        <ellipse class="var-shadow" cx="360" cy="352" rx="220" ry="17"/>
-        <g transform="translate(360 205) scale(1.1) translate(-360 -205)">
-          <rect class="lap-frame" x="208" y="66" width="304" height="212" rx="16"/>
-          <rect class="lap-screen" x="220" y="78" width="280" height="188" rx="9"/>
-          <rect class="lap-side" x="220" y="78" width="52" height="188"/>
-          <circle class="lap-dot" cx="246" cy="100" r="7"/>
-          <path class="lap-line" d="M234 128h24M234 148h24M234 168h16"/>
-          <path class="lap-line-dim" d="M234 196h24M234 216h24M234 236h16"/>
-          <circle class="lap-warn" cx="478" cy="98" r="5"/>
-          <path class="lap-line" d="M292 100h92"/>
-          <path class="lap-line-dim" d="M292 118h64"/>
-          <path class="lap-gauge-bg" d="M292 196a44 44 0 1 1 88 0"/>
-          <path class="lap-gauge" d="M292 196a44 44 0 0 1 74-42"/>
-          <text class="lap-num" x="336" y="198">59</text>
-          <text class="lap-cap" x="336" y="220">SCORE / 100</text>
-          <path class="lap-tick" d="M404 158l7 7 13-14"/>
-          <path class="lap-line" d="M434 158h48"/>
-          <path class="lap-tick" d="M404 188l7 7 13-14"/>
-          <path class="lap-line" d="M434 188h48"/>
-          <path class="lap-tick" d="M404 218l7 7 13-14"/>
-          <path class="lap-line-dim" d="M434 218h34"/>
-          <rect class="lap-bar" x="292" y="240" width="190" height="7" rx="3.5"/>
-          <rect x="292" y="240" width="112" height="7" rx="3.5" fill="#D9A441"/>
-          <path class="lap-deck" d="M186 292h348l26 34a8 8 0 0 1-7 12H167a8 8 0 0 1-7-12z"/>
-          <path class="lap-deck-top" d="M186 292h348l8 11H178z"/>
-          <path class="lap-keys" d="M232 316h256M252 328h216"/>
-          <rect class="lap-notch" x="330" y="292" width="60" height="7" rx="3.5"/>
-        </g>
-        <circle class="scene-node scene-node-a" cx="184" cy="200" r="6"/>
-        <circle class="scene-node scene-node-b" cx="536" cy="200" r="6"/>
-        <circle class="scene-node scene-node-c" cx="360" cy="24" r="5"/>
-      </svg>
-      <span class="scene-chip chip-score" data-depth="46"><i></i><span data-i18n="chip_score">Score 59 / 100</span></span>
-      <span class="scene-chip chip-2fa" data-depth="70"><i></i><span data-i18n="chip_2fa">2FA on</span></span>
-      <span class="scene-chip chip-backup" data-depth="58"><i></i><span data-i18n="chip_backup">Backup OK</span></span>
+    <div class="hero-scene hero-3d" id="heroScene">
+      <div class="laptop-stage" id="laptopStage" aria-hidden="true">
+        <div class="laptop-shadow" aria-hidden="true"></div>
+        <img class="laptop-fallback" id="laptopFallback" src="assets/dashboard-overview.png" alt="" loading="lazy">
+      </div>
     </div>
     <div class="hero-inner" id="heroInner">
+      <p class="hero-tagline"><span class="tagline-rule" aria-hidden="true"></span><span data-i18n="hero_tagline">The Future of Security Operations</span><span class="tagline-en" lang="en">The Future of Security Operations</span><span class="tagline-rule" aria-hidden="true"></span></p>
       <p class="eyebrow hero-eyebrow" data-i18n="hero_eyebrow">Cybersecurity for small businesses</p>
-      <h1><span data-i18n="hero_h1a">Know how safe</span><br><span data-i18n="hero_h1b">your business</span> <span class="crimson" data-i18n="hero_h1c">really is.</span></h1>
-      <p class="hero-sub" data-i18n="hero_sub">Tell SafeNest about your company. We check your security, give you a score out of 100, and show simple steps to fix the weak points. In English or Urdu.</p>
+      <h1><span class="line-mask"><span class="line-inner" data-i18n="hero_h1a">Security operations,</span></span><span class="line-mask"><span class="line-inner"><span data-i18n="hero_h1b">made</span> <span class="crimson" data-i18n="hero_h1c">simple.</span></span></span></h1>
+      <p class="hero-sub" data-i18n="hero_sub">One SOC dashboard for your whole business: security score out of 100, live alerts, and simple fix steps. Start free, subscribe when it helps. English or Urdu.</p>
       <div class="hero-ctas">
         <button class="pill-btn pill-solid pill-lg" id="heroStartBtn" type="button" data-i18n="hero_cta1">Check my business</button>
         <button class="pill-btn pill-outline pill-lg" id="heroDemoBtn" type="button" data-i18n="hero_cta2">See the demo</button>
       </div>
     </div>
-    <a class="scroll-pill" id="scrollPill" href="#how"><span class="mouse-glyph" aria-hidden="true"></span><span data-i18n="hero_scroll">Scroll</span></a>
+    <a class="scroll-pill" id="scrollPill" href="#pricing"><span class="mouse-glyph" aria-hidden="true"></span><span data-i18n="hero_scroll">Scroll</span></a>
     <button class="promo-pill" id="promoPill" type="button">
       <span class="promo-ring" aria-hidden="true"></span>
       <span class="promo-text"><small data-i18n="promo_a">Free first check</small><strong data-i18n="promo_b">Your score out of 100</strong></span>
@@ -193,6 +134,69 @@ window.__safenestLoaderKill = setTimeout(function(){
   </section>
 
   <div class="sheet">
+
+  <!-- Pilot / pricing -->
+  <section class="section pricing" id="pricing">
+    <p class="eyebrow eyebrow-orange" data-scrub="up" data-i18n="price_eyebrow">Subscription plans · Business model</p>
+    <h2 data-scrub="up" data-i18n="price_h2">Simple subscription. Serious security.</h2>
+    <div class="pricing-grid">
+      <div class="price-col" data-scrub="up">
+        <p class="price-name" data-i18n="p1_name">Free check</p>
+        <p class="price-amount">Rs 0</p>
+        <p class="price-per" data-i18n="p1_per">for your first assessment</p>
+        <ul>
+          <li data-i18n="p1_a">Full security assessment</li>
+          <li data-i18n="p1_b">Score out of 100</li>
+          <li data-i18n="p1_c">Risk list, High to Low</li>
+          <li data-i18n="p1_d">Urdu and English</li>
+        </ul>
+        <button class="pill-btn pill-outline" type="button" data-goto-auth data-i18n="p1_btn">Start free</button>
+      </div>
+      <div class="price-col price-col-main" data-scrub="up">
+        <p class="price-name"><span data-i18n="p2_name">Pilot partner</span> <span class="price-tag" data-i18n="p2_tag">For first businesses</span></p>
+        <p class="price-amount">Rs 1,999</p>
+        <p class="price-per" data-i18n="p2_per">per month, first 3 months</p>
+        <ul>
+          <li data-i18n="p2_a">Everything in Free check</li>
+          <li data-i18n="p2_b">Step by step improvement plan</li>
+          <li data-i18n="p2_c">Logs, alerts, and incidents</li>
+          <li data-i18n="p2_d">Monthly reassessment reminder</li>
+          <li data-i18n="p2_e">Help from our team on call</li>
+        </ul>
+        <button class="pill-btn pill-solid" type="button" data-goto-contact data-i18n="p2_btn">Join the pilot</button>
+      </div>
+      <div class="price-col" data-scrub="up">
+        <p class="price-name" data-i18n="p3_name">Growing business</p>
+        <p class="price-amount">Rs 4,999</p>
+        <p class="price-per" data-i18n="p3_per">per month, up to 50 staff</p>
+        <ul>
+          <li data-i18n="p3_a">Everything in Pilot partner</li>
+          <li data-i18n="p3_b">Threat intelligence updates</li>
+          <li data-i18n="p3_c">Analyst scoreboard</li>
+          <li data-i18n="p3_d">Priority support</li>
+        </ul>
+        <button class="pill-btn pill-outline" type="button" data-goto-contact data-i18n="p3_btn">Talk to us</button>
+      </div>
+    </div>
+    <p class="pricing-note" data-scrub="up" data-i18n="price_note">Student pilot prices for testing with real businesses. No card needed to start.</p>
+  </section>
+
+  <!-- Value / valuation band -->
+  <section class="section value-band" id="value">
+    <div class="section-head">
+      <div data-scrub="up">
+        <p class="eyebrow eyebrow-orange" data-i18n="val_eyebrow">Value for your business</p>
+        <h2 data-i18n="val_h2">Protection that costs less than one bad day.</h2>
+      </div>
+      <p class="section-intro" data-scrub="up" data-i18n="val_intro">One hack can close your shop, lose customer trust, and cost lakhs to fix (estimate). SafeNest starts free, then a small monthly subscription.</p>
+    </div>
+    <div class="value-grid">
+      <div class="value-cell" data-scrub="up"><p class="value-num">Rs 0</p><p class="value-label" data-i18n="val1">First security check and score</p></div>
+      <div class="value-cell" data-scrub="up"><p class="value-num">Rs 67<span data-i18n="val_day">/day</span></p><p class="value-label" data-i18n="val2">Pilot plan, Rs 1,999 per month</p></div>
+      <div class="value-cell" data-scrub="up"><p class="value-num">1 <span data-i18n="val_dayword">day</span></p><p class="value-label" data-i18n="val3">Closed after a hack can cost more than a month of SafeNest (estimate)</p></div>
+      <div class="value-cell" data-scrub="up"><p class="value-num">38 &rarr; 59</p><p class="value-label" data-i18n="val4">Demo score improvement example, tracked month by month</p></div>
+    </div>
+  </section>
 
   <!-- Featured work: real product screens, two-column grid -->
   <section class="section works" id="how">
@@ -350,51 +354,6 @@ window.__safenestLoaderKill = setTimeout(function(){
     </div>
   </section>
 
-  <!-- Pilot / pricing -->
-  <section class="section pricing" id="pricing">
-    <p class="eyebrow eyebrow-orange" data-scrub="up" data-i18n="price_eyebrow">Pilot plan</p>
-    <h2 data-scrub="up" data-i18n="price_h2">Start free. Pay only when it helps.</h2>
-    <div class="pricing-grid">
-      <div class="price-col" data-scrub="up">
-        <p class="price-name" data-i18n="p1_name">Free check</p>
-        <p class="price-amount">Rs 0</p>
-        <p class="price-per" data-i18n="p1_per">for your first assessment</p>
-        <ul>
-          <li data-i18n="p1_a">Full security assessment</li>
-          <li data-i18n="p1_b">Score out of 100</li>
-          <li data-i18n="p1_c">Risk list, High to Low</li>
-          <li data-i18n="p1_d">Urdu and English</li>
-        </ul>
-        <button class="pill-btn pill-outline" type="button" data-goto-auth data-i18n="p1_btn">Start free</button>
-      </div>
-      <div class="price-col price-col-main" data-scrub="up">
-        <p class="price-name"><span data-i18n="p2_name">Pilot partner</span> <span class="price-tag" data-i18n="p2_tag">For first businesses</span></p>
-        <p class="price-amount">Rs 1,999</p>
-        <p class="price-per" data-i18n="p2_per">per month, first 3 months</p>
-        <ul>
-          <li data-i18n="p2_a">Everything in Free check</li>
-          <li data-i18n="p2_b">Step by step improvement plan</li>
-          <li data-i18n="p2_c">Logs, alerts, and incidents</li>
-          <li data-i18n="p2_d">Monthly reassessment reminder</li>
-          <li data-i18n="p2_e">Help from our team on call</li>
-        </ul>
-        <button class="pill-btn pill-solid" type="button" data-goto-contact data-i18n="p2_btn">Join the pilot</button>
-      </div>
-      <div class="price-col" data-scrub="up">
-        <p class="price-name" data-i18n="p3_name">Growing business</p>
-        <p class="price-amount">Rs 4,999</p>
-        <p class="price-per" data-i18n="p3_per">per month, up to 50 staff</p>
-        <ul>
-          <li data-i18n="p3_a">Everything in Pilot partner</li>
-          <li data-i18n="p3_b">Threat intelligence updates</li>
-          <li data-i18n="p3_c">Analyst scoreboard</li>
-          <li data-i18n="p3_d">Priority support</li>
-        </ul>
-        <button class="pill-btn pill-outline" type="button" data-goto-contact data-i18n="p3_btn">Talk to us</button>
-      </div>
-    </div>
-    <p class="pricing-note" data-scrub="up" data-i18n="price_note">Student pilot prices for testing with real businesses. No card needed to start.</p>
-  </section>
 
   <!-- FAQ -->
   <section class="section faq" id="faq">
@@ -454,9 +413,9 @@ window.__safenestLoaderKill = setTimeout(function(){
         </div>
         <div>
           <p class="footer-head" data-i18n="foot_explore">Explore</p>
+          <a href="#pricing" data-i18n="menu_pricing">Subscription plans</a>
           <a href="#how" data-i18n="menu_how">How it works</a>
           <a href="#features" data-i18n="menu_features">What SafeNest checks</a>
-          <a href="#pricing" data-i18n="menu_pricing">Pilot plan</a>
           <a href="#team" data-i18n="menu_team">Our team</a>
         </div>
         <div>
@@ -467,7 +426,7 @@ window.__safenestLoaderKill = setTimeout(function(){
         </div>
       </div>
       <div class="footer-legal">
-        <span>&copy; 2026 SafeNest, Group G. <span data-i18n="foot_legal">University prototype for class demo.</span></span>
+        <span>&copy; 2026 SafeNest, Group G. 3D laptop model by Ksenia Kondrashova (ksenia-k.com).</span><span> <span data-i18n="foot_legal">University prototype for class demo.</span></span>
       </div>
     </footer>
   </section>
@@ -580,6 +539,9 @@ window.__safenestLoaderKill = setTimeout(function(){
 
 <div class="toast" id="toast" hidden role="status"></div>
 
-<script src="app.js?v=7"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

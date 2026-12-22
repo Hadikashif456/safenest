@@ -8,10 +8,10 @@ const I18N = {
   en: {
     nav_login:"Log in", nav_menu:"Menu", nav_dashboard:"Dashboard",
     menu_how:"How it works", menu_features:"What SafeNest checks", menu_method:"Our method",
-    menu_team:"Our team", menu_pricing:"Pilot plan", menu_contact:"Talk to us", menu_dashboard:"Open dashboard",
+    menu_team:"Our team", menu_pricing:"Subscription plans", menu_contact:"Talk to us", menu_dashboard:"Open dashboard",
     hero_eyebrow:"Cybersecurity for small businesses",
-    hero_h1a:"Know how safe", hero_h1b:"your business", hero_h1c:"really is.",
-    hero_sub:"Tell SafeNest about your company. We check your security, give you a score out of 100, and show simple steps to fix the weak points. In English or Urdu.",
+    hero_tagline:"The Future of Security Operations", hero_h1a:"Security operations,", hero_h1b:"made", hero_h1c:"simple.",
+    hero_sub:"One SOC dashboard for your whole business: security score out of 100, live alerts, and simple fix steps. Start free, subscribe when it helps. English or Urdu.",
     hero_cta1:"Check my business", hero_cta2:"See the demo", hero_scroll:"Scroll",
     chip_score:"Score 59 / 100", chip_2fa:"2FA on", chip_backup:"Backup OK",
     how_eyebrow:"How it works", how_h2:"Three simple steps. No technical words.",
@@ -53,7 +53,7 @@ const I18N = {
     tn1:"Leads the team and the business plan.", tn2:"Owns the product and the technology choices.",
     tn3:"Owns the security checks, risks, and alerts.", tn4:"Runs daily work, incidents, and follow ups.",
     tn5:"Talks to businesses and grows the pilot.",
-    price_eyebrow:"Pilot plan", price_h2:"Start free. Pay only when it helps.",
+    price_eyebrow:"Subscription plans · Business model", price_h2:"Simple subscription. Serious security.", val_eyebrow:"Value for your business", val_h2:"Protection that costs less than one bad day.", val_intro:"One hack can close your shop, lose customer trust, and cost lakhs to fix (estimate). SafeNest starts free, then a small monthly subscription.", val_day:"/day", val_dayword:"day", val1:"First security check and score", val2:"Pilot plan, Rs 1,999 per month", val3:"Closed after a hack can cost more than a month of SafeNest (estimate)", val4:"Demo score improvement example, tracked month by month",
     p1_name:"Free check", p1_per:"for your first assessment",
     p1_a:"Full security assessment", p1_b:"Score out of 100", p1_c:"Risk list, High to Low", p1_d:"Urdu and English", p1_btn:"Start free",
     p2_name:"Pilot partner", p2_tag:"For first businesses", p2_per:"per month, first 3 months",
@@ -137,9 +137,9 @@ const I18N = {
   ur: {
     nav_login:"لاگ ان", nav_menu:"مینیو", nav_dashboard:"ڈیش بورڈ",
     menu_how:"یہ کیسے کام کرتا ہے", menu_features:"SafeNest کیا جانچتا ہے", menu_method:"ہمارا طریقہ",
-    menu_team:"ہماری ٹیم", menu_pricing:"پائلٹ پلان", menu_contact:"ہم سے بات کریں", menu_dashboard:"ڈیش بورڈ کھولیں",
+    menu_team:"ہماری ٹیم", menu_pricing:"سبسکرپشن پلانز", menu_contact:"ہم سے بات کریں", menu_dashboard:"ڈیش بورڈ کھولیں",
     hero_eyebrow:"چھوٹے کاروباروں کے لیے سائبر سیکیورٹی",
-    hero_h1a:"جانیں کہ آپ کا کاروبار", hero_h1b:"اصل میں کتنا", hero_h1c:"محفوظ ہے۔",
+    hero_tagline:"سیکیورٹی آپریشنز کا مستقبل", hero_h1a:"سیکیورٹی آپریشنز،", hero_h1b:"اب", hero_h1c:"آسان۔",
     hero_sub:"SafeNest کو اپنے کاروبار کے بارے میں بتائیں۔ ہم آپ کی سیکیورٹی جانچتے ہیں، 100 میں سے اسکور دیتے ہیں، اور کمزوریاں ٹھیک کرنے کے آسان قدم بتاتے ہیں۔ اردو یا انگریزی میں۔",
     hero_cta1:"میرا کاروبار جانچیں", hero_cta2:"ڈیمو دیکھیں", hero_scroll:"نیچے دیکھیں",
     chip_score:"اسکور 59 / 100", chip_2fa:"2FA آن", chip_backup:"بیک اپ ٹھیک",
@@ -182,7 +182,7 @@ const I18N = {
     tn1:"ٹیم اور بزنس پلان کی قیادت کرتا ہے۔", tn2:"پروڈکٹ اور ٹیکنالوجی کے فیصلوں کی ذمہ دار ہے۔",
     tn3:"سیکیورٹی جانچ، خطرات اور الرٹ کا ذمہ دار ہے۔", tn4:"روز کا کام، واقعات اور فالو اپ چلاتا ہے۔",
     tn5:"کاروباروں سے بات کرتی ہے اور پائلٹ بڑھاتی ہے۔",
-    price_eyebrow:"پائلٹ پلان", price_h2:"مفت شروع کریں۔ ادائیگی تب کریں جب فائدہ ہو۔",
+    price_eyebrow:"سبسکرپشن پلانز · بزنس ماڈل", price_h2:"آسان سبسکرپشن۔ سنجیدہ سیکیورٹی۔", val_eyebrow:"آپ کے کاروبار کی قدر", val_h2:"حفاظت، ایک برے دن سے سستی۔", val_intro:"ایک ہیک آپ کی دکان بند کر سکتا ہے، گاہکوں کا اعتماد ختم کر سکتا ہے اور لاکھوں کا خرچ لا سکتا ہے (اندازہ)۔ SafeNest مفت شروع ہوتا ہے، پھر چھوٹی ماہانہ سبسکرپشن۔", val_day:"/دن", val_dayword:"دن", val1:"پہلی سیکیورٹی جانچ اور اسکور", val2:"پائلٹ پلان، ماہانہ 1,999 روپے", val3:"ہیک کے بعد ایک دن بند رہنا SafeNest کے ایک مہینے سے مہنگا پڑ سکتا ہے (اندازہ)", val4:"ڈیمو اسکور بہتری کی مثال، ہر مہینے ٹریک ہوتی ہے",
     p1_name:"مفت جانچ", p1_per:"آپ کی پہلی جانچ کے لیے",
     p1_a:"مکمل سیکیورٹی جانچ", p1_b:"100 میں سے اسکور", p1_c:"خطرات کی فہرست، زیادہ سے کم", p1_d:"اردو اور انگریزی", p1_btn:"مفت شروع کریں",
     p2_name:"پائلٹ پارٹنر", p2_tag:"پہلے کاروباروں کے لیے", p2_per:"فی مہینہ، پہلے 3 مہینے",
@@ -1058,6 +1058,7 @@ function animateScroll(){
 }
 function smoothScrollTo(y){
   y = Math.max(0, Math.min(maxScroll(), y));
+  if(window.__lenis && !motionOff()){ window.__lenis.scrollTo(y,{duration:1.25}); return; }
   if(motionOff()){ cancelInertia(); scrollTo(0, y); return; }
   if(!inertia.active) inertia.target = scrollY;
   inertia.active = true; inertia.target = y; animateScroll();
@@ -1067,6 +1068,7 @@ function smoothScrollToEl(el){
   smoothScrollTo(el.getBoundingClientRect().top + scrollY - 70);
 }
 function onWheel(e){
+  if(window.__lenis) return;
   if(ui.view !== "landing" || motionOff() || e.ctrlKey) return;
   if(!$("#menuOverlay").hidden) return;
   if(matchMedia("(pointer: coarse)").matches) return;
@@ -2372,3 +2374,178 @@ applyI18n();
 showView("landing");
 observeReveals();
 startStarfield();
+
+/* ===== V8 premium layer: Lenis, GSAP, cursor, magnetic, 3D laptop ===== */
+(function(){
+  const fine = matchMedia("(pointer:fine)").matches;
+  const noMotion = () => motionOff();
+
+  /* --- Lenis smooth scroll (replaces custom inertia wheel) --- */
+  let lenis = null;
+  if(window.Lenis && !reducedMQ.matches){
+    lenis = new Lenis({ lerp:.09, smoothWheel:true, wheelMultiplier:1 });
+    window.__lenis = lenis;
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    const syncLenis = () => {
+      const menuOpen = !$("#menuOverlay").hidden;
+      if(noMotion() || menuOpen || ui.view !== "landing") lenis.stop(); else lenis.start();
+    };
+    setInterval(syncLenis, 400); syncLenis();
+    if(window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update);
+  }
+
+  /* --- GSAP reveals --- */
+  if(window.gsap && window.ScrollTrigger && !reducedMQ.matches){
+    gsap.registerPlugin(ScrollTrigger);
+    /* free work-cards + service rows from scrub engine, GSAP owns them */
+    scrubEls = scrubEls.filter(e => !e.el.classList.contains("work-card") && !e.el.classList.contains("service-row"));
+    $$(".work-card").forEach((card,i)=>{
+      gsap.fromTo(card,{y:70,opacity:0},{y:0,opacity:1,duration:1.1,ease:"power3.out",delay:(i%2)*.12,
+        scrollTrigger:{trigger:card,start:"top 88%"}});
+    });
+    gsap.fromTo(".service-row",{y:44,opacity:0},{y:0,opacity:1,duration:.9,ease:"power3.out",stagger:.08,
+      scrollTrigger:{trigger:".services",start:"top 72%"}});
+    /* hero headline lines rise after loader */
+    const lines = $$(".hero .line-inner");
+    if(lines.length && !noMotion()){
+      gsap.set(lines,{yPercent:115});
+      const play = () => gsap.to(lines,{yPercent:0,duration:1.15,ease:"power4.out",stagger:.13,delay:.15});
+      if(document.body.classList.contains("loader-lock")){
+        const mo = new MutationObserver(()=>{ if(!document.body.classList.contains("loader-lock")){ mo.disconnect(); play(); } });
+        mo.observe(document.body,{attributes:true,attributeFilter:["class"]});
+        setTimeout(()=>{ mo.disconnect(); gsap.set(lines,{yPercent:0}); }, 6000);
+      } else play();
+    }
+  }
+
+  /* --- Custom cursor --- */
+  if(fine && !reducedMQ.matches){
+    const dot = $("#cursorDot"), ring = $("#cursorRing"), label = $("#cursorLabel");
+    let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    addEventListener("mousemove",e=>{
+      mx=e.clientX; my=e.clientY;
+      document.body.classList.toggle("has-cursor", !noMotion());
+      dot.style.left=mx+"px"; dot.style.top=my+"px";
+      const card=e.target.closest(".work-card");
+      const link=e.target.closest("a,button,.menu-links a,input,select,textarea,label");
+      ring.classList.toggle("is-view", !!card);
+      ring.classList.toggle("is-hover", !!link && !card);
+      label.textContent = card ? "View" : "";
+    },{passive:true});
+    (function loop(){ rx+=(mx-rx)*.16; ry+=(my-ry)*.16;
+      ring.style.left=rx+"px"; ring.style.top=ry+"px"; requestAnimationFrame(loop); })();
+  }
+
+  /* --- Magnetic buttons --- */
+  if(fine && !reducedMQ.matches){
+    $$(".hero-ctas .pill-btn, #menuBtn, .promo-pill").forEach(btn=>{
+      btn.classList.add("magnetic");
+      btn.addEventListener("mousemove",e=>{
+        if(noMotion()) return;
+        const r=btn.getBoundingClientRect();
+        const x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2;
+        btn.style.transform=`translate(${x*.28}px,${y*.34}px)`;
+      });
+      btn.addEventListener("mouseleave",()=>{ btn.style.transform=""; });
+    });
+  }
+
+  /* --- Spotlight on work cards --- */
+  $$(".work-card").forEach(card=>{
+    card.addEventListener("mousemove",e=>{
+      const r=card.getBoundingClientRect();
+      card.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+      card.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
+    },{passive:true});
+  });
+
+  /* --- Real 3D laptop (lazy, after loader) --- */
+  const stage = $("#laptopStage");
+  if(!stage) return;
+  let tiltX=0, tiltY=0, targetTX=0, targetTY=0;
+  if(fine) addEventListener("mousemove",e=>{
+    targetTY=((e.clientX/innerWidth)-.5)*.28;
+    targetTX=((e.clientY/innerHeight)-.5)*.16;
+  },{passive:true});
+
+  async function initLaptop(){
+    try{
+      const THREE = await import("three");
+      const { GLTFLoader } = await import("./assets/vendor/loaders/GLTFLoader.js");
+      const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
+      renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+      stage.appendChild(renderer.domElement);
+      const scene = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(30,2,.1,200);
+      cam.position.set(0,6,50); cam.lookAt(0,2,0);
+      scene.add(new THREE.HemisphereLight(0xfff6e8,0x8a7a63,1.5));
+      const key=new THREE.DirectionalLight(0xffffff,2.6); key.position.set(18,30,26); scene.add(key);
+      const rim=new THREE.DirectionalLight(0xffc98a,1.4); rim.position.set(-24,12,-18); scene.add(rim);
+      const fill=new THREE.DirectionalLight(0xdfe8ff,.55); fill.position.set(-14,6,30); scene.add(fill);
+
+      /* Model is stored as base64 text (assets/laptop-model.txt) so the
+         whole site can be uploaded as text files. Decode it back to the
+         original .glb bytes here, then hand them to the loader. */
+      const b64 = await (await fetch("assets/laptop-model.txt")).text();
+      const bin = atob(b64.replace(/\s+/g,""));
+      const bytes = new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      const gltf = await new GLTFLoader().parseAsync(bytes.buffer,"");
+      const model = gltf.scene;
+      const mats={
+        "lid":{c:0xd6d0c6,m:.85,r:.34},"base":{c:0xd9d3c8,m:.85,r:.36},
+        "inner":{c:0xcac2b4,m:.8,r:.42},"keyboard":{c:0x35383b,m:.4,r:.55},
+        "screen-frame":{c:0x14171a,m:.6,r:.4},"camera":{c:0x222528,m:.5,r:.4},
+        "logo":{c:0x8f887c,m:.9,r:.3},"legs":{c:0x2a2c2e,m:.3,r:.7}
+      };
+      model.traverse(n=>{ if(n.isMesh && mats[n.name]){
+        n.material=new THREE.MeshStandardMaterial({color:mats[n.name].c,metalness:mats[n.name].m,roughness:mats[n.name].r});
+      }});
+      /* dashboard screenshot on the screen */
+      const img=new Image(); img.src="assets/dashboard-overview.png";
+      await img.decode().catch(()=>{});
+      const cv=document.createElement("canvas"); cv.width=1024; cv.height=700;
+      const ctx=cv.getContext("2d"); ctx.fillStyle="#f4f0e6"; ctx.fillRect(0,0,1024,700);
+      const sc=Math.min(1024/img.width,700/img.height);
+      ctx.drawImage(img,(1024-img.width*sc)/2,(700-img.height*sc)/2,img.width*sc,img.height*sc);
+      const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
+      const screen=new THREE.Mesh(new THREE.PlaneGeometry(28.7,19.6),
+        new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));
+      screen.position.set(0,10.45,-10.68); model.add(screen);
+
+      const group=new THREE.Group(); group.add(model);
+      model.position.y=-8.6; group.rotation.y=-.34; group.rotation.x=.04;
+      scene.add(group);
+      const resize=()=>{ const w=stage.clientWidth,h=stage.clientHeight;
+        renderer.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix(); };
+      resize(); addEventListener("resize",resize);
+      stage.classList.add("is-live");
+      const clock=new THREE.Clock();
+      (function animate(){
+        requestAnimationFrame(animate);
+        if(ui.view!=="landing" || stage.getBoundingClientRect().bottom<0) return;
+        const t=clock.getElapsedTime();
+        const hp=Math.min(1,Math.max(0,scrollY/(innerHeight*.92)));
+        if(noMotion()){ group.rotation.y=-.34; group.rotation.x=.04; group.position.y=0; }
+        else{
+          tiltX+=(targetTX-tiltX)*.045; tiltY+=(targetTY-tiltY)*.045;
+          group.rotation.y=-.34+tiltY+Math.sin(t*.45)*.035+hp*.5;
+          group.rotation.x=.04+tiltX+hp*.12;
+          group.position.y=Math.sin(t*.8)*.45+hp*7;
+          const s=1-hp*.14; group.scale.set(s,s,s);
+        }
+        renderer.render(scene,cam);
+      })();
+    }catch(err){ /* fallback image stays */ console.warn("3D laptop fallback",err); }
+  }
+  const start=()=>{ if("requestIdleCallback" in window) requestIdleCallback(initLaptop,{timeout:2500}); else setTimeout(initLaptop,700); };
+  if(document.body.classList.contains("loader-lock")){
+    const mo=new MutationObserver(()=>{ if(!document.body.classList.contains("loader-lock")){ mo.disconnect(); start(); } });
+    mo.observe(document.body,{attributes:true,attributeFilter:["class"]});
+    setTimeout(()=>{ mo.disconnect(); start(); },5000);
+  } else start();
+})();

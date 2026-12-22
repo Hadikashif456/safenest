@@ -96,6 +96,15 @@ no longer shown on the site. Product screenshots in `assets/` are our
 own SafeNest screens.
 
 ## Release note
-Cache-busting: index.html loads styles.css?v=6 and app.js?v=6. Bump the
+Cache-busting: index.html loads styles.css?v=8 and app.js?v=8. Bump the
 version number on both files every release so browsers never mix a new
 page with old cached code.
+
+## Credits (v8)
+- 3D laptop model: MacBook model by Ksenia Kondrashova, https://ksenia-k.com (free model from her Three.js template), self-hosted at `assets/laptop-model.txt` (the .glb model stored as base64 text so the site uploads as text files; app.js decodes it in the browser). Screen shows our own SafeNest dashboard screenshot.
+- Libraries self-hosted in `assets/vendor/`: Three.js (MIT), GSAP + ScrollTrigger (GreenSock standard licence), Lenis (MIT). No CDN dependency; bump `?v=` in index.html on every release.
+
+
+## v9 teacher feedback
+- Subscription/pricing moved first after hero, value band added, tagline: The Future of Security Operations.
+- Alignment system: shared wrap/padding, equal cards, no offset work cards.
