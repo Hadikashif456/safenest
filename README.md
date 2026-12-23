@@ -119,3 +119,7 @@ page with old cached code.
   (fixed a "Teach team" tag that always showed Urdu); Urdu mode translates
   seeded demo records (devices, alerts, incidents, threat names/advice,
   notifications, activity) at display time, so old saved demo data is fixed too.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
