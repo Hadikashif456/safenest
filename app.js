@@ -1183,7 +1183,7 @@ function showView(view){
   $("#appView").hidden = view !== "app";
   document.body.classList.toggle("in-app", view !== "landing");
   cancelInertia(); smoothY = 0;
-  window.scrollTo({top:0});
+  window.scrollTo({top:0,behavior:"instant"});
   updateHeaderAuth();
   if(view === "app") renderApp();
   if(view === "landing") requestAnimationFrame(observeReveals);
@@ -1227,7 +1227,7 @@ function smoothScrollTo(y){
 }
 function smoothScrollToEl(el){
   if(!el) return;
-  smoothScrollTo(el.getBoundingClientRect().top + scrollY - 70);
+  smoothScrollTo(el.getBoundingClientRect().top + scrollY - 92);
 }
 function onWheel(e){
   if(window.__lenis) return;
@@ -1446,6 +1446,9 @@ function renderApp(){
   else { pic.hidden = true; fb.hidden = false;
          fb.textContent = a.company.replace(/\(.*?\)/g,"").trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase() || "SN"; }
   $$("#appNav button").forEach(b=>b.classList.toggle("is-active", b.dataset.panel===ui.panel));
+  const activeNav = $("#appNav button.is-active"), navBox = $("#appNav");
+  if(activeNav && navBox && innerWidth<=980)
+    navBox.scrollLeft = activeNav.offsetLeft - (navBox.clientWidth - activeNav.offsetWidth)/2;
   const ab = $("#alertBadge"), open = openAlerts(a).length;
   ab.hidden = open===0; ab.textContent = open;
   renderNotifications();
@@ -2283,7 +2286,6 @@ function openLightbox(i, opener){
   lbReturnFocus = opener || document.activeElement;
   box.hidden = false;
   document.body.classList.add("lightbox-open");
-  if(window.__lenis) window.__lenis.stop();
   showLightbox(i);
   $("#lightboxClose").focus();
 }
@@ -2291,7 +2293,6 @@ function closeLightbox(){
   const box = $("#lightbox"); if(!box || box.hidden) return;
   box.hidden = true;
   document.body.classList.remove("lightbox-open");
-  if(window.__lenis) window.__lenis.start();
   if(lbReturnFocus && lbReturnFocus.focus) lbReturnFocus.focus();
 }
 function wireLightbox(){
@@ -2627,19 +2628,36 @@ startStarfield();
   const fine = matchMedia("(pointer:fine)").matches;
   const noMotion = () => motionOff();
 
-  /* --- Lenis smooth scroll (replaces custom inertia wheel) --- */
-  let lenis = null;
-  if(window.Lenis && !reducedMQ.matches){
+  /* --- Lenis smooth scroll: landing + fine pointer ONLY.
+     A stopped Lenis blocks native wheel/touch scrolling, which froze
+     the dashboard and auth pages. So Lenis is fully destroyed outside
+     the landing view (and never created on touch devices), leaving
+     native scrolling everywhere else. --- */
+  let lenis = null, lenisRaf = 0;
+  const startLenis = () => {
+    if(lenis || !window.Lenis || !fine) return;
     lenis = new Lenis({ lerp:.09, smoothWheel:true, wheelMultiplier:1 });
     window.__lenis = lenis;
-    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
+    const raf = t => { if(!lenis) return; lenis.raf(t); lenisRaf = requestAnimationFrame(raf); };
+    lenisRaf = requestAnimationFrame(raf);
+    if(window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update);
+  };
+  const stopLenis = () => {
+    if(!lenis) return;
+    cancelAnimationFrame(lenisRaf);
+    try{ lenis.destroy(); }catch(e){}
+    lenis = null; window.__lenis = null;
+    document.documentElement.classList.remove("lenis","lenis-smooth","lenis-stopped","lenis-scrolling");
+  };
+  if(window.Lenis && fine && !reducedMQ.matches){
     const syncLenis = () => {
       const menuOpen = !$("#menuOverlay").hidden;
-      if(noMotion() || menuOpen || ui.view !== "landing" || document.body.classList.contains("lightbox-open")) lenis.stop(); else lenis.start();
+      const want = !noMotion() && !menuOpen && ui.view === "landing" &&
+        !document.body.classList.contains("lightbox-open") &&
+        !document.body.classList.contains("loader-lock");
+      if(want) startLenis(); else stopLenis();
     };
-    setInterval(syncLenis, 400); syncLenis();
-    if(window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update);
+    setInterval(syncLenis, 200); syncLenis();
   }
 
   /* --- GSAP reveals --- */
