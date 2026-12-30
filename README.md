@@ -119,3 +119,7 @@ page with old cached code.
   (fixed a "Teach team" tag that always showed Urdu); Urdu mode translates
   seeded demo records (devices, alerts, incidents, threat names/advice,
   notifications, activity) at display time, so old saved demo data is fixed too.
+
+Final QA (2026-12-30): 103 automated checks pass on phone, tablet, laptop
+and desktop. Fixed a scroll freeze in the dashboard (smooth-scroll now runs
+only on the landing page) and phone dashboard layout.
