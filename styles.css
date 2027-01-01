@@ -2097,3 +2097,10 @@ html[lang="ur"] .v13-card h3,html[lang="ur"] .v13-subh{line-height:1.7}
   .v13-table{min-width:560px;font-size:15.5px}
   .v13-table th,.v13-table td{padding:14px 16px}
 }
+
+/* v15 six packages */
+.pricing-grid .price-col{border-inline-start:1px solid var(--hairline)}
+.pricing-grid .price-col:nth-child(3n+1){border-inline-start:none}
+.price-sub{color:var(--muted);font-size:15px;font-weight:650;margin:8px 0 0}
+.price-note-small{color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 26px}
+@media (max-width:960px){.pricing-grid .price-col{border-inline-start:none}}

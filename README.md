@@ -29,7 +29,7 @@ Demo login if asked: `demo@safenest.pk` / `demo1234`.
 
 ## What works
 
-- Landing page: how it works, features, method, team, pilot pricing, FAQ,
+- Landing page: how it works, features, method, team, six packages ($0 trial, $149 Basic, $299 Professional, $799 Enterprise, $150/incident Reactive, $250 setup + $299/month Recovery), FAQ,
   contact form (validates and saves the enquiry).
 - Company account: sign up, log in, log out, one-click demo account,
   password show/hide, profile edit, profile picture upload, change password,
@@ -133,9 +133,8 @@ only on the landing page) and phone dashboard layout.
 - Frameworks: ISO 27001, NIST CSF, CIS Controls, MITRE ATT&CK, ISO 27035.
 - Company targets band (99.9% uptime target, 24/7, 15 min acknowledgement,
   100+ endpoints capacity; labelled illustrative targets) + 12 metrics tracked.
-- Financials: free -> $7 -> $18; 70/30 mix = $10.30/company/month;
-  scenarios 10/50/100 companies; fixed costs $200/month, variable
-  $1.40/company, 86% gross margin, break-even 23 companies. Illustrative.
+- Financials: mix 50% Basic $149 / 35% Professional $299 / 15% Enterprise $799 = $299/company/month average; fixed costs $2,500/month, variable $40/company, 87% margin, break-even 10 companies. Reactive ($150/incident onwards) and recovery setup ($250 onwards) are extra revenue.
+
 - v14 USD prices (2027-01-01): all site prices converted to USD at an
   approximate planning rate of Rs 280 = $1.
 - All new text in English + Urdu; menu updated to 11 links.
