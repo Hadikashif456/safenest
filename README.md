@@ -1,5 +1,14 @@
 # SafeNest
 
+> **v17 redesign (2027-01-01).** Scroll-driven landing page: pinned hero where
+> the camera flies into a real-time 3D laptop, a fixed side column, words that
+> light up as you read, sideways cyber basics, stacking sheets and a particle
+> shield. Landing layout is `motion.css`, choreography is `motion.js`, all
+> features stay in `app.js`. The 3D pictures and loops in `assets/media/` were
+> modelled and rendered for SafeNest in Blender. Pause animations, or a reduced
+> motion setting, gives a complete still page. Saved data format is unchanged.
+> Fonts are self-hosted (Inter, Source Serif 4, Noto Nastaliq Urdu; SIL OFL).
+
 Simple cybersecurity for small businesses in Pakistan. English and Urdu.
 
 A company creates an account, tells SafeNest about its business, and SafeNest
@@ -96,8 +105,8 @@ no longer shown on the site. Product screenshots in `assets/` are our
 own SafeNest screens.
 
 ## Release note
-Cache-busting: index.html loads styles.css?v=11 and app.js?v=11. Bump the
-version number on both files every release so browsers never mix a new
+Cache-busting: index.html loads styles.css, motion.css, app.js and motion.js with ?v=17. Bump the
+version number on all four every release so browsers never mix a new
 page with old cached code.
 
 ## Credits (v8)

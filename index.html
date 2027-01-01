@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SafeNest - Simple cybersecurity for small businesses</title>
 <meta name="description" content="SafeNest checks the security of your small business, gives a score out of 100, and shows simple steps to fix the weak points. English and Urdu.">
-<link rel="stylesheet" href="styles.css?v=15">
+<meta name="theme-color" content="#CBCBCB">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="motion.css?v=17">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3 L41 9.5 V24 C41 35 34 42 24 45 C14 42 7 35 7 24 V9.5 Z' fill='%231D2B2E'/%3E%3Cpath d='M15 17.5 L24 12.5 L33 17.5' fill='none' stroke='%23C8102E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='24' cy='22.5' rx='3.4' ry='4.3' fill='%23C8102E'/%3E%3Cpath d='M13.5 28.5 Q24 35.5 34.5 28.5 M15.5 32.5 Q24 38 32.5 32.5' fill='none' stroke='%23F7F3EA' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
@@ -48,36 +51,33 @@ window.__safenestLoaderKill = setTimeout(function(){
 }, 4500);
 </script>
 
-<!-- Glowing scroll tube down the left edge -->
-<div class="scroll-tube" aria-hidden="true">
-  <div class="tube-track"></div>
-  <div class="tube-fill" id="tubeFill"></div>
-  <div class="tube-node" id="tubeNode"></div>
-  <span class="tube-dot" style="top:12%"></span>
-  <span class="tube-dot" style="top:30%"></span>
-  <span class="tube-dot" style="top:48%"></span>
-  <span class="tube-dot" style="top:66%"></span>
-  <span class="tube-dot" style="top:84%"></span>
-</div>
+<!-- Reading progress: a hairline under the header -->
+<div class="progress-line" id="progressLine" aria-hidden="true"></div>
 
 <!-- Fixed header -->
 <header class="site-header" id="siteHeader">
   <a class="wordmark brand-lockup" href="#" id="logoLink" aria-label="SafeNest home" dir="ltr"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="logo-shield" d="M24 3 L41 9.5 V24 C41 35 34 42 24 45 C14 42 7 35 7 24 V9.5 Z"/><path class="logo-roof" d="M15 17.5 L24 12.5 L33 17.5"/><ellipse class="logo-egg" cx="24" cy="22.5" rx="3.4" ry="4.3"/><path class="logo-nest" d="M13.5 28.5 Q24 35.5 34.5 28.5"/><path class="logo-nest" d="M15.5 32.5 Q24 38 32.5 32.5"/></svg><span class="logo-words"><span class="logo-name">SAFE<span class="wordmark-red">NEST</span></span><span class="logo-sub">Security Operations</span></span></a>
+  <p class="header-status"><span data-i18n="price_note_short">Free trial is open</span></p>
+  <nav class="header-nav" aria-label="Main">
+    <a href="#pricing" data-menu-link data-i18n="menu_pricing">Subscription plans</a>
+    <a href="#how" data-menu-link data-i18n="menu_how">How it works</a>
+    <a href="#team" data-menu-link data-i18n="menu_team">Our team</a>
+    <a href="#contact" data-menu-link data-i18n="menu_contact">Talk to us</a>
+  </nav>
   <div class="header-actions">
     <button class="icon-btn" id="pauseBtn" type="button" title="Pause animations" aria-label="Pause animations"><span class="pause-glyph" aria-hidden="true"></span></button>
-    <button class="icon-btn icon-btn-text" id="textBtn" type="button" title="Larger text" aria-label="Larger text">A+</button>
+    <button class="icon-btn icon-btn-text" id="textBtn" type="button" dir="ltr" title="Larger text" aria-label="Larger text">A+</button>
     <button class="icon-btn icon-btn-text" id="langBtn" type="button" title="Language / زبان" aria-label="Switch language">EN</button>
     <button class="icon-btn" id="themeBtn" type="button" title="Dark / light mode" aria-label="Toggle dark mode">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
     <button class="pill-btn pill-outline" id="headerAuthBtn" type="button" data-i18n="nav_login">Log in</button>
-    <button class="pill-btn pill-dark menu-pill" id="menuBtn" type="button" aria-haspopup="true"><span data-i18n="nav_menu">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
+    <button class="pill-btn pill-dark menu-pill" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menuOverlay"><span data-i18n="nav_menu">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
   </div>
 </header>
 
 <!-- Full screen menu overlay -->
-<div class="menu-overlay" id="menuOverlay" hidden>
-  <div class="menu-eclipse" aria-hidden="true"></div>
+<div class="menu-overlay" id="menuOverlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <button class="menu-close" id="menuClose" type="button" aria-label="Close menu">&times;</button>
   <nav class="menu-links">
     <a href="#pricing" data-menu-link class="is-current"><span class="menu-num">01</span><span data-i18n="menu_pricing">Subscription plans</span></a>
@@ -106,40 +106,50 @@ window.__safenestLoaderKill = setTimeout(function(){
 
 <!-- ============ LANDING VIEW ============ -->
 <main id="landingView">
-
-  <!-- Hero: laptop dashboard scene (Variant A, user pick), sticky, next sheet slides over it -->
+<div class="stage" id="stage">
+  <aside class="side" id="side">
+    <button class="pill-btn pill-solid" type="button" data-goto-auth data-i18n="hero_cta1">Check my business</button>
+    <div class="side-text" id="sideText"><p class="is-on" data-i18n="side_1">Made for owners, not engineers. Pick a level, or start free.</p><p data-i18n="side_2">Six packages. Scroll sideways to compare them.</p><p data-i18n="side_3">Four real screens from the SafeNest dashboard. Tap any screen to open it.</p></div>
+    <div class="side-stat">
+      <div class="arrows"><button type="button" id="statPrev" data-i18n-aria="prev" aria-label="Previous">&larr;</button><button type="button" id="statNext" data-i18n-aria="next" aria-label="Next">&rarr;</button><span id="statN" dir="ltr">1 / 4</span></div>
+      <p class="side-big"><span id="statBig" dir="ltr">100</span><span id="statLabel" data-i18n="st1">Score out of</span></p>
+      <div class="side-bar"><i id="statBar"></i></div>
+    </div>
+  </aside>
   <section class="hero" id="top">
-    <div class="hero-scene hero-3d" id="heroScene">
-      <div class="laptop-stage" id="laptopStage" aria-hidden="true">
-        <div class="laptop-shadow" aria-hidden="true"></div>
-        <img class="laptop-fallback" id="laptopFallback" src="assets/dashboard-overview.png" alt="" loading="lazy">
+    <div class="hero-pin" id="heroPin">
+      <i class="gl gl-v" aria-hidden="true"></i><i class="gl gl-h" aria-hidden="true"></i><i class="gl-x" aria-hidden="true"></i>
+      <div class="hero-head" id="heroInner">
+        <p class="hero-tagline"><span data-i18n="hero_tagline">The Future of Security Operations</span><span class="tagline-en" lang="en">The Future of Security Operations</span></p>
+        <h1><span class="line-mask"><span class="line-inner h1-soft" data-i18n="hero_h1a">Security operations,</span></span><span class="line-mask"><span class="line-inner"><span data-i18n="hero_h1b">made</span> <span data-i18n="hero_h1c">simple.</span></span></span></h1>
       </div>
-    </div>
-    <div class="hero-inner" id="heroInner">
-      <p class="hero-tagline"><span class="tagline-rule" aria-hidden="true"></span><span data-i18n="hero_tagline">The Future of Security Operations</span><span class="tagline-en" lang="en">The Future of Security Operations</span><span class="tagline-rule" aria-hidden="true"></span></p>
-      <p class="eyebrow hero-eyebrow" data-i18n="hero_eyebrow">Cybersecurity for small businesses</p>
-      <h1><span class="line-mask"><span class="line-inner" data-i18n="hero_h1a">Security operations,</span></span><span class="line-mask"><span class="line-inner"><span data-i18n="hero_h1b">made</span> <span class="crimson" data-i18n="hero_h1c">simple.</span></span></span></h1>
-      <p class="hero-sub" data-i18n="hero_sub">One SOC dashboard for your whole business: security score out of 100, live alerts, and simple fix steps. Start free, subscribe when it helps. English or Urdu.</p>
-      <div class="hero-ctas">
-        <button class="pill-btn pill-solid pill-lg" id="heroStartBtn" type="button" data-i18n="hero_cta1">Check my business</button>
-        <button class="pill-btn pill-outline pill-lg" id="heroDemoBtn" type="button" data-i18n="hero_cta2">See the demo</button>
+      <div class="hero-low" id="heroLow">
+        <div class="hero-ctas"><button class="pill-btn pill-solid" id="heroStartBtn" type="button" data-i18n="hero_cta1">Check my business</button><button class="pill-btn pill-outline" id="heroDemoBtn" type="button" data-i18n="hero_cta2">See the demo</button></div>
+        <p class="hero-sub"><strong data-i18n="hero_eyebrow">Cybersecurity for small businesses</strong><span data-i18n="hero_sub">One SOC dashboard for your whole business: security score out of 100, live alerts, and simple fix steps. Start free, subscribe when it helps. English or Urdu.</span></p>
+        <div class="stats-row"><div class="stat"><p class="stat-num"><span data-count="100">0</span></p><p class="stat-label" data-i18n="st1">Score out of</p></div><div class="stat"><p class="stat-num"><span data-count="16">0</span></p><p class="stat-label" data-i18n="st2">Security checks</p></div><div class="stat"><p class="stat-num"><span data-count="2">0</span></p><p class="stat-label" data-i18n="st3">Languages, Urdu + English</p></div><div class="stat"><p class="stat-num"><span data-count="5">0</span></p><p class="stat-label" data-i18n="st4">Students building it</p></div></div>
       </div>
+      <div class="hero-scene" id="heroScene">
+        <div class="laptop-stage" id="laptopStage" aria-hidden="true"><img class="laptop-fallback" src="assets/media/screen-1.jpg" alt=""></div>
+        <button class="promo-pill" id="promoPill" type="button"><small data-i18n="promo_a">Free trial</small><strong data-i18n="promo_b">Your score out of 100</strong></button>
+      </div>
+      <a class="scroll-pill" id="scrollPill" href="#pricing" data-i18n="hero_scroll">Scroll</a>
     </div>
-    <a class="scroll-pill" id="scrollPill" href="#pricing"><span class="mouse-glyph" aria-hidden="true"></span><span data-i18n="hero_scroll">Scroll</span></a>
-    <button class="promo-pill" id="promoPill" type="button">
-      <span class="promo-ring" aria-hidden="true"></span>
-      <span class="promo-text"><small data-i18n="promo_a">Free trial</small><strong data-i18n="promo_b">Your score out of 100</strong></span>
-    </button>
   </section>
-
-  <div class="sheet">
-
-  <!-- Packages / pricing -->
-  <section class="section pricing" id="pricing">
-    <p class="eyebrow eyebrow-orange" data-scrub="up" data-i18n="price_eyebrow">Packages · Business model</p>
-    <h2 data-scrub="up" data-i18n="price_h2">Six packages. Pick your level of protection.</h2>
-    <div class="pricing-grid">
-      <div class="price-col" data-scrub="up">
+  <div class="story">
+<section class="chap" id="value" data-side="0">
+  <p class="eyebrow" data-i18n="val_eyebrow">Value for your business</p>
+  <p class="lit" data-lit><strong data-i18n="val_h2">Protection that costs less than one bad day.</strong> <span data-i18n="val_intro">One incident can close your business and cost thousands of dollars to fix (estimate). Prevention starts at about $5 a day with Basic monitoring.</span></p>
+  <div class="value-grid">
+      <div class="value-cell" data-up><p class="value-num">$0</p><p class="value-label" data-i18n="val1">Free Trial: SOC dashboard and sample monitoring</p></div>
+      <div class="value-cell" data-up><p class="value-num"><span data-i18n="val_about">about</span> <bdi dir="ltr">$5</bdi><span data-i18n="val_day">/day</span></p><p class="value-label" data-i18n="val2">Basic Package, $149 per month</p></div>
+      <div class="value-cell" data-up><p class="value-num">$150</p><p class="value-label" data-i18n="val3">One reactive incident starts at $150. Prevention costs less than emergency response.</p></div>
+      <div class="value-cell" data-up><p class="value-num"><bdi dir="ltr">38 &rarr; 59</bdi></p><p class="value-label" data-i18n="val4">Demo score improvement example, tracked month by month</p></div>
+    </div>
+</section>
+<section class="chap" id="pricing" data-side="1">
+  <div class="rail-head"><header class="head "><p class="eyebrow" data-up data-i18n="price_eyebrow">Packages · Business model</p><h2 data-split><span data-i18n="price_h2">Six packages. Pick your level of protection.</span></h2></header><div class="arrows"><button type="button" data-rail-prev data-i18n-aria="prev" aria-label="Previous">&larr;</button><button type="button" data-rail-next data-i18n-aria="next" aria-label="Next">&rarr;</button><span class="rail-n" dir="ltr">1 / 6</span></div></div>
+  <div class="rail" data-rail tabindex="0" role="region" aria-label="Packages">
+      <div data-rail-item class="price-col">
         <p class="price-name"><span data-i18n="pk1_name">Free Trial</span></p>
         
         <p class="price-amount">$0</p>
@@ -155,7 +165,7 @@ window.__safenestLoaderKill = setTimeout(function(){
         <p class="price-note-small" data-i18n="pk1_note">Limited trial access. Full infrastructure and dedicated analyst services are not included.</p>
         <button class="pill-btn pill-solid" type="button" data-goto-auth data-i18n="pk1_btn">Start free trial</button>
       </div>
-      <div class="price-col" data-scrub="up">
+      <div data-rail-item class="price-col">
         <p class="price-name"><span data-i18n="pk2_name">Basic Package</span></p>
         <p class="price-sub" data-i18n="pk2_sub">Security Monitoring</p>
         <p class="price-amount">$149</p>
@@ -171,7 +181,7 @@ window.__safenestLoaderKill = setTimeout(function(){
         </ul>
         <button class="pill-btn pill-outline" type="button" data-goto-contact data-i18n="pk2_btn">Choose Basic</button>
       </div>
-      <div class="price-col price-col-main" data-scrub="up">
+      <div data-rail-item class="price-col price-col-main">
         <p class="price-name"><span data-i18n="pk3_name">Professional Package</span> <span class="price-tag" data-i18n="pk_tag">Most popular</span></p>
         <p class="price-sub" data-i18n="pk3_sub">Advanced Security</p>
         <p class="price-amount">$299</p>
@@ -189,7 +199,7 @@ window.__safenestLoaderKill = setTimeout(function(){
         </ul>
         <button class="pill-btn pill-solid" type="button" data-goto-contact data-i18n="pk3_btn">Choose Professional</button>
       </div>
-      <div class="price-col" data-scrub="up">
+      <div data-rail-item class="price-col">
         <p class="price-name"><span data-i18n="pk4_name">Enterprise Package</span></p>
         <p class="price-sub" data-i18n="pk4_sub">Managed SOC</p>
         <p class="price-amount">$799</p>
@@ -208,7 +218,7 @@ window.__safenestLoaderKill = setTimeout(function(){
         </ul>
         <button class="pill-btn pill-outline" type="button" data-goto-contact data-i18n="pk4_btn">Choose Enterprise</button>
       </div>
-      <div class="price-col" data-scrub="up">
+      <div data-rail-item class="price-col">
         <p class="price-name"><span data-i18n="pk5_name">Reactive Package</span></p>
         <p class="price-sub" data-i18n="pk5_sub">Emergency Security Response</p>
         <p class="price-amount">$150</p>
@@ -225,7 +235,7 @@ window.__safenestLoaderKill = setTimeout(function(){
         <p class="price-note-small" data-i18n="pk5_note">Customers pay when they experience a security incident rather than subscribing to continuous monitoring.</p>
         <button class="pill-btn pill-outline" type="button" data-goto-contact data-i18n="pk5_btn">Get emergency help</button>
       </div>
-      <div class="price-col" data-scrub="up">
+      <div data-rail-item class="price-col">
         <p class="price-name"><span data-i18n="pk6_name">Reactive-to-Proactive Package</span></p>
         <p class="price-sub" data-i18n="pk6_sub">Recovery &amp; Protection</p>
         <p class="price-amount">$250</p>
@@ -243,221 +253,118 @@ window.__safenestLoaderKill = setTimeout(function(){
           <li data-i18n="pk6_f10">Monthly security reports</li>
         </ul>
         <button class="pill-btn pill-outline" type="button" data-goto-contact data-i18n="pk6_btn">Start recovery</button>
-      </div>
+      </div></div>
+  <p class="note" data-up data-i18n="price_note">Start with the free trial. Move to monthly monitoring when you are ready. Reactive help is there if an incident happens first.</p>
+</section>
+<section class="chap" id="how" data-side="2">
+  <header class="head "><p class="eyebrow" data-up data-i18n="how_eyebrow">How it works</p><h2 data-split><span data-i18n="works_h2a">The product,</span> <span data-i18n="works_h2b">screen by screen</span></h2><p class="intro" data-up data-i18n="how_intro">Most small businesses do not have an IT team. SafeNest is made for owners, not engineers. You answer plain questions. We do the hard part.</p></header>
+  <div class="works-grid">
+  <article class="work-card">
+    <div class="media r169" data-clip data-par><img src="assets/media/street.jpg" alt="Street billboard at night showing a SafeNest score" loading="lazy" decoding="async"></div>
+    <div class="work-row">
+      <figure class="work-media" data-tilt><button class="work-view-btn" type="button" data-work-view aria-haspopup="dialog"><img src="assets/dashboard-overview.png" alt="SafeNest dashboard overview with security score 59" loading="lazy"><span class="work-view-chip" data-i18n="lb_view">View</span></button></figure>
+      <div class="work-text"><p class="work-label"><span class="crimson">01</span> &middot; <span data-i18n="f2_eye">Risk priority</span></p><h3 data-split><span data-i18n="w1_h">Your score, at a glance</span></h3><p class="meta-line" data-i18n="w1_meta">Score &middot; High risks &middot; Open alerts</p><p data-i18n="f2_p">You get a score out of 100 and a clear list of problems. High risk items come first, so you fix the dangerous things before the small things.</p><div class="seals"><span class="seal seal-gold">59</span><span class="seal seal-ink seal-word">HIGH</span><span class="seal seal-red">1</span><span class="seal-line" data-i18n="w1_seals">Score, risks and alerts on one screen</span></div><button class="arrow-link" type="button" data-goto-demo data-i18n="f2_link">See a sample score</button></div>
     </div>
-    <p class="pricing-note" data-scrub="up" data-i18n="price_note">Start with the free trial. Move to monthly monitoring when you are ready. Reactive help is there if an incident happens first.</p>
-  </section>
-
-  <!-- Value / valuation band -->
-  <section class="section value-band" id="value">
-    <div class="section-head">
-      <div data-scrub="up">
-        <p class="eyebrow eyebrow-orange" data-i18n="val_eyebrow">Value for your business</p>
-        <h2 data-i18n="val_h2">Protection that costs less than one bad day.</h2>
-      </div>
-      <p class="section-intro" data-scrub="up" data-i18n="val_intro">One incident can close your business and cost thousands of dollars to fix (estimate). Prevention starts at about $5 a day with Basic monitoring.</p>
+    <div class="bigs"><div data-up><p class="big" dir="ltr">59</p><p data-i18n="big_score">Demo shop security score</p></div><div data-up><p class="big" dir="ltr">16</p><p data-i18n="st2">Security checks</p></div></div>
+  </article>
+  <article class="work-card flip">
+    <div class="media r169" data-clip data-par><img src="assets/media/tilesw.jpg" alt="Checklist of fix steps, three of them done" loading="lazy" decoding="async"></div>
+    <div class="work-row">
+      <figure class="work-media" data-tilt><button class="work-view-btn" type="button" data-work-view aria-haspopup="dialog"><img src="assets/plan-progress.png" alt="SafeNest improvement plan and score progress" loading="lazy"><span class="work-view-chip" data-i18n="lb_view">View</span></button></figure>
+      <div class="work-text"><p class="work-label"><span class="crimson">02</span> &middot; <span data-i18n="f3_eye">Improvement plan</span></p><h3 data-split><span data-i18n="f3_h">Follow simple steps and watch your score grow</span></h3><p class="meta-line" data-i18n="f3_meta">Step by step &middot; Progress tracker</p><p data-i18n="f3_p">Every problem comes with plain steps to fix it. Tick steps off, check again after some weeks, and see your old score next to your new score.</p><div class="seals"><span class="seal seal-ink seal-word">PLAN</span><span class="seal seal-peach">38</span><span class="seal seal-gold">59</span><span class="seal-line" data-i18n="w2_seals">Old score next to new score</span></div><button class="arrow-link" type="button" data-goto-demo data-i18n="f3_link">See the progress tracker</button></div>
     </div>
-    <div class="value-grid">
-      <div class="value-cell" data-scrub="up"><p class="value-num">$0</p><p class="value-label" data-i18n="val1">Free Trial: SOC dashboard and sample monitoring</p></div>
-      <div class="value-cell" data-scrub="up"><p class="value-num"><span>about</span> $5<span data-i18n="val_day">/day</span></p><p class="value-label" data-i18n="val2">Basic Package, $149 per month</p></div>
-      <div class="value-cell" data-scrub="up"><p class="value-num">$150</p><p class="value-label" data-i18n="val3">One reactive incident starts at $150. Prevention costs less than emergency response.</p></div>
-      <div class="value-cell" data-scrub="up"><p class="value-num">38 &rarr; 59</p><p class="value-label" data-i18n="val4">Demo score improvement example, tracked month by month</p></div>
+    <div class="bigs"><div data-up><p class="big" dir="ltr">38</p><p data-i18n="big_from">Where the demo shop started</p></div><div data-up><p class="big" dir="ltr">59</p><p data-i18n="big_to">Where it is now</p></div></div>
+  </article>
+  <article class="work-card">
+    <div class="media r169" data-clip><video src="assets/media/blocks.mp4" poster="assets/media/blocks.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+    <div class="work-row">
+      <figure class="work-media" data-tilt><button class="work-view-btn" type="button" data-work-view aria-haspopup="dialog"><img src="assets/logs-alerts.png" alt="SafeNest logs and suspicious activity alerts" loading="lazy"><span class="work-view-chip" data-i18n="lb_view">View</span></button></figure>
+      <div class="work-text"><p class="work-label"><span class="crimson">03</span> &middot; <span data-i18n="s3_h">Logs and suspicious activity alerts</span></p><h3 data-split><span data-i18n="w3_h">Strange activity does not hide</span></h3><p class="meta-line" data-i18n="w3_meta">Failed logins &middot; Night access &middot; Unknown devices</p><p data-i18n="s3_p">SafeNest records logins and access requests. Repeated failed logins or night time access raise an alert at once.</p><div class="seals"><span class="seal seal-red seal-word">ALERT</span><span class="seal seal-gold">4</span><span class="seal seal-ink seal-word">LOGS</span><span class="seal-line" data-i18n="w3_seals">Alerts you can act on the same day</span></div><button class="arrow-link" type="button" data-goto-demo data-i18n="w3_link">See the alerts</button></div>
     </div>
-  </section>
-
-  <!-- Featured work: real product screens, two-column grid -->
-  <section class="section works" id="how">
-    <div class="section-head">
-      <div data-scrub="up">
-        <p class="eyebrow eyebrow-orange" data-i18n="how_eyebrow">How it works</p>
-        <h2><span data-i18n="works_h2a">The product,</span><br><span data-i18n="works_h2b">screen by screen</span></h2>
-      </div>
-      <p class="section-intro" data-scrub="up" data-i18n="how_intro">Most small businesses do not have an IT team. SafeNest is made for owners, not engineers. You answer plain questions. We do the hard part.</p>
+    <div class="bigs"><div data-up><p class="big" dir="ltr">4</p><p data-i18n="big_rules">Detection rules watching the logs</p></div><div data-up><p class="big" dir="ltr">24/7</p><p data-i18n="stat2_l">Monitoring availability</p></div></div>
+  </article>
+  <article class="work-card flip">
+    <div class="media r169" data-clip data-par><img src="assets/media/phonesw.jpg" alt="Two phones showing SafeNest in Urdu and English" loading="lazy" decoding="async"></div>
+    <div class="work-row">
+      <figure class="work-media" data-tilt><button class="work-view-btn" type="button" data-work-view aria-haspopup="dialog"><img src="assets/overview-urdu.png" alt="SafeNest dashboard in Urdu" loading="lazy"><span class="work-view-chip" data-i18n="lb_view">View</span></button></figure>
+      <div class="work-text"><p class="work-label"><span class="crimson">04</span> &middot; <span data-i18n="w4_eye">Urdu and English</span></p><h3 data-split><span data-i18n="w4_h">Your language, your dashboard</span></h3><p class="meta-line" data-i18n="w4_meta">Urdu &middot; English &middot; Plain words</p><p data-i18n="w4_p">Switch the whole dashboard to Urdu with one tap. Questions, risks, and fix steps all follow. No technical words, in either language.</p><div class="seals"><span class="seal seal-peach">&#1575;</span><span class="seal seal-ink">EN</span><span class="seal seal-gold">2</span><span class="seal-line" data-i18n="w4_seals">Two languages, one clear score</span></div><button class="arrow-link" type="button" data-goto-auth data-i18n="f1_link">Start the assessment</button></div>
     </div>
-    <div class="hairline"></div>
+    <div class="bigs"><div data-up><p class="big" dir="ltr">2</p><p data-i18n="big_lang">Languages, one tap apart</p></div></div>
+  </article>
+  </div>
+</section>
+  </div></div><!-- /story /stage -->
 
-    <div class="works-grid">
-      <article class="work-card" data-scrub="parallax" data-speed="0.05">
-        <figure class="work-media"><button class="work-view-btn" type="button" data-work-view aria-haspopup="dialog"><img src="assets/dashboard-overview.png" alt="SafeNest dashboard overview with security score 59" loading="lazy"><span class="work-view-chip" data-i18n="lb_view">View</span></button></figure>
-        <div class="work-text" data-scrub="up">
-          <p class="work-label"><span class="crimson">01</span> &middot; <span data-i18n="f2_eye">Risk priority</span></p>
-          <h3 data-i18n="w1_h">Your score, at a glance</h3>
-          <p class="meta-line" data-i18n="w1_meta">Score &middot; High risks &middot; Open alerts</p>
-          <p data-i18n="f2_p">You get a score out of 100 and a clear list of problems. High risk items come first, so you fix the dangerous things before the small things.</p>
-          <div class="seals"><span class="seal seal-gold">59</span><span class="seal seal-ink seal-word">HIGH</span><span class="seal seal-red">1</span><span class="seal-line" data-i18n="w1_seals">Score, risks and alerts on one screen</span></div>
-          <button class="arrow-link" type="button" data-goto-demo data-i18n="f2_link">See a sample score</button>
-        </div>
-      </article>
-
-      <article class="work-card work-card-offset" data-scrub="parallax" data-speed="-0.04">
-        <figure class="work-media"><button class="work-view-btn" type="button" data-work-view aria-haspopup="dialog"><img src="assets/plan-progress.png" alt="SafeNest improvement plan and score progress" loading="lazy"><span class="work-view-chip" data-i18n="lb_view">View</span></button></figure>
-        <div class="work-text" data-scrub="up">
-          <p class="work-label"><span class="crimson">02</span> &middot; <span data-i18n="f3_eye">Improvement plan</span></p>
-          <h3 data-i18n="f3_h">Follow simple steps and watch your score grow</h3>
-          <p class="meta-line" data-i18n="f3_meta">Step by step &middot; Progress tracker</p>
-          <p data-i18n="f3_p">Every problem comes with plain steps to fix it. Tick steps off, check again after some weeks, and see your old score next to your new score.</p>
-          <div class="seals"><span class="seal seal-ink seal-word">PLAN</span><span class="seal seal-peach">38</span><span class="seal seal-gold">59</span><span class="seal-line" data-i18n="w2_seals">Old score next to new score</span></div>
-          <button class="arrow-link" type="button" data-goto-demo data-i18n="f3_link">See the progress tracker</button>
-        </div>
-      </article>
-
-      <article class="work-card" data-scrub="parallax" data-speed="0.045">
-        <figure class="work-media"><button class="work-view-btn" type="button" data-work-view aria-haspopup="dialog"><img src="assets/logs-alerts.png" alt="SafeNest logs and suspicious activity alerts" loading="lazy"><span class="work-view-chip" data-i18n="lb_view">View</span></button></figure>
-        <div class="work-text" data-scrub="up">
-          <p class="work-label"><span class="crimson">03</span> &middot; <span data-i18n="s3_h">Logs and suspicious activity alerts</span></p>
-          <h3 data-i18n="w3_h">Strange activity does not hide</h3>
-          <p class="meta-line" data-i18n="w3_meta">Failed logins &middot; Night access &middot; Unknown devices</p>
-          <p data-i18n="s3_p">SafeNest records logins and access requests. Repeated failed logins or night time access raise an alert at once.</p>
-          <div class="seals"><span class="seal seal-red seal-word">ALERT</span><span class="seal seal-gold">4</span><span class="seal seal-ink seal-word">LOGS</span><span class="seal-line" data-i18n="w3_seals">Alerts you can act on the same day</span></div>
-          <button class="arrow-link" type="button" data-goto-demo data-i18n="w3_link">See the alerts</button>
-        </div>
-      </article>
-
-      <article class="work-card work-card-offset" data-scrub="parallax" data-speed="-0.05">
-        <figure class="work-media"><button class="work-view-btn" type="button" data-work-view aria-haspopup="dialog"><img src="assets/overview-urdu.png" alt="SafeNest dashboard in Urdu" loading="lazy"><span class="work-view-chip" data-i18n="lb_view">View</span></button></figure>
-        <div class="work-text" data-scrub="up">
-          <p class="work-label"><span class="crimson">04</span> &middot; <span data-i18n="w4_eye">Urdu and English</span></p>
-          <h3 data-i18n="w4_h">Your language, your dashboard</h3>
-          <p class="meta-line" data-i18n="w4_meta">Urdu &middot; English &middot; Plain words</p>
-          <p data-i18n="w4_p">Switch the whole dashboard to Urdu with one tap. Questions, risks, and fix steps all follow. No technical words, in either language.</p>
-          <div class="seals"><span class="seal seal-peach">&#1575;</span><span class="seal seal-ink">EN</span><span class="seal seal-gold">2</span><span class="seal-line" data-i18n="w4_seals">Two languages, one clear score</span></div>
-          <button class="arrow-link" type="button" data-goto-auth data-i18n="f1_link">Start the assessment</button>
-        </div>
-      </article>
+<div class="sheet">
+<section class="manifesto" id="manifesto">
+    <div class="manifesto-panel" id="manifestoPanel">
+      <p class="eyebrow" data-i18n="manifesto_eyebrow">Why SafeNest</p>
+      <h2 class="sr-only" data-i18n="manifesto_eyebrow">Why SafeNest</h2>
+      <p class="statement" id="statement">
+        <strong data-words data-i18n="m1_h">One business. One score.</strong>
+        <span data-words data-i18n="m1_p">Hackers do not only attack big companies. Every business gets one clear number, so the owner knows where he stands.</span>
+        <strong data-words data-i18n="m2_h">Fix the dangerous first.</strong>
+        <span data-words data-i18n="m2_p">A small shop with weak passwords is an easy target. High risks come first, small things later. No long scary lists.</span>
+        <strong data-words data-i18n="m3_h">Plain words. No fear.</strong>
+        <span data-words data-i18n="m3_p">Security should be simple to understand. Urdu or English, every step says exactly what to do.</span>
+        <strong data-words data-i18n="m4_h">Your nest.</strong>
+        <strong data-words data-i18n="m4_h2">Keep it safe.</strong>
+        <span data-words data-i18n="m4_p">Check again every month. Watch the score grow. Your business, protected like a nest.</span>
+      </p>
+      <div class="marquee" aria-hidden="true" dir="ltr"><div class="marquee-in" data-marquee><span>ISO 27001</span><i></i><span>NIST CSF</span><i></i><span>CIS Controls</span><i></i><span>MITRE ATT&amp;CK</span><i></i><span>ISO 27035</span><i></i><span>ISO 27001</span><i></i><span>NIST CSF</span><i></i><span>CIS Controls</span><i></i><span>MITRE ATT&amp;CK</span><i></i><span>ISO 27035</span><i></i><span>ISO 27001</span><i></i><span>NIST CSF</span><i></i><span>CIS Controls</span><i></i><span>MITRE ATT&amp;CK</span><i></i><span>ISO 27035</span><i></i><span>ISO 27001</span><i></i><span>NIST CSF</span><i></i><span>CIS Controls</span><i></i><span>MITRE ATT&amp;CK</span><i></i><span>ISO 27035</span><i></i></div></div>
     </div>
   </section>
-
-  <!-- Manifesto -->
-  <section class="manifesto" id="manifesto">
-    <p class="eyebrow eyebrow-orange manifesto-eyebrow" data-scrub="up" data-i18n="manifesto_eyebrow">Why SafeNest</p>
-    <div class="manifesto-item" data-scrub="slide" data-dir="-1">
-      <p class="manifesto-marker">I <span>/ IV</span></p>
-      <h2 class="manifesto-line" data-i18n="m1_h">One business. One score.</h2>
-      <p class="manifesto-para" data-i18n="m1_p">Hackers do not only attack big companies. Every business gets one clear number, so the owner knows where he stands.</p>
-    </div>
-    <div class="manifesto-item manifesto-right" data-scrub="slide" data-dir="1">
-      <p class="manifesto-marker">II <span>/ IV</span></p>
-      <h2 class="manifesto-line" data-i18n="m2_h">Fix the dangerous first.</h2>
-      <p class="manifesto-para" data-i18n="m2_p">A small shop with weak passwords is an easy target. High risks come first, small things later. No long scary lists.</p>
-    </div>
-    <div class="manifesto-item" data-scrub="slide" data-dir="-1">
-      <p class="manifesto-marker">III <span>/ IV</span></p>
-      <h2 class="manifesto-line" data-i18n="m3_h">Plain words. No fear.</h2>
-      <p class="manifesto-para" data-i18n="m3_p">Security should be simple to understand. Urdu or English, every step says exactly what to do.</p>
-    </div>
-    <div class="manifesto-item manifesto-right" data-scrub="slide" data-dir="1">
-      <p class="manifesto-marker">IV <span>/ IV</span></p>
-      <h2 class="manifesto-line"><span data-i18n="m4_h">Your nest.</span> <span class="crimson" data-i18n="m4_h2">Keep it safe.</span></h2>
-      <p class="manifesto-para" data-i18n="m4_p">Check again every month. Watch the score grow. Your business, protected like a nest.</p>
-    </div>
-  </section>
-
-  <!-- Who it is for -->
-  <section class="section who" id="who">
-    <p class="eyebrow eyebrow-orange" data-scrub="up" data-i18n="who_eyebrow">Who it is for</p>
-    <h2 class="who-h" data-scrub="up"><span data-i18n="who_h2a">Made for</span> <span class="crimson" data-i18n="who_h2b">small teams</span> <span data-i18n="who_h2c">with big dreams.</span></h2>
-    <div class="who-grid">
-      <div class="who-text" data-scrub="up">
-        <p><strong class="terra" data-i18n="who_p1a">Shops, clinics, schools, small offices, and online sellers</strong> <span data-i18n="who_p1b">all keep customer data now. Phone numbers, payment details, and staff accounts sit on a few computers and phones.</span></p>
-      </div>
-      <div class="who-text" data-scrub="up">
-        <p><strong class="terra" data-i18n="who_p2a">One weak password or one fake email</strong> <span data-i18n="who_p2b">can stop the whole business. SafeNest helps the owner see the weak points early, in plain words, before something goes wrong.</span></p>
-        <p data-i18n="who_p3">This is our university project, built by five students in Lahore. We are testing it with real small businesses and learning from every owner who tries it.</p>
-      </div>
-    </div>
-    <div class="hairline"></div>
-  </section>
-
-  <!-- Services hairline rows -->
-  <section class="section services" id="features">
-    <p class="eyebrow eyebrow-orange" data-scrub="up" data-i18n="svc_eyebrow">What SafeNest checks</p>
-    <h2 data-scrub="up" data-i18n="svc_h2">Everything in one place.</h2>
-    <div class="service-rows">
-      <div class="service-row" data-scrub="up"><span class="row-node" aria-hidden="true"></span><h3 data-i18n="s1_h">Security assessment and score</h3><p><strong class="terra" data-i18n="s1_pa">Questions fit your business type, size, and daily digital work.</strong> <span data-i18n="s1_pb">You get a score out of 100 and risks sorted High, Medium, and Low.</span></p></div>
-      <div class="service-row" data-scrub="up"><span class="row-node" aria-hidden="true"></span><h3 data-i18n="s2_h">Network and device watch</h3><p><strong class="terra" data-i18n="s2_pa">See every user and device</strong> <span data-i18n="s2_pb">connected to your company network, who is online, and which device looks unknown.</span></p></div>
-      <div class="service-row" data-scrub="up"><span class="row-node" aria-hidden="true"></span><h3 data-i18n="s3_h">Logs and suspicious activity alerts</h3><p><strong class="terra" data-i18n="s3_pa">Repeated failed logins or night time access</strong> <span data-i18n="s3_pb">raise an alert at once. SafeNest records every login and access request.</span></p></div>
-      <div class="service-row" data-scrub="up"><span class="row-node" aria-hidden="true"></span><h3 data-i18n="s4_h">Incident management</h3><p><strong class="terra" data-i18n="s4_pa">Turn an alert into an incident,</strong> <span data-i18n="s4_pb">assign it to an analyst, add notes, and track it until it is resolved.</span></p></div>
-      <div class="service-row" data-scrub="up"><span class="row-node" aria-hidden="true"></span><h3 data-i18n="s5_h">Threat intelligence</h3><p><strong class="terra" data-i18n="s5_pa">Dangerous IP addresses, fake domains,</strong> <span data-i18n="s5_pb">and common attack methods, with plain advice for each one.</span></p></div>
-      <div class="service-row" data-scrub="up"><span class="row-node" aria-hidden="true"></span><h3 data-i18n="s6_h">Urdu and English, progress tracking</h3><p><strong class="terra" data-i18n="s6_pa">Check again on a set date</strong> <span data-i18n="s6_pb">and compare your new score with your old score, in Urdu or English.</span></p></div>
-    </div>
-  </section>
-
-  <!-- Method: tube bends horizontal, frame corner down the right -->
-  <section class="section method" id="method">
-    <p class="eyebrow eyebrow-orange" data-scrub="up" data-i18n="method_eyebrow">Our method</p>
-    <h2 data-scrub="up" data-i18n="method_h2">From first check to a safer business.</h2>
-    <div class="method-frame" id="methodFrame">
-      <svg class="method-tube" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
-        <path class="method-track" d="M6 6 H964 Q994 6 994 36 V414" pathLength="100"/>
-        <path class="method-draw" id="methodDraw" d="M6 6 H964 Q994 6 994 36 V414" pathLength="100"/>
-        <path class="method-core" id="methodCore" d="M6 6 H964 Q994 6 994 36 V414" pathLength="100"/>
-      </svg>
-      <div class="method-grid">
-        <div class="method-step" data-scrub="up"><span class="method-node"></span><p class="method-label"><span data-i18n="step">Step</span> 1</p><h3 data-i18n="ms1_h">Create company account</h3><p data-i18n="ms1_p">The company signs up, not an employee. One account for the whole business.</p></div>
-        <div class="method-step" data-scrub="up"><span class="method-node"></span><p class="method-label"><span data-i18n="step">Step</span> 2</p><h3 data-i18n="ms2_h">Tell us about your business</h3><p data-i18n="ms2_p">Type, size, city, and what you do online. This shapes your questions.</p></div>
-        <div class="method-step" data-scrub="up"><span class="method-node"></span><p class="method-label"><span data-i18n="step">Step</span> 3</p><h3 data-i18n="ms3_h">Get your score</h3><p data-i18n="ms3_p">Answer honestly. Your score and risk list appear at once.</p></div>
-        <div class="method-step" data-scrub="up"><span class="method-node"></span><p class="method-label"><span data-i18n="step">Step</span> 4</p><h3 data-i18n="ms4_h">Fix step by step</h3><p data-i18n="ms4_p">Follow the plan. Watch logs, alerts, and incidents from your dashboard.</p></div>
-        <div class="method-step" data-scrub="up"><span class="method-node"></span><p class="method-label"><span data-i18n="step">Step</span> 5</p><h3 data-i18n="ms5_h">Check again</h3><p data-i18n="ms5_p">SafeNest reminds you on your set date. Compare scores and keep improving.</p></div>
-      </div>
-    </div>
-  </section>
-
-<section class="section v13" id="basics"><div class="section-head"><div data-scrub="up"><p class="eyebrow eyebrow-orange" data-i18n="basics_eyebrow">Cyber basics</p><h2 data-i18n="basics_h2">The basic words, in plain words.</h2></div><p class="section-intro" data-scrub="up" data-i18n="basics_intro">Sir asked for the basics of cyber. Here they are, the way we explain them to a shop owner. No hard words.</p></div><div class="hairline"></div><div class="v13-grid v13-grid-3"><div class="v13-card" data-scrub="up"><p class="v13-card-num">01</p><h3 data-i18n="basic1_t">SOC</h3><p data-i18n="basic1_p">Security Operations Center. The watch room. People and screens that watch a company's security all day, like a guard room for computers.</p></div><div class="v13-card" data-scrub="up"><p class="v13-card-num">02</p><h3 data-i18n="basic2_t">SIEM</h3><p data-i18n="basic2_p">The software that collects logs from every computer and puts them in one place, so nothing is missed.</p></div><div class="v13-card" data-scrub="up"><p class="v13-card-num">03</p><h3 data-i18n="basic3_t">Alert</h3><p data-i18n="basic3_p">A warning bell. Something looks strange, for example five wrong passwords at night. A person checks it.</p></div><div class="v13-card" data-scrub="up"><p class="v13-card-num">04</p><h3 data-i18n="basic4_t">Incident</h3><p data-i18n="basic4_p">A real problem that needs action. An alert becomes an incident when we confirm something is wrong.</p></div><div class="v13-card" data-scrub="up"><p class="v13-card-num">05</p><h3 data-i18n="basic5_t">Vulnerability</h3><p data-i18n="basic5_p">A weak point. An old software version, a weak password, an open door a hacker can use.</p></div><div class="v13-card" data-scrub="up"><p class="v13-card-num">06</p><h3 data-i18n="basic6_t">Endpoint</h3><p data-i18n="basic6_p">Every device that connects: office computers, laptops, phones, and the shop counter machine.</p></div></div><h3 class="v13-subh" data-scrub="up" data-i18n="flow_h">How SafeNest works, step by step</h3><div class="v13-flow"><div class="v13-flow-step" data-scrub="up"><span class="v13-flow-node">1</span><h3 data-i18n="flow1_t">Collect</h3><p data-i18n="flow1_p">Devices and logins send their logs to one dashboard.</p></div><div class="v13-flow-step" data-scrub="up"><span class="v13-flow-node">2</span><h3 data-i18n="flow2_t">Detect</h3><p data-i18n="flow2_p">Rules spot strange activity and raise an alert.</p></div><div class="v13-flow-step" data-scrub="up"><span class="v13-flow-node">3</span><h3 data-i18n="flow3_t">Check</h3><p data-i18n="flow3_p">An analyst checks: real danger, or a false alarm?</p></div><div class="v13-flow-step" data-scrub="up"><span class="v13-flow-node">4</span><h3 data-i18n="flow4_t">Respond</h3><p data-i18n="flow4_p">Real problems become incidents, with an owner and notes.</p></div><div class="v13-flow-step" data-scrub="up"><span class="v13-flow-node">5</span><h3 data-i18n="flow5_t">Improve</h3><p data-i18n="flow5_p">Fix steps raise the score. Check again next month.</p></div></div></section>
-<section class="section v13" id="expertise"><div class="section-head"><div data-scrub="up"><p class="eyebrow eyebrow-orange" data-i18n="spec_eyebrow">Specializations</p><h2 data-i18n="spec_h2">What SafeNest specialises in.</h2></div><p class="section-intro" data-scrub="up" data-i18n="spec_intro">Fifteen areas of security work. A small business gets all of them in one subscription, instead of hiring fifteen experts.</p></div><div class="hairline"></div><div class="v13-grid v13-grid-3"><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">01</p><h3 data-i18n="spec1_t">SOC Operations</h3><p data-i18n="spec1_p">Watching security all day from one control room.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">02</p><h3 data-i18n="spec2_t">SIEM Solutions</h3><p data-i18n="spec2_p">Collecting every log in one place and searching it fast.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">03</p><h3 data-i18n="spec3_t">Threat Intelligence</h3><p data-i18n="spec3_p">Knowing dangerous IPs, fake domains, and new attack tricks early.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">04</p><h3 data-i18n="spec4_t">Incident Response</h3><p data-i18n="spec4_p">Acting fast and in order when something goes wrong.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">05</p><h3 data-i18n="spec5_t">Vulnerability Management</h3><p data-i18n="spec5_p">Finding weak points and fixing the worst ones first.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">06</p><h3 data-i18n="spec6_t">Cloud Security</h3><p data-i18n="spec6_p">Keeping online files, email, and apps safe.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">07</p><h3 data-i18n="spec7_t">Network Security</h3><p data-i18n="spec7_p">Guarding the office network and who can enter it.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">08</p><h3 data-i18n="spec8_t">Endpoint Security</h3><p data-i18n="spec8_p">Protecting every computer, laptop, and phone.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">09</p><h3 data-i18n="spec9_t">Penetration Testing</h3><p data-i18n="spec9_p">Testing defences the way a hacker would, with permission.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">10</p><h3 data-i18n="spec10_t">Compliance & Security Auditing</h3><p data-i18n="spec10_p">Checking the business against security rules and standards.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">11</p><h3 data-i18n="spec11_t">Digital Forensics</h3><p data-i18n="spec11_p">Finding proof after an attack: what happened, and when.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">12</p><h3 data-i18n="spec12_t">Managed Detection & Response (MDR)</h3><p data-i18n="spec12_p">We detect the threat and respond for you, end to end.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">13</p><h3 data-i18n="spec13_t">Automated Threat Detection</h3><p data-i18n="spec13_p">Rules and software that spot attacks in seconds.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">14</p><h3 data-i18n="spec14_t">Malware Analysis</h3><p data-i18n="spec14_p">Opening harmful software safely to learn how it works.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">15</p><h3 data-i18n="spec15_t">Security Infrastructure Management</h3><p data-i18n="spec15_p">Setting up and running firewalls and security tools.</p></div></div></section>
-<section class="section v13" id="certifications"><div class="section-head"><div data-scrub="up"><p class="eyebrow eyebrow-orange" data-i18n="cert_eyebrow">Certifications</p><h2 data-i18n="cert_h2">Certified people. Certified company.</h2></div><p class="section-intro" data-scrub="up" data-i18n="cert_intro">Honest roadmap: these are the certificates our team is working towards, and the company certificates SafeNest will pursue. We do not claim them before we earn them.</p></div><div class="hairline"></div><h3 class="v13-subh" data-scrub="up" data-i18n="cert_pro_h">Professional certifications: our team roadmap</h3><p class="v13-note" data-scrub="up" data-i18n="cert_pro_note">Certificates our analysts aim to hold, in order. Security+ first, advanced ones as the team grows.</p><div class="v13-grid v13-grid-3"><div class="v13-card v13-card-sm" data-scrub="up"><span class="v13-tag" data-i18n="cert_tag_roadmap">Roadmap target</span><h3 data-i18n="certp1_t">CompTIA Security+</h3><p data-i18n="certp1_p">Foundational cybersecurity knowledge and security operations.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><span class="v13-tag" data-i18n="cert_tag_roadmap">Roadmap target</span><h3 data-i18n="certp2_t">CompTIA CySA+</h3><p data-i18n="certp2_p">Threat detection, security analytics, and incident response.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><span class="v13-tag" data-i18n="cert_tag_roadmap">Roadmap target</span><h3 data-i18n="certp3_t">CEH</h3><p data-i18n="certp3_p">Ethical hacking and vulnerability assessment.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><span class="v13-tag" data-i18n="cert_tag_roadmap">Roadmap target</span><h3 data-i18n="certp4_t">GCIH</h3><p data-i18n="certp4_p">Incident handling and cyberattack investigation.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><span class="v13-tag" data-i18n="cert_tag_roadmap">Roadmap target</span><h3 data-i18n="certp5_t">CISSP</h3><p data-i18n="certp5_p">Advanced information security and security management.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><span class="v13-tag" data-i18n="cert_tag_roadmap">Roadmap target</span><h3 data-i18n="certp6_t">CISM</h3><p data-i18n="certp6_p">Information security management and governance.</p></div></div><h3 class="v13-subh" data-scrub="up" data-i18n="cert_org_h">Organizational certifications: company roadmap</h3><p class="v13-note" data-scrub="up" data-i18n="cert_org_note">Company-level achievements, not employee certificates. SafeNest will pursue these as it grows.</p><div class="v13-grid v13-grid-4"><div class="v13-card v13-card-sm" data-scrub="up"><span class="v13-tag" data-i18n="cert_tag_roadmap">Roadmap target</span><h3 data-i18n="certo1_t">ISO/IEC 27001</h3><p data-i18n="certo1_p">Information Security Management. The main standard for keeping data safe.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><span class="v13-tag" data-i18n="cert_tag_roadmap">Roadmap target</span><h3 data-i18n="certo2_t">SOC 2 Type II</h3><p data-i18n="certo2_p">Independent assurance over security and other relevant controls.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><span class="v13-tag" data-i18n="cert_tag_roadmap">Roadmap target</span><h3 data-i18n="certo3_t">ISO 9001</h3><p data-i18n="certo3_p">Quality Management. Same good service, every time.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><span class="v13-tag" data-i18n="cert_tag_roadmap">Roadmap target</span><h3 data-i18n="certo4_t">ISO/IEC 20000-1</h3><p data-i18n="certo4_p">IT Service Management. Running IT services in an organised way.</p></div></div></section>
-<section class="section v13" id="frameworks"><div class="section-head"><div data-scrub="up"><p class="eyebrow eyebrow-orange" data-i18n="fw_eyebrow">Security standards and frameworks</p><h2 data-i18n="fw_h2">Built on world standards.</h2></div><p class="section-intro" data-scrub="up" data-i18n="fw_intro">We do not invent our own rules. SafeNest follows the same frameworks big companies use, explained in simple words.</p></div><div class="hairline"></div><div class="v13-fw"><div class="v13-fw-row" data-scrub="up"><h3 data-i18n="fw1_t">ISO 27001</h3><p><strong class="terra" data-i18n="fw_what">What it is</strong><span data-i18n="fw1_what">The world standard for managing information security.</span></p><p><strong class="terra" data-i18n="fw_use">How SafeNest uses it</strong><span data-i18n="fw1_use">Our assessment questions and fix plan follow its control areas.</span></p></div><div class="v13-fw-row" data-scrub="up"><h3 data-i18n="fw2_t">NIST CSF</h3><p><strong class="terra" data-i18n="fw_what">What it is</strong><span data-i18n="fw2_what">A simple framework: Identify, Protect, Detect, Respond, Recover.</span></p><p><strong class="terra" data-i18n="fw_use">How SafeNest uses it</strong><span data-i18n="fw2_use">Our method steps and score areas follow these five functions.</span></p></div><div class="v13-fw-row" data-scrub="up"><h3 data-i18n="fw3_t">CIS Controls</h3><p><strong class="terra" data-i18n="fw_what">What it is</strong><span data-i18n="fw3_what">A practical checklist of the most important security actions.</span></p><p><strong class="terra" data-i18n="fw_use">How SafeNest uses it</strong><span data-i18n="fw3_use">High-risk fixes come from its top controls: passwords, updates, backups.</span></p></div><div class="v13-fw-row" data-scrub="up"><h3 data-i18n="fw4_t">MITRE ATT&CK</h3><p><strong class="terra" data-i18n="fw_what">What it is</strong><span data-i18n="fw4_what">A map of how real hackers attack, step by step.</span></p><p><strong class="terra" data-i18n="fw_use">How SafeNest uses it</strong><span data-i18n="fw4_use">Our alerts and threat intelligence name the attack method, so owners understand it.</span></p></div><div class="v13-fw-row" data-scrub="up"><h3 data-i18n="fw5_t">ISO 27035</h3><p><strong class="terra" data-i18n="fw_what">What it is</strong><span data-i18n="fw5_what">The standard for handling security incidents properly.</span></p><p><strong class="terra" data-i18n="fw_use">How SafeNest uses it</strong><span data-i18n="fw5_use">Our incident flow: report, assess, respond, learn, close.</span></p></div></div></section>
-<section class="section v13" id="stats"><div class="section-head"><div data-scrub="up"><p class="eyebrow eyebrow-orange" data-i18n="stats_eyebrow">Company statistics and targets</p><h2 data-i18n="stats_h2">Numbers we will be judged by.</h2></div><p class="section-intro" data-scrub="up" data-i18n="stats_note">Targets and capacity, illustrative. These are goals we work to, not past achievements.</p></div><div class="hairline"></div><div class="value-grid v13-stats"><div class="value-cell" data-scrub="up"><p class="value-num" data-i18n="stat1_n">99.9%</p><p class="value-label" data-i18n="stat1_l">Platform uptime target</p></div><div class="value-cell" data-scrub="up"><p class="value-num" data-i18n="stat2_n">24/7</p><p class="value-label" data-i18n="stat2_l">Monitoring availability</p></div><div class="value-cell" data-scrub="up"><p class="value-num" data-i18n="stat3_n">15 min</p><p class="value-label" data-i18n="stat3_l">Target initial alert acknowledgement</p></div><div class="value-cell" data-scrub="up"><p class="value-num" data-i18n="stat4_n">100+</p><p class="value-label" data-i18n="stat4_l">Monitored endpoints capacity</p></div></div><h3 class="v13-subh" data-scrub="up" data-i18n="measure_h">What we measure, every month</h3><p class="v13-note" data-scrub="up" data-i18n="measure_intro">If we cannot measure it, we cannot improve it. These twelve numbers go on our own dashboard.</p><div class="v13-grid v13-grid-4 v13-measures"><div class="v13-measure" data-scrub="up"><span class="v13-measure-num">01</span><p data-i18n="measure1">Companies protected</p></div><div class="v13-measure" data-scrub="up"><span class="v13-measure-num">02</span><p data-i18n="measure2">Monitored devices and endpoints</p></div><div class="v13-measure" data-scrub="up"><span class="v13-measure-num">03</span><p data-i18n="measure3">Security events processed</p></div><div class="v13-measure" data-scrub="up"><span class="v13-measure-num">04</span><p data-i18n="measure4">Incidents investigated</p></div><div class="v13-measure" data-scrub="up"><span class="v13-measure-num">05</span><p data-i18n="measure5">Mean Time to Detect (MTTD)</p></div><div class="v13-measure" data-scrub="up"><span class="v13-measure-num">06</span><p data-i18n="measure6">Mean Time to Respond (MTTR)</p></div><div class="v13-measure" data-scrub="up"><span class="v13-measure-num">07</span><p data-i18n="measure7">Security monitoring uptime</p></div><div class="v13-measure" data-scrub="up"><span class="v13-measure-num">08</span><p data-i18n="measure8">Vulnerabilities identified</p></div><div class="v13-measure" data-scrub="up"><span class="v13-measure-num">09</span><p data-i18n="measure9">Security audits conducted</p></div><div class="v13-measure" data-scrub="up"><span class="v13-measure-num">10</span><p data-i18n="measure10">Customer satisfaction rate</p></div><div class="v13-measure" data-scrub="up"><span class="v13-measure-num">11</span><p data-i18n="measure11">% incidents resolved within SLA</p></div><div class="v13-measure" data-scrub="up"><span class="v13-measure-num">12</span><p data-i18n="measure12">Certified cybersecurity professionals</p></div></div></section>
-<section class="section v13" id="financials"><div class="section-head"><div data-scrub="up"><p class="eyebrow eyebrow-orange" data-i18n="fin_eyebrow">Financials · Business model</p><h2 data-i18n="fin_h2">Real SOC pricing. Recurring income. Lean costs.</h2></div><p class="section-intro" data-scrub="up" data-i18n="fin_intro">Illustrative projection, with the maths shown. Package prices are the ones above. Every number below can be checked.</p></div><div class="hairline"></div><h3 class="v13-subh" data-scrub="up" data-i18n="fin_model_h">How money comes in</h3><div class="v13-grid v13-grid-4"><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">01</p><h3 data-i18n="finm1_t">Free Trial, $0</h3><p data-i18n="finm1_p">Businesses see the SOC dashboard and sample monitoring with no risk, then upgrade.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">02</p><h3 data-i18n="finm2_t">Basic $149 · Professional $299</h3><p data-i18n="finm2_p">Monthly monitoring for most companies. Professional adds advanced detection and audits.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">03</p><h3 data-i18n="finm3_t">Enterprise, $799/month</h3><p data-i18n="finm3_p">Managed SOC with hosted infrastructure and an assigned analyst for bigger companies.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><p class="v13-card-num">04</p><h3 data-i18n="finm4_t">Reactive + setup, extra</h3><p data-i18n="finm4_p">Emergency response from $150 per incident and recovery setup from $250 are extra revenue, not counted below.</p></div></div><h3 class="v13-subh" data-scrub="up" data-i18n="fin_table_h">Revenue scenarios (illustrative)</h3><p class="v13-note" data-scrub="up" data-i18n="fin_mix">Assumed subscription mix: 50% Basic ($149), 35% Professional ($299), 15% Enterprise ($799). Average income per company = $299 per month.</p><div class="v13-table-wrap" data-scrub="up"><table class="v13-table"><thead><tr><th data-i18n="fin_th_companies">Companies</th><th data-i18n="fin_th_mix">Mix (Basic / Pro / Enterprise)</th><th data-i18n="fin_th_month">Revenue / month</th><th data-i18n="fin_th_year">Revenue / year</th><th data-i18n="fin_th_profit">Profit / month after costs</th></tr></thead><tbody><tr><td>10</td><td>50% / 35% / 15%</td><td>$2,990</td><td>$35,880</td><td class="v13-pos">$90</td></tr><tr><td>50</td><td>50% / 35% / 15%</td><td>$14,950</td><td>$179,400</td><td class="v13-pos">$10,450</td></tr><tr><td>100</td><td>50% / 35% / 15%</td><td>$29,900</td><td>$358,800</td><td class="v13-pos">$23,400</td></tr></tbody></table></div><div class="v13-fin-cols"><div><h3 class="v13-subh" data-scrub="up" data-i18n="fin_cost_h">Monthly costs, kept lean</h3><div class="v13-costs"><div class="v13-cost-row" data-scrub="up"><p data-i18n="finc1_t">Hosting and infrastructure</p><p class="v13-cost-amt" data-i18n="finc1_a">$400</p></div><div class="v13-cost-row" data-scrub="up"><p data-i18n="finc2_t">Security tools and SIEM</p><p class="v13-cost-amt" data-i18n="finc2_a">$600</p></div><div class="v13-cost-row" data-scrub="up"><p data-i18n="finc3_t">Part-time SOC analyst</p><p class="v13-cost-amt" data-i18n="finc3_a">$1,500</p></div><div class="v13-cost-row v13-cost-total" data-scrub="up"><p data-i18n="finc4_t">Fixed costs total</p><p class="v13-cost-amt" data-i18n="finc4_a">$2,500 / month</p></div><div class="v13-cost-row" data-scrub="up"><p data-i18n="finc5_t">Variable cost per company (support + tools)</p><p class="v13-cost-amt" data-i18n="finc5_a">$40 / company</p></div></div></div><div><h3 class="v13-subh" data-scrub="up" data-i18n="fin_be_h">Break-even and margin</h3><div class="v13-be"><div class="v13-card v13-card-sm" data-scrub="up"><h3 data-i18n="finb1_t">Gross margin</h3><p data-i18n="finb1_p">($299 − $40) ÷ $299 = 87% gross margin per company.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><h3 data-i18n="finb2_t">Break-even</h3><p data-i18n="finb2_p">$2,500 fixed ÷ $259 contribution per company = 9.65, so 10 paying companies cover all costs.</p></div><div class="v13-card v13-card-sm" data-scrub="up"><h3 data-i18n="finb3_t">Why it works</h3><p data-i18n="finb3_p">Subscriptions repeat every month while infrastructure costs stay almost flat, so profit grows fast after break-even.</p></div></div></div></div><p class="v13-note v13-fin-note" data-scrub="up" data-i18n="fin_note">Illustrative projection for class. Reactive incident fees ($150 onwards) and recovery setup fees ($250 onwards) are extra revenue on top of these subscription scenarios.</p></section>
-
-  <!-- Team -->
-  <section class="section team" id="team">
-    <div class="section-head">
-      <div data-scrub="up">
-        <p class="eyebrow eyebrow-orange" data-i18n="team_eyebrow">Our team</p>
-        <h2 data-i18n="team_h2">Group G, five students, one product.</h2>
-      </div>
-      <p class="section-intro" data-scrub="up" data-i18n="team_intro">Innovation Entrepreneurship, UMT Lahore. Mentor: Sir Fahad Irshad. Each member owns one part of SafeNest, like a real small company.</p>
-    </div>
-    <div class="hairline"></div>
-    <div class="team-rows">
-      <div class="team-row" data-scrub="up"><span class="team-initials">AS</span><div><h3>Arham Sarfraz</h3><p data-i18n="role_ceo">Chief Executive Officer</p></div><p class="team-note" data-i18n="tn1">Leads the team and the business plan.</p></div>
-      <div class="team-row" data-scrub="up"><span class="team-initials">AY</span><div><h3>Aneeza Yousaf</h3><p data-i18n="role_cto">Chief Technology Officer</p></div><p class="team-note" data-i18n="tn2">Owns the product and the technology choices.</p></div>
-      <div class="team-row" data-scrub="up"><span class="team-initials team-initials-red">HK</span><div><h3>Hadi Kashif</h3><p data-i18n="role_cyber">Cybersecurity Manager</p></div><p class="team-note" data-i18n="tn3">Owns the security checks, risks, and alerts.</p></div>
-      <div class="team-row" data-scrub="up"><span class="team-initials">MK</span><div><h3>Monaim Khalil</h3><p data-i18n="role_ops">Operations Manager</p></div><p class="team-note" data-i18n="tn4">Runs daily work, incidents, and follow ups.</p></div>
-      <div class="team-row" data-scrub="up"><span class="team-initials">JF</span><div><h3>Jawaria Fazal</h3><p data-i18n="role_mkt">Marketing and Business Development Manager</p></div><p class="team-note" data-i18n="tn5">Talks to businesses and grows the pilot.</p></div>
-    </div>
-  </section>
-
-
-  <!-- FAQ -->
-  <section class="section faq" id="faq">
-    <p class="eyebrow eyebrow-orange" data-scrub="up" data-i18n="faq_eyebrow">Questions</p>
-    <h2 data-scrub="up" data-i18n="faq_h2">Owners ask us this.</h2>
-    <div class="faq-list">
-      <details data-scrub="up"><summary data-i18n="q1">I am not technical. Can I use SafeNest?</summary><p data-i18n="a1">Yes. Questions are in plain words, in English or Urdu. Every fix step says exactly what to do, one step at a time.</p></details>
-      <details data-scrub="up"><summary data-i18n="q2">Who makes the account, me or my staff?</summary><p data-i18n="a2">The company makes one account. The owner or manager controls it. Staff devices and users appear inside the dashboard.</p></details>
-      <details data-scrub="up"><summary data-i18n="q3">What does the score mean?</summary><p data-i18n="a3">The score is out of 100. Higher is safer. Under 50 needs urgent work. 50 to 75 is improving. Above 75 is a strong base for a small business.</p></details>
-      <details data-scrub="up"><summary data-i18n="q4">How often should I check again?</summary><p data-i18n="a4">Every month is good for most small businesses. SafeNest lets you set a date and reminds you when it is time.</p></details>
-      <details data-scrub="up"><summary data-i18n="q6">Which package should we choose?</summary><p data-i18n="a6">Start with the Free Trial. Basic ($149/month) covers monitoring and alerts. Professional ($299/month) adds advanced detection, threat intelligence and monthly audits. Enterprise ($799/month) is a managed SOC with an assigned analyst. Already attacked? Reactive help starts at $150 per incident.</p></details>
-      <details data-scrub="up"><summary data-i18n="q5">Is my business data safe with you?</summary><p data-i18n="a5">This class demo saves data only in your own browser. A real launch will use a secure server, strong login, and clear privacy rules. We will say that plainly before any business pays.</p></details>
-    </div>
-  </section>
-
-  <!-- Dark finale: eclipse shield, stats, contact, footer -->
-  <section class="finale" id="contact" data-dark>
-    <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
-    <div class="eclipse" id="eclipse" aria-hidden="true">
-      <svg class="eclipse-shield" viewBox="0 0 120 140" fill="none" aria-hidden="true">
-        <path d="M60 10 L104 27 V66 C104 100 86 121 60 132 C34 121 16 100 16 66 V27 Z"/>
-        <path class="eclipse-shield-inner" d="M60 25 L89 36 V65 C89 90 76 106 60 115 C44 106 31 90 31 65 V36 Z"/>
-        <path class="eclipse-check" d="M42 68 L55 81 L79 54"/>
-      </svg>
-    </div>
-    <div class="finale-inner">
-      <p class="eyebrow eyebrow-peach" data-scrub="up" data-i18n="fin_eyebrow">Start today</p>
-      <h2 class="finale-h" data-scrub="up"><span data-i18n="fin_h2a">Start with a free trial.</span><br><span class="finale-red" data-i18n="fin_h2b">Start tonight.</span></h2>
-
-      <form class="contact-form" id="contactForm" novalidate data-scrub="up">
+<section class="sec who" id="who">
+  <header class="head "><p class="eyebrow" data-up data-i18n="who_eyebrow">Who it is for</p><h2 data-split><span data-i18n="who_h2a">Made for</span> <span data-i18n="who_h2b">small teams</span> <span data-i18n="who_h2c">with big dreams.</span></h2></header>
+  <div class="media grow" data-clip data-par><img src="assets/media/counter.jpg" alt="A shop counter at night with the SafeNest dashboard open on a laptop" loading="lazy" decoding="async"></div>
+  <div class="two"><p class="lit-s" data-lit><strong data-i18n="who_p1a">Shops, clinics, schools, small offices, and online sellers</strong> <span data-i18n="who_p1b">all keep customer data now. Phone numbers, payment details, and staff accounts sit on a few computers and phones.</span></p><div><p class="lit-s" data-lit><strong data-i18n="who_p2a">One weak password or one fake email</strong> <span data-i18n="who_p2b">can stop the whole business. SafeNest helps the owner see the weak points early, in plain words, before something goes wrong.</span></p><p class="muted" data-up data-i18n="who_p3">This is our university project, built by five students in Lahore. We are testing it with real small businesses and learning from every owner who tries it.</p></div></div>
+</section>
+<section class="sec" id="features">
+  <header class="head "><p class="eyebrow" data-up data-i18n="svc_eyebrow">What SafeNest checks</p><h2 data-split><span data-i18n="svc_h2">Everything in one place.</span></h2></header>
+  <div class="hl" id="hoverList"><div class="hl-row" data-img="0" data-up><img src="assets/media/dial.jpg" alt="" loading="lazy"><h3 data-i18n="s1_h">Security assessment and score</h3><p><strong data-i18n="s1_pa">Questions fit your business type, size, and daily digital work.</strong> <span data-i18n="s1_pb">You get a score out of 100 and risks sorted High, Medium, and Low.</span></p></div><div class="hl-row" data-img="1" data-up><img src="assets/media/shop.jpg" alt="" loading="lazy"><h3 data-i18n="s2_h">Network and device watch</h3><p><strong data-i18n="s2_pa">See every user and device</strong> <span data-i18n="s2_pb">connected to your company network, who is online, and which device looks unknown.</span></p></div><div class="hl-row" data-img="2" data-up><img src="assets/media/blocks.jpg" alt="" loading="lazy"><h3 data-i18n="s3_h">Logs and suspicious activity alerts</h3><p><strong data-i18n="s3_pa">Repeated failed logins or night time access</strong> <span data-i18n="s3_pb">raise an alert at once. SafeNest records every login and access request.</span></p></div><div class="hl-row" data-img="3" data-up><img src="assets/media/lock.jpg" alt="" loading="lazy"><h3 data-i18n="s4_h">Incident management</h3><p><strong data-i18n="s4_pa">Turn an alert into an incident,</strong> <span data-i18n="s4_pb">assign it to an analyst, add notes, and track it until it is resolved.</span></p></div><div class="hl-row" data-img="4" data-up><img src="assets/media/street.jpg" alt="" loading="lazy"><h3 data-i18n="s5_h">Threat intelligence</h3><p><strong data-i18n="s5_pa">Dangerous IP addresses, fake domains,</strong> <span data-i18n="s5_pb">and common attack methods, with plain advice for each one.</span></p></div><div class="hl-row" data-img="5" data-up><img src="assets/media/phones.jpg" alt="" loading="lazy"><h3 data-i18n="s6_h">Urdu and English, progress tracking</h3><p><strong data-i18n="s6_pa">Check again on a set date</strong> <span data-i18n="s6_pb">and compare your new score with your old score, in Urdu or English.</span></p></div><div class="hl-float" id="hlFloat" aria-hidden="true"><img src="assets/media/dial.jpg" alt="" loading="lazy"><img src="assets/media/shop.jpg" alt="" loading="lazy"><img src="assets/media/blocks.jpg" alt="" loading="lazy"><img src="assets/media/lock.jpg" alt="" loading="lazy"><img src="assets/media/street.jpg" alt="" loading="lazy"><img src="assets/media/phones.jpg" alt="" loading="lazy"></div></div>
+</section>
+<section class="sec" id="method">
+  <header class="head "><p class="eyebrow" data-up data-i18n="method_eyebrow">Our method</p><h2 data-split><span data-i18n="method_h2">From first check to a safer business.</span></h2></header>
+  <article class="step wide"><div class="media r1610" data-clip data-par><img src="assets/media/card.jpg" alt="SafeNest company account card" loading="lazy" decoding="async"></div><div class="step-t"><div><h3 data-split><span data-i18n="ms1_h">Create company account</span></h3><p class="muted" data-up data-i18n="ms1_p">The company signs up, not an employee. One account for the whole business.</p></div><p class="chip"><span data-i18n="step">Step</span> 1</p><b class="num" aria-hidden="true" dir="ltr">01</b></div></article>
+  <div class="trio"><div data-speed="0"><article class="step "><div class="media r45" data-clip data-par><img src="assets/media/shop.jpg" alt="Small 3D shop" loading="lazy" decoding="async"></div><div class="step-t"><div><h3 data-split><span data-i18n="ms2_h">Tell us about your business</span></h3><p class="muted" data-up data-i18n="ms2_p">Type, size, city, and what you do online. This shapes your questions.</p></div><p class="chip"><span data-i18n="step">Step</span> 2</p><b class="num" aria-hidden="true" dir="ltr">02</b></div></article></div><div data-speed="-.09"><article class="step "><div class="media r45" data-clip data-par><img src="assets/media/dial.jpg" alt="Score dial showing 59" loading="lazy" decoding="async"></div><div class="step-t"><div><h3 data-split><span data-i18n="ms3_h">Get your score</span></h3><p class="muted" data-up data-i18n="ms3_p">Answer honestly. Your score and risk list appear at once.</p></div><p class="chip"><span data-i18n="step">Step</span> 3</p><b class="num" aria-hidden="true" dir="ltr">03</b></div></article></div><div data-speed=".07"><article class="step "><div class="media r45" data-clip data-par><img src="assets/media/switches.jpg" alt="Security switches turned on" loading="lazy" decoding="async"></div><div class="step-t"><div><h3 data-split><span data-i18n="ms4_h">Fix step by step</span></h3><p class="muted" data-up data-i18n="ms4_p">Follow the plan. Watch logs, alerts, and incidents from your dashboard.</p></div><p class="chip"><span data-i18n="step">Step</span> 4</p><b class="num" aria-hidden="true" dir="ltr">04</b></div></article></div></div>
+  <article class="step wide flip"><div class="media r1610" data-clip data-par><img src="assets/media/calendar.jpg" alt="Calendar reminding you to check again" loading="lazy" decoding="async"></div><div class="step-t"><div><h3 data-split><span data-i18n="ms5_h">Check again</span></h3><p class="muted" data-up data-i18n="ms5_p">SafeNest reminds you on your set date. Compare scores and keep improving.</p></div><p class="chip"><span data-i18n="step">Step</span> 5</p><b class="num" aria-hidden="true" dir="ltr">05</b></div></article>
+</section>
+<section class="basics" id="basics"><div class="basics-pin">
+  <div class="basics-head"><header class="head "><p class="eyebrow" data-up data-i18n="basics_eyebrow">Cyber basics</p><h2 data-split><span data-i18n="basics_h2">The basic words, in plain words.</span></h2><p class="intro" data-up data-i18n="basics_intro">The basics of cyber, the way we explain them to a shop owner. No hard words.</p></header></div>
+  <div class="track" id="basicsTrack"><article class="term"><svg viewBox="0 0 200 200" class="g g1" aria-hidden="true"><circle class="a" cx="100" cy="100" r="78"/><circle class="a" cx="100" cy="100" r="52"/><circle class="a" cx="100" cy="100" r="26"/><g class="spin"><path class="sweep" d="M100 100V22A78 78 0 0 1 167 61Z"/><path class="b" d="M100 100V22"/></g><circle class="dot p1" cx="142" cy="66" r="5"/><circle class="dot p2" cx="58" cy="118" r="5"/></svg><div><p class="n" dir="ltr">01</p><h3 data-i18n="basic1_t">SOC</h3><p class="muted" data-i18n="basic1_p">Security Operations Center. The watch room. People and screens that watch a company's security all day, like a guard room for computers.</p></div></article><article class="term"><svg viewBox="0 0 200 200" class="g g2" aria-hidden="true"><path class="a" d="M14 30C80 30 80 100 128 100"/><circle class="flowd" r="5" style="offset-path:path('M14 30C80 30 80 100 128 100');animation-delay:0.00s"/><path class="a" d="M14 65C80 65 80 100 128 100"/><circle class="flowd" r="5" style="offset-path:path('M14 65C80 65 80 100 128 100');animation-delay:-0.43s"/><path class="a" d="M14 100C80 100 80 100 128 100"/><circle class="flowd" r="5" style="offset-path:path('M14 100C80 100 80 100 128 100');animation-delay:-0.86s"/><path class="a" d="M14 135C80 135 80 100 128 100"/><circle class="flowd" r="5" style="offset-path:path('M14 135C80 135 80 100 128 100');animation-delay:-1.29s"/><path class="a" d="M14 170C80 170 80 100 128 100"/><circle class="flowd" r="5" style="offset-path:path('M14 170C80 170 80 100 128 100');animation-delay:-1.72s"/><rect class="fill" x="128" y="66" width="58" height="68"/><path class="inv" d="M138 84h38M138 100h38M138 116h24"/></svg><div><p class="n" dir="ltr">02</p><h3 data-i18n="basic2_t">SIEM</h3><p class="muted" data-i18n="basic2_p">The software that collects logs from every computer and puts them in one place, so nothing is missed.</p></div></article><article class="term"><svg viewBox="0 0 200 200" class="g g3" aria-hidden="true"><g class="ring"><path class="b" d="M100 42c-26 0-38 20-38 46v26l-14 18h104l-14-18V88c0-26-12-46-38-46Z"/><path class="b" d="M88 146a12 12 0 0 0 24 0"/></g><circle class="ping" cx="138" cy="56" r="12"/><circle class="dot" cx="138" cy="56" r="12"/></svg><div><p class="n" dir="ltr">03</p><h3 data-i18n="basic3_t">Alert</h3><p class="muted" data-i18n="basic3_p">A warning bell. Something looks strange, for example five wrong passwords at night. A person checks it.</p></div></article><article class="term"><svg viewBox="0 0 200 200" class="g g4" aria-hidden="true"><rect class="a" x="34" y="34" width="40" height="40"/><rect class="a" x="80" y="34" width="40" height="40"/><rect class="a" x="126" y="34" width="40" height="40"/><rect class="a" x="34" y="80" width="40" height="40"/><rect class="fall" x="80" y="80" width="40" height="40"/><rect class="a" x="126" y="80" width="40" height="40"/><rect class="a" x="34" y="126" width="40" height="40"/><rect class="a" x="80" y="126" width="40" height="40"/><rect class="a" x="126" y="126" width="40" height="40"/></svg><div><p class="n" dir="ltr">04</p><h3 data-i18n="basic4_t">Incident</h3><p class="muted" data-i18n="basic4_p">A real problem that needs action. An alert becomes an incident when we confirm something is wrong.</p></div></article><article class="term"><svg viewBox="0 0 200 200" class="g g5" aria-hidden="true"><path class="b" d="M26 40v120M26 160h148M26 40h148M174 40v34M174 124v36"/><path class="gate" d="M174 74v50"/><circle class="sneak" r="7"/></svg><div><p class="n" dir="ltr">05</p><h3 data-i18n="basic5_t">Vulnerability</h3><p class="muted" data-i18n="basic5_p">A weak point. An old software version, a weak password, an open door a hacker can use.</p></div></article><article class="term"><svg viewBox="0 0 200 200" class="g g6" aria-hidden="true"><rect class="b blink1" x="22" y="48" width="92" height="62"/><path class="b" d="M12 122h112"/><rect class="b blink2" x="134" y="66" width="44" height="78"/><rect class="b blink3" x="50" y="138" width="50" height="34"/><path class="dash" d="M114 92h20M76 122v16M100 156h34"/></svg><div><p class="n" dir="ltr">06</p><h3 data-i18n="basic6_t">Endpoint</h3><p class="muted" data-i18n="basic6_p">Every device that connects: office computers, laptops, phones, and the shop counter machine.</p></div></article></div>
+</div></section>
+<section class="sec flow"><h3 class="h3" data-split><span data-i18n="flow_h">How SafeNest works, step by step</span></h3>
+  <div class="flow-line" id="flowLine" aria-hidden="true"><i></i><b></b></div>
+  <ol class="flow-steps"><li data-up style="--d:0.00s"><span class="n" dir="ltr">1</span><h4 data-i18n="flow1_t">Collect</h4><p class="muted" data-i18n="flow1_p">Devices and logins send their logs to one dashboard.</p></li><li data-up style="--d:0.08s"><span class="n" dir="ltr">2</span><h4 data-i18n="flow2_t">Detect</h4><p class="muted" data-i18n="flow2_p">Rules spot strange activity and raise an alert.</p></li><li data-up style="--d:0.16s"><span class="n" dir="ltr">3</span><h4 data-i18n="flow3_t">Check</h4><p class="muted" data-i18n="flow3_p">An analyst checks: real danger, or a false alarm?</p></li><li data-up style="--d:0.24s"><span class="n" dir="ltr">4</span><h4 data-i18n="flow4_t">Respond</h4><p class="muted" data-i18n="flow4_p">Real problems become incidents, with an owner and notes.</p></li><li data-up style="--d:0.32s"><span class="n" dir="ltr">5</span><h4 data-i18n="flow5_t">Improve</h4><p class="muted" data-i18n="flow5_p">Fix steps raise the score. Check again next month.</p></li></ol></section>
+<section class="sec split" id="expertise"><div class="split-l"><header class="head "><p class="eyebrow" data-up data-i18n="spec_eyebrow">Specializations</p><h2 data-split><span data-i18n="spec_h2">What SafeNest specialises in.</span></h2><p class="intro" data-up data-i18n="spec_intro">Fifteen areas of security work. A small business gets all of them in one subscription, instead of hiring fifteen experts.</p></header><div class="media r45" data-clip><video src="assets/media/shield.mp4" poster="assets/media/shield.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+  <ol class="focus" id="focusList"><li><span class="n" dir="ltr">01</span><div><h3 data-i18n="spec1_t">SOC Operations</h3><p class="muted" data-i18n="spec1_p">Watching security all day from one control room.</p></div></li><li><span class="n" dir="ltr">02</span><div><h3 data-i18n="spec2_t">SIEM Solutions</h3><p class="muted" data-i18n="spec2_p">Collecting every log in one place and searching it fast.</p></div></li><li><span class="n" dir="ltr">03</span><div><h3 data-i18n="spec3_t">Threat Intelligence</h3><p class="muted" data-i18n="spec3_p">Knowing dangerous IPs, fake domains, and new attack tricks early.</p></div></li><li><span class="n" dir="ltr">04</span><div><h3 data-i18n="spec4_t">Incident Response</h3><p class="muted" data-i18n="spec4_p">Acting fast and in order when something goes wrong.</p></div></li><li><span class="n" dir="ltr">05</span><div><h3 data-i18n="spec5_t">Vulnerability Management</h3><p class="muted" data-i18n="spec5_p">Finding weak points and fixing the worst ones first.</p></div></li><li><span class="n" dir="ltr">06</span><div><h3 data-i18n="spec6_t">Cloud Security</h3><p class="muted" data-i18n="spec6_p">Keeping online files, email, and apps safe.</p></div></li><li><span class="n" dir="ltr">07</span><div><h3 data-i18n="spec7_t">Network Security</h3><p class="muted" data-i18n="spec7_p">Guarding the office network and who can enter it.</p></div></li><li><span class="n" dir="ltr">08</span><div><h3 data-i18n="spec8_t">Endpoint Security</h3><p class="muted" data-i18n="spec8_p">Protecting every computer, laptop, and phone.</p></div></li><li><span class="n" dir="ltr">09</span><div><h3 data-i18n="spec9_t">Penetration Testing</h3><p class="muted" data-i18n="spec9_p">Testing defences the way a hacker would, with permission.</p></div></li><li><span class="n" dir="ltr">10</span><div><h3 data-i18n="spec10_t">Compliance & Security Auditing</h3><p class="muted" data-i18n="spec10_p">Checking the business against security rules and standards.</p></div></li><li><span class="n" dir="ltr">11</span><div><h3 data-i18n="spec11_t">Digital Forensics</h3><p class="muted" data-i18n="spec11_p">Finding proof after an attack: what happened, and when.</p></div></li><li><span class="n" dir="ltr">12</span><div><h3 data-i18n="spec12_t">Managed Detection & Response (MDR)</h3><p class="muted" data-i18n="spec12_p">We detect the threat and respond for you, end to end.</p></div></li><li><span class="n" dir="ltr">13</span><div><h3 data-i18n="spec13_t">Automated Threat Detection</h3><p class="muted" data-i18n="spec13_p">Rules and software that spot attacks in seconds.</p></div></li><li><span class="n" dir="ltr">14</span><div><h3 data-i18n="spec14_t">Malware Analysis</h3><p class="muted" data-i18n="spec14_p">Opening harmful software safely to learn how it works.</p></div></li><li><span class="n" dir="ltr">15</span><div><h3 data-i18n="spec15_t">Security Infrastructure Management</h3><p class="muted" data-i18n="spec15_p">Setting up and running firewalls and security tools.</p></div></li></ol></section>
+<section class="sec" id="certifications"><header class="head "><p class="eyebrow" data-up data-i18n="cert_eyebrow">Certifications</p><h2 data-split><span data-i18n="cert_h2">Certified people. Certified company.</span></h2><p class="intro" data-up data-i18n="cert_intro">Honest roadmap: these are the certificates our team is working towards, and the company certificates SafeNest will pursue. We do not claim them before we earn them.</p></header>
+  <h3 class="h3" data-split><span data-i18n="cert_pro_h">Professional certifications: our team roadmap</span></h3><p class="note" data-up data-i18n="cert_pro_note">Certificates our analysts aim to hold, in order. Security+ first, advanced ones as the team grows.</p><div class="badges b3"><article class="badge" data-tilt data-up><span class="chip" data-i18n="cert_tag_roadmap">Roadmap target</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L41 9.5 V24 C41 35 34 42 24 45 C14 42 7 35 7 24 V9.5 Z"/><path d="M16 25l6 6 11-13"/></svg><div><h3 data-i18n="certp1_t">CompTIA Security+</h3><p class="muted" data-i18n="certp1_p">Foundational cybersecurity knowledge and security operations.</p></div></article><article class="badge" data-tilt data-up><span class="chip" data-i18n="cert_tag_roadmap">Roadmap target</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L41 9.5 V24 C41 35 34 42 24 45 C14 42 7 35 7 24 V9.5 Z"/><path d="M16 25l6 6 11-13"/></svg><div><h3 data-i18n="certp2_t">CompTIA CySA+</h3><p class="muted" data-i18n="certp2_p">Threat detection, security analytics, and incident response.</p></div></article><article class="badge" data-tilt data-up><span class="chip" data-i18n="cert_tag_roadmap">Roadmap target</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L41 9.5 V24 C41 35 34 42 24 45 C14 42 7 35 7 24 V9.5 Z"/><path d="M16 25l6 6 11-13"/></svg><div><h3 data-i18n="certp3_t">CEH</h3><p class="muted" data-i18n="certp3_p">Ethical hacking and vulnerability assessment.</p></div></article><article class="badge" data-tilt data-up><span class="chip" data-i18n="cert_tag_roadmap">Roadmap target</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L41 9.5 V24 C41 35 34 42 24 45 C14 42 7 35 7 24 V9.5 Z"/><path d="M16 25l6 6 11-13"/></svg><div><h3 data-i18n="certp4_t">GCIH</h3><p class="muted" data-i18n="certp4_p">Incident handling and cyberattack investigation.</p></div></article><article class="badge" data-tilt data-up><span class="chip" data-i18n="cert_tag_roadmap">Roadmap target</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L41 9.5 V24 C41 35 34 42 24 45 C14 42 7 35 7 24 V9.5 Z"/><path d="M16 25l6 6 11-13"/></svg><div><h3 data-i18n="certp5_t">CISSP</h3><p class="muted" data-i18n="certp5_p">Advanced information security and security management.</p></div></article><article class="badge" data-tilt data-up><span class="chip" data-i18n="cert_tag_roadmap">Roadmap target</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L41 9.5 V24 C41 35 34 42 24 45 C14 42 7 35 7 24 V9.5 Z"/><path d="M16 25l6 6 11-13"/></svg><div><h3 data-i18n="certp6_t">CISM</h3><p class="muted" data-i18n="certp6_p">Information security management and governance.</p></div></article></div>
+  <h3 class="h3" data-split><span data-i18n="cert_org_h">Organizational certifications: company roadmap</span></h3><p class="note" data-up data-i18n="cert_org_note">Company-level achievements, not employee certificates. SafeNest will pursue these as it grows.</p><div class="badges b4"><article class="badge" data-tilt data-up><span class="chip" data-i18n="cert_tag_roadmap">Roadmap target</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L41 9.5 V24 C41 35 34 42 24 45 C14 42 7 35 7 24 V9.5 Z"/><path d="M16 25l6 6 11-13"/></svg><div><h3 data-i18n="certo1_t">ISO/IEC 27001</h3><p class="muted" data-i18n="certo1_p">Information Security Management. The main standard for keeping data safe.</p></div></article><article class="badge" data-tilt data-up><span class="chip" data-i18n="cert_tag_roadmap">Roadmap target</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L41 9.5 V24 C41 35 34 42 24 45 C14 42 7 35 7 24 V9.5 Z"/><path d="M16 25l6 6 11-13"/></svg><div><h3 data-i18n="certo2_t">SOC 2 Type II</h3><p class="muted" data-i18n="certo2_p">Independent assurance over security and other relevant controls.</p></div></article><article class="badge" data-tilt data-up><span class="chip" data-i18n="cert_tag_roadmap">Roadmap target</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L41 9.5 V24 C41 35 34 42 24 45 C14 42 7 35 7 24 V9.5 Z"/><path d="M16 25l6 6 11-13"/></svg><div><h3 data-i18n="certo3_t">ISO 9001</h3><p class="muted" data-i18n="certo3_p">Quality Management. Same good service, every time.</p></div></article><article class="badge" data-tilt data-up><span class="chip" data-i18n="cert_tag_roadmap">Roadmap target</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L41 9.5 V24 C41 35 34 42 24 45 C14 42 7 35 7 24 V9.5 Z"/><path d="M16 25l6 6 11-13"/></svg><div><h3 data-i18n="certo4_t">ISO/IEC 20000-1</h3><p class="muted" data-i18n="certo4_p">IT Service Management. Running IT services in an organised way.</p></div></article></div></section>
+<section class="sec" id="frameworks"><header class="head "><p class="eyebrow" data-up data-i18n="fw_eyebrow">Security standards and frameworks</p><h2 data-split><span data-i18n="fw_h2">Built on world standards.</span></h2><p class="intro" data-up data-i18n="fw_intro">We do not invent our own rules. SafeNest follows the same frameworks big companies use, explained in simple words.</p></header><div class="deck" id="deck"><article class="sheetc" style="--i:0"><span class="n" dir="ltr">01</span><h3 data-i18n="fw1_t">ISO 27001</h3><div class="two"><p><strong data-i18n="fw_what">What it is</strong><span data-i18n="fw1_what">The world standard for managing information security.</span></p><p><strong data-i18n="fw_use">How SafeNest uses it</strong><span data-i18n="fw1_use">Our assessment questions and fix plan follow its control areas.</span></p></div></article><article class="sheetc" style="--i:1"><span class="n" dir="ltr">02</span><h3 data-i18n="fw2_t">NIST CSF</h3><div class="two"><p><strong data-i18n="fw_what">What it is</strong><span data-i18n="fw2_what">A simple framework: Identify, Protect, Detect, Respond, Recover.</span></p><p><strong data-i18n="fw_use">How SafeNest uses it</strong><span data-i18n="fw2_use">Our method steps and score areas follow these five functions.</span></p></div></article><article class="sheetc" style="--i:2"><span class="n" dir="ltr">03</span><h3 data-i18n="fw3_t">CIS Controls</h3><div class="two"><p><strong data-i18n="fw_what">What it is</strong><span data-i18n="fw3_what">A practical checklist of the most important security actions.</span></p><p><strong data-i18n="fw_use">How SafeNest uses it</strong><span data-i18n="fw3_use">High-risk fixes come from its top controls: passwords, updates, backups.</span></p></div></article><article class="sheetc" style="--i:3"><span class="n" dir="ltr">04</span><h3 data-i18n="fw4_t">MITRE ATT&CK</h3><div class="two"><p><strong data-i18n="fw_what">What it is</strong><span data-i18n="fw4_what">A map of how real hackers attack, step by step.</span></p><p><strong data-i18n="fw_use">How SafeNest uses it</strong><span data-i18n="fw4_use">Our alerts and threat intelligence name the attack method, so owners understand it.</span></p></div></article><article class="sheetc" style="--i:4"><span class="n" dir="ltr">05</span><h3 data-i18n="fw5_t">ISO 27035</h3><div class="two"><p><strong data-i18n="fw_what">What it is</strong><span data-i18n="fw5_what">The standard for handling security incidents properly.</span></p><p><strong data-i18n="fw_use">How SafeNest uses it</strong><span data-i18n="fw5_use">Our incident flow: report, assess, respond, learn, close.</span></p></div></article></div></section>
+<section class="night" id="stats" data-dark><canvas class="wave" id="waveCanvas" aria-hidden="true"></canvas><div class="sec"><header class="head "><p class="eyebrow" data-up data-i18n="stats_eyebrow">Company statistics and targets</p><h2 data-split><span data-i18n="stats_h2">Numbers we will be judged by.</span></h2><p class="intro" data-up data-i18n="stats_note">Targets and capacity, illustrative. These are goals we work to, not past achievements.</p></header>
+  <div class="value-grid"><div class="value-cell" data-up><p class="value-num" dir="ltr" data-i18n="stat1_n">99.9%</p><p class="value-label" data-i18n="stat1_l">Platform uptime target</p></div><div class="value-cell" data-up><p class="value-num" dir="ltr" data-i18n="stat2_n">24/7</p><p class="value-label" data-i18n="stat2_l">Monitoring availability</p></div><div class="value-cell" data-up><p class="value-num" dir="ltr" data-i18n="stat3_n">15 min</p><p class="value-label" data-i18n="stat3_l">Target initial alert acknowledgement</p></div><div class="value-cell" data-up><p class="value-num" dir="ltr" data-i18n="stat4_n">100+</p><p class="value-label" data-i18n="stat4_l">Monitored endpoints capacity</p></div></div>
+  <h3 class="h3" data-split><span data-i18n="measure_h">What we measure, every month</span></h3><p class="note" data-up data-i18n="measure_intro">If we cannot measure it, we cannot improve it. These twelve numbers go on our own dashboard.</p>
+  <ol class="measures"><li data-up style="--d:0.00s"><span class="n" dir="ltr">01</span><span data-i18n="measure1">Companies protected</span></li><li data-up style="--d:0.06s"><span class="n" dir="ltr">02</span><span data-i18n="measure2">Monitored devices and endpoints</span></li><li data-up style="--d:0.12s"><span class="n" dir="ltr">03</span><span data-i18n="measure3">Security events processed</span></li><li data-up style="--d:0.18s"><span class="n" dir="ltr">04</span><span data-i18n="measure4">Incidents investigated</span></li><li data-up style="--d:0.00s"><span class="n" dir="ltr">05</span><span data-i18n="measure5">Mean Time to Detect (MTTD)</span></li><li data-up style="--d:0.06s"><span class="n" dir="ltr">06</span><span data-i18n="measure6">Mean Time to Respond (MTTR)</span></li><li data-up style="--d:0.12s"><span class="n" dir="ltr">07</span><span data-i18n="measure7">Security monitoring uptime</span></li><li data-up style="--d:0.18s"><span class="n" dir="ltr">08</span><span data-i18n="measure8">Vulnerabilities identified</span></li><li data-up style="--d:0.00s"><span class="n" dir="ltr">09</span><span data-i18n="measure9">Security audits conducted</span></li><li data-up style="--d:0.06s"><span class="n" dir="ltr">10</span><span data-i18n="measure10">Customer satisfaction rate</span></li><li data-up style="--d:0.12s"><span class="n" dir="ltr">11</span><span data-i18n="measure11">% incidents resolved within SLA</span></li><li data-up style="--d:0.18s"><span class="n" dir="ltr">12</span><span data-i18n="measure12">Certified cybersecurity professionals</span></li></ol></div></section>
+<section class="sec" id="financials"><header class="head "><p class="eyebrow" data-up data-i18n="fin_eyebrow">Financials · Business model</p><h2 data-split><span data-i18n="fin_h2">Real SOC pricing. Recurring income. Lean costs.</span></h2><p class="intro" data-up data-i18n="fin_intro">Illustrative projection, with the maths shown. Package prices are the ones above. Every number below can be checked.</p></header>
+  <h3 class="h3" data-split><span data-i18n="fin_model_h">How money comes in</span></h3>
+  <div class="v13-grid v13-grid-4"><div class="v13-card" data-up style="--d:0.00s"><p class="v13-card-num" dir="ltr">01</p><h3 data-i18n="finm1_t">Free Trial, $0</h3><p data-i18n="finm1_p">Businesses see the SOC dashboard and sample monitoring with no risk, then upgrade.</p></div><div class="v13-card" data-up style="--d:0.07s"><p class="v13-card-num" dir="ltr">02</p><h3 data-i18n="finm2_t">Basic $149 · Professional $299</h3><p data-i18n="finm2_p">Monthly monitoring for most companies. Professional adds advanced detection and audits.</p></div><div class="v13-card" data-up style="--d:0.14s"><p class="v13-card-num" dir="ltr">03</p><h3 data-i18n="finm3_t">Enterprise, $799/month</h3><p data-i18n="finm3_p">Managed SOC with hosted infrastructure and an assigned analyst for bigger companies.</p></div><div class="v13-card" data-up style="--d:0.21s"><p class="v13-card-num" dir="ltr">04</p><h3 data-i18n="finm4_t">Reactive + setup, extra</h3><p data-i18n="finm4_p">Emergency response from $150 per incident and recovery setup from $250 are extra revenue, not counted below.</p></div></div>
+  <h3 class="h3" data-split><span data-i18n="fin_table_h">Revenue scenarios (illustrative)</span></h3><p class="note" data-up data-i18n="fin_mix">Assumed subscription mix: 50% Basic ($149), 35% Professional ($299), 15% Enterprise ($799). Average income per company = $299 per month.</p>
+  <p class="key"><span><i></i><span data-i18n="fin_th_month">Revenue / month</span></span><span class="k2"><i></i><span data-i18n="fin_th_profit">Profit / month after costs</span></span></p>
+  <div class="bars" id="finBars" aria-hidden="true" dir="ltr"><div style="--h:0.1000"><span>$2,990</span><i><em style="--p:0.0301"></em></i><b>10</b></div><div style="--h:0.5000"><span>$14,950</span><i><em style="--p:0.6990"></em></i><b>50</b></div><div style="--h:1.0000"><span>$29,900</span><i><em style="--p:0.7826"></em></i><b>100</b></div></div>
+  <div class="v13-table-wrap" data-up><table class="v13-table"><thead><tr><th data-i18n="fin_th_companies">Companies</th><th data-i18n="fin_th_mix">Mix (Basic / Pro / Enterprise)</th><th data-i18n="fin_th_month">Revenue / month</th><th data-i18n="fin_th_year">Revenue / year</th><th data-i18n="fin_th_profit">Profit / month after costs</th></tr></thead><tbody><tr><td>10</td><td>50% / 35% / 15%</td><td>$2,990</td><td>$35,880</td><td class="v13-pos">$90</td></tr><tr><td>50</td><td>50% / 35% / 15%</td><td>$14,950</td><td>$179,400</td><td class="v13-pos">$10,450</td></tr><tr><td>100</td><td>50% / 35% / 15%</td><td>$29,900</td><td>$358,800</td><td class="v13-pos">$23,400</td></tr></tbody></table></div><div class="v13-fin-cols"><div><h3 class="v13-subh" data-up data-i18n="fin_cost_h">Monthly costs, kept lean</h3><div class="v13-costs"><div class="v13-cost-row" data-up><p data-i18n="finc1_t">Hosting and infrastructure</p><p class="v13-cost-amt" data-i18n="finc1_a">$400</p></div><div class="v13-cost-row" data-up><p data-i18n="finc2_t">Security tools and SIEM</p><p class="v13-cost-amt" data-i18n="finc2_a">$600</p></div><div class="v13-cost-row" data-up><p data-i18n="finc3_t">Part-time SOC analyst</p><p class="v13-cost-amt" data-i18n="finc3_a">$1,500</p></div><div class="v13-cost-row v13-cost-total" data-up><p data-i18n="finc4_t">Fixed costs total</p><p class="v13-cost-amt" data-i18n="finc4_a">$2,500 / month</p></div><div class="v13-cost-row" data-up><p data-i18n="finc5_t">Variable cost per company (support + tools)</p><p class="v13-cost-amt" data-i18n="finc5_a">$40 / company</p></div></div></div><div><h3 class="v13-subh" data-up data-i18n="fin_be_h">Break-even and margin</h3><div class="v13-be"><div class="v13-card v13-card-sm" data-up><h3 data-i18n="finb1_t">Gross margin</h3><p data-i18n="finb1_p">($299 − $40) ÷ $299 = 87% gross margin per company.</p></div><div class="v13-card v13-card-sm" data-up><h3 data-i18n="finb2_t">Break-even</h3><p data-i18n="finb2_p">$2,500 fixed ÷ $259 contribution per company = 9.65, so 10 paying companies cover all costs.</p></div><div class="v13-card v13-card-sm" data-up><h3 data-i18n="finb3_t">Why it works</h3><p data-i18n="finb3_p">Subscriptions repeat every month while infrastructure costs stay almost flat, so profit grows fast after break-even.</p></div></div></div></div><p class="v13-note v13-fin-note" data-up data-i18n="fin_note">Illustrative projection for class. Reactive incident fees ($150 onwards) and recovery setup fees ($250 onwards) are extra revenue on top of these subscription scenarios.</p></section>
+<section class="sec" id="team"><header class="head "><p class="eyebrow" data-up data-i18n="team_eyebrow">Our team</p><h2 data-split><span data-i18n="team_h2">Group G, five students, one product.</span></h2><p class="intro" data-up data-i18n="team_intro">Innovation Entrepreneurship, UMT Lahore. Mentor: Sir Fahad Irshad. Each member owns one part of SafeNest, like a real small company.</p></header><div class="crew"><div class="crew-row" data-up><span class="team-initials">AS</span><h3>Arham Sarfraz</h3><p data-i18n="role_ceo">Chief Executive Officer</p><p class="team-note" data-i18n="tn1">Leads the team and the business plan.</p></div><div class="crew-row" data-up><span class="team-initials">AY</span><h3>Aneeza Yousaf</h3><p data-i18n="role_cto">Chief Technology Officer</p><p class="team-note" data-i18n="tn2">Owns the product and the technology choices.</p></div><div class="crew-row" data-up><span class="team-initials">HK</span><h3>Hadi Kashif</h3><p data-i18n="role_cyber">Cybersecurity Manager</p><p class="team-note" data-i18n="tn3">Owns the security checks, risks, and alerts.</p></div><div class="crew-row" data-up><span class="team-initials">MK</span><h3>Monaim Khalil</h3><p data-i18n="role_ops">Operations Manager</p><p class="team-note" data-i18n="tn4">Runs daily work, incidents, and follow ups.</p></div><div class="crew-row" data-up><span class="team-initials">JF</span><h3>Jawaria Fazal</h3><p data-i18n="role_mkt">Marketing and Business Development Manager</p><p class="team-note" data-i18n="tn5">Talks to businesses and grows the pilot.</p></div></div></section>
+<section class="sec faq" id="faq"><div class="faq-l"><header class="head "><p class="eyebrow" data-up data-i18n="faq_eyebrow">Questions</p><h2 data-split><span data-i18n="faq_h2">Owners ask us this.</span></h2></header><div class="media r45" data-clip data-par><img src="assets/media/lock.jpg" alt="Brass SafeNest padlock on a green shop shutter" loading="lazy" decoding="async"></div></div><div class="faq-list">
+      <details data-up><summary data-i18n="q1">I am not technical. Can I use SafeNest?</summary><p data-i18n="a1">Yes. Questions are in plain words, in English or Urdu. Every fix step says exactly what to do, one step at a time.</p></details>
+      <details data-up><summary data-i18n="q2">Who makes the account, me or my staff?</summary><p data-i18n="a2">The company makes one account. The owner or manager controls it. Staff devices and users appear inside the dashboard.</p></details>
+      <details data-up><summary data-i18n="q3">What does the score mean?</summary><p data-i18n="a3">The score is out of 100. Higher is safer. Under 50 needs urgent work. 50 to 75 is improving. Above 75 is a strong base for a small business.</p></details>
+      <details data-up><summary data-i18n="q4">How often should I check again?</summary><p data-i18n="a4">Every month is good for most small businesses. SafeNest lets you set a date and reminds you when it is time.</p></details>
+      <details data-up><summary data-i18n="q6">Which package should we choose?</summary><p data-i18n="a6">Start with the Free Trial. Basic ($149/month) covers monitoring and alerts. Professional ($299/month) adds advanced detection, threat intelligence and monthly audits. Enterprise ($799/month) is a managed SOC with an assigned analyst. Already attacked? Reactive help starts at $150 per incident.</p></details>
+      <details data-up><summary data-i18n="q5">Is my business data safe with you?</summary><p data-i18n="a5">This class demo saves data only in your own browser. A real launch will use a secure server, strong login, and clear privacy rules. We will say that plainly before any business pays.</p></details>
+    </div></section>
+<section class="finale" id="contact" data-dark><canvas class="particles" id="shieldCanvas" aria-hidden="true"></canvas>
+  <div class="finale-top"><p class="eyebrow" data-i18n="end_eyebrow">Start today</p><h2 class="finale-h" data-split><span data-i18n="fin_h2a">Start with a free trial.</span> <span data-i18n="fin_h2b">Start tonight.</span></h2></div>
+  <div class="finale-form"><form class="contact-form" id="contactForm" novalidate>
         <h3 data-i18n="cf_h">Ask for a demo or choose a package</h3>
         <div class="cf-grid">
           <label><span data-i18n="cf_name">Your name</span><input type="text" id="cfName" autocomplete="name" required></label>
@@ -469,18 +376,9 @@ window.__safenestLoaderKill = setTimeout(function(){
         <p class="form-error" id="cfError" hidden></p>
         <p class="form-success" id="cfSuccess" hidden></p>
         <button class="pill-btn pill-cream pill-lg" type="submit" data-i18n="cf_btn">Send enquiry</button>
-      </form>
-
-      <div class="stats-row" data-scrub="up">
-        <div class="stat"><p class="stat-num"><span data-count="100">0</span></p><p class="stat-label" data-i18n="st1">Score out of</p></div>
-        <div class="stat"><p class="stat-num"><span data-count="16">0</span></p><p class="stat-label" data-i18n="st2">Security checks</p></div>
-        <div class="stat"><p class="stat-num"><span data-count="2">0</span></p><p class="stat-label" data-i18n="st3">Languages, Urdu + English</p></div>
-        <div class="stat"><p class="stat-num"><span data-count="5">0</span></p><p class="stat-label" data-i18n="st4">Students building it</p></div>
-      </div>
-    </div>
-
-    <footer class="site-footer">
-      <div class="footer-planet" aria-hidden="true"></div>
+      </form></div></section>
+</div>
+<footer class="site-footer" data-dark>
       <div class="footer-grid">
         <div>
           <p class="footer-brand brand-lockup brand-lockup--footer" dir="ltr"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="logo-shield" d="M24 3 L41 9.5 V24 C41 35 34 42 24 45 C14 42 7 35 7 24 V9.5 Z"/><path class="logo-roof" d="M15 17.5 L24 12.5 L33 17.5"/><ellipse class="logo-egg" cx="24" cy="22.5" rx="3.4" ry="4.3"/><path class="logo-nest" d="M13.5 28.5 Q24 35.5 34.5 28.5"/><path class="logo-nest" d="M15.5 32.5 Q24 38 32.5 32.5"/></svg><span class="logo-words"><span class="logo-name">SAFE<span class="wordmark-red">NEST</span></span><span class="logo-sub">Security Operations</span></span></p>
@@ -500,13 +398,12 @@ window.__safenestLoaderKill = setTimeout(function(){
           <p data-i18n="foot_mentor">Mentor: Sir Fahad Irshad</p>
         </div>
       </div>
+      <p class="footer-clock"><span data-i18n="now_lahore">Lahore, Pakistan</span> <time id="clock" dir="ltr"></time></p>
+      <p class="footer-big" aria-hidden="true" dir="ltr">SafeNest</p>
       <div class="footer-legal">
-        <span>&copy; 2026 SafeNest, Group G. 3D laptop model by Ksenia Kondrashova (ksenia-k.com).</span><span> <span data-i18n="foot_legal">University prototype for class demo.</span></span>
+        <span dir="ltr">&copy; 2027 SafeNest, Group G. 3D laptop model by Ksenia Kondrashova (ksenia-k.com).</span><span> <span data-i18n="foot_legal">University prototype for class demo.</span></span>
       </div>
     </footer>
-  </section>
-
-  </div><!-- /sheet -->
 </main>
 
 <!-- ============ AUTH VIEW ============ -->
@@ -632,7 +529,8 @@ window.__safenestLoaderKill = setTimeout(function(){
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=17"></script>
+<script src="motion.js?v=17"></script>
 </body>
 <!-- final-qa-2026-12-30 -->
 </html>
