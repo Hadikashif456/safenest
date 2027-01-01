@@ -133,7 +133,9 @@ only on the landing page) and phone dashboard layout.
 - Frameworks: ISO 27001, NIST CSF, CIS Controls, MITRE ATT&CK, ISO 27035.
 - Company targets band (99.9% uptime target, 24/7, 15 min acknowledgement,
   100+ endpoints capacity; labelled illustrative targets) + 12 metrics tracked.
-- Financials: free -> Rs 1,999 -> Rs 4,999; 70/30 mix = Rs 2,899/company/month;
-  scenarios 10/50/100 companies; fixed costs Rs 55,000/month, variable
-  Rs 400/company, 86% gross margin, break-even 23 companies. Illustrative.
+- Financials: free -> $7 -> $18; 70/30 mix = $10.30/company/month;
+  scenarios 10/50/100 companies; fixed costs $200/month, variable
+  $1.40/company, 86% gross margin, break-even 23 companies. Illustrative.
+- v14 USD prices (2027-01-01): all site prices converted to USD at an
+  approximate planning rate of Rs 280 = $1.
 - All new text in English + Urdu; menu updated to 11 links.
