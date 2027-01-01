@@ -123,3 +123,17 @@ page with old cached code.
 Final QA (2026-12-30): 103 automated checks pass on phone, tablet, laptop
 and desktop. Fixed a scroll freeze in the dashboard (smooth-scroll now runs
 only on the landing page) and phone dashboard layout.
+
+## v13 content upgrade (2027-01-01)
+- Cyber basics section: SOC, SIEM, alert, incident, vulnerability, endpoint
+  in plain words, plus a 5-step how-it-works flow.
+- 15 specializations grid; certifications as honest roadmaps (professional:
+  Security+, CySA+, CEH, GCIH, CISSP, CISM; organizational: ISO/IEC 27001,
+  SOC 2 Type II, ISO 9001, ISO/IEC 20000-1) — targets, not claimed held.
+- Frameworks: ISO 27001, NIST CSF, CIS Controls, MITRE ATT&CK, ISO 27035.
+- Company targets band (99.9% uptime target, 24/7, 15 min acknowledgement,
+  100+ endpoints capacity; labelled illustrative targets) + 12 metrics tracked.
+- Financials: free -> Rs 1,999 -> Rs 4,999; 70/30 mix = Rs 2,899/company/month;
+  scenarios 10/50/100 companies; fixed costs Rs 55,000/month, variable
+  Rs 400/company, 86% gross margin, break-even 23 companies. Illustrative.
+- All new text in English + Urdu; menu updated to 11 links.
